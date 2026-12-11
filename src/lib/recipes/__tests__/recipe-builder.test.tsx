@@ -661,7 +661,7 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
 
       // Enable Override Cooked Weight (meal prep yield)
       const cookedToggle = screen.getByRole('switch', {
-        name: /override cooked weight/i,
+        name: /especificar el peso después de cocinar/i,
       });
       fireEvent.click(cookedToggle);
 
@@ -669,8 +669,8 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
       fireEvent.change(cookedInput, { target: { value: '150' } });
 
       // Yield readout: 150g cooked / 200g raw · 75% yield
-      expect(screen.getByText(/150g cooked \/ 200g raw/i)).toBeInTheDocument();
-      expect(screen.getByText(/75% yield/i)).toBeInTheDocument();
+      expect(screen.getByText(/150 g cocidos \/ 200 g en crudo/i)).toBeInTheDocument();
+      expect(screen.getByText(/75% de rendimiento/i)).toBeInTheDocument();
 
       // Save recipe and verify cookedWeightGrams and fiber persisted
       await act(async () => {
@@ -774,7 +774,7 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
 
       // Delete Choco Whey Pack and test Undo
       const deleteBtn = screen.getByRole('button', {
-        name: /delete choco whey pack/i,
+        name: /eliminar choco whey pack/i,
       });
       await act(async () => {
         fireEvent.click(deleteBtn);

@@ -484,7 +484,7 @@ describe('aggregateDailySummary & Adherence-Neutral Analytics', () => {
       const { container } = render(React.createElement(MacroBentoGrid, { summary }));
 
       expect(screen.getByText("Nutrición diaria")).toBeInTheDocument();
-      expect(screen.getByText('Surplus')).toBeInTheDocument();
+      expect(screen.getByText('Por encima')).toBeInTheDocument();
 
       // Must display +200 analytical surplus delta without punitive styling
       const deltaMatches = screen.getAllByText(/\+200/);
@@ -492,7 +492,7 @@ describe('aggregateDailySummary & Adherence-Neutral Analytics', () => {
 
       // Must toggle cleanly between Consumed and Remaining + Today and 7-Day views
       fireEvent.click(screen.getByRole('button', { name: /^Restantes$/i }));
-      expect(screen.getAllByText('Surplus').length).toBeGreaterThanOrEqual(2);
+      expect(screen.getAllByText('Por encima').length).toBeGreaterThanOrEqual(2);
       fireEvent.click(screen.getByRole('tab', { name: /7 días/i }));
       expect(screen.getByText("Nutrición y objetivos")).toBeInTheDocument();
 

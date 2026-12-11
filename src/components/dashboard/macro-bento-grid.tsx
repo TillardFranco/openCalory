@@ -87,7 +87,7 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
   const arcSpan = circumference * (240 / 360);
   const activeSpan = arcSpan * (Math.min(100, Math.max(0, calories.percent)) / 100);
   const centerPrimaryText = formatMetricVal(calories, mode);
-  const centerSubLabel = mode === 'consumed' ? "Consumidas" : calories.overTarget ? 'Surplus' : "Restantes";
+  const centerSubLabel = mode === 'consumed' ? 'Consumidas' : calories.overTarget ? 'Por encima' : 'Restantes';
 
   const days =
     weeklyDays.length > 0
