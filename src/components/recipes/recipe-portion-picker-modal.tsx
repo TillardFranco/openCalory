@@ -225,7 +225,7 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
 
           <div className="space-y-1">
             <label htmlFor="recipe-portion-amount" className="font-semibold text-foreground flex items-center justify-between">
-              <span>Custom {mode === 'servings' ? "Porciones" : "Peso (g)"}</span>
+              <span>{mode === 'servings' ? 'Cantidad de porciones' : 'Peso (g)'}</span>
               <span className="text-[11px] font-normal text-muted-foreground tabular-nums">1 porción &asymp; {roundedPerServingGrams}g</span>
             </label>
             <div className="relative">

@@ -501,7 +501,7 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
       });
 
       // Delete recipe
-      const deleteRecipeBtn = screen.getByRole('button', { name: /delete recipe protein shake/i });
+      const deleteRecipeBtn = screen.getByRole('button', { name: /eliminar receta protein shake/i });
       await act(async () => {
         fireEvent.click(deleteRecipeBtn);
       });
@@ -657,7 +657,7 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
       fireEvent.click(screen.getByRole('button', { name: /Agregar ingrediente/i }));
 
       // Total raw weight is 200g (100g sauce + 100g chia), total calories = 600, total fiber = 36g
-      expect(screen.getByText(/200g total weight/i)).toBeInTheDocument();
+      expect(screen.getByText(/200\s*g de peso total/i)).toBeInTheDocument();
 
       // Enable Override Cooked Weight (meal prep yield)
       const cookedToggle = screen.getByRole('switch', {
@@ -748,7 +748,7 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
 
       // Pin Homemade Protein Granola
       const pinBtn = screen.getByRole('button', {
-        name: /pin homemade protein granola/i,
+        name: /fijar homemade protein granola/i,
       });
       await act(async () => {
         fireEvent.click(pinBtn);
@@ -760,7 +760,7 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
 
       // 1-tap Log Homemade Protein Granola
       const logBtn = screen.getByRole('button', {
-        name: /^log homemade protein granola$/i,
+        name: /^registrar homemade protein granola$/i,
       });
       await act(async () => {
         fireEvent.click(logBtn);
@@ -946,7 +946,7 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
       fireEvent.click(foodResult);
 
       // The modal should display 50g total weight for 1 egg (not 1g!)
-      expect(screen.getByText(/50g total weight/i)).toBeInTheDocument();
+      expect(screen.getByText(/50\s*g de peso total/i)).toBeInTheDocument();
 
       // And preview per 100g should be realistic (~144 kcal for 100g of egg, not 7200 kcal!)
       expect(screen.getByText(/144/)).toBeInTheDocument();

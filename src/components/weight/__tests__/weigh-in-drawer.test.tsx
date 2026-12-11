@@ -240,7 +240,7 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByText(/^connected$/i)).toBeInTheDocument();
+        expect(screen.getByText(/^conectado$/i)).toBeInTheDocument();
         expect(screen.getByText(/Última sincronización del atajo/i)).toBeInTheDocument();
       });
     } finally {

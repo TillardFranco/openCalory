@@ -70,7 +70,7 @@ export const FoodStagedTray = React.memo(function FoodStagedTray({
             aria-label="Quitar los alimentos preparados"
             className="tactile-press px-2.5 py-1 rounded-full text-[11px] font-medium text-muted-foreground hover:text-foreground"
           >
-            Clear
+            Quitar todo
           </button>
           <button
             type="button"

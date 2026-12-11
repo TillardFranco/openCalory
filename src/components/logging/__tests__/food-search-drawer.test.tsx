@@ -966,7 +966,7 @@ describe('FoodSearchDrawer component', () => {
     expect(screen.getByText(/^receta$/i)).toBeInTheDocument();
 
     // Pin the custom recipe and verify it appears under Pinned tab when query is cleared
-    fireEvent.click(screen.getByRole('button', { name: /pin protein overnight oats/i }));
+    fireEvent.click(screen.getByRole('button', { name: /fijar protein overnight oats/i }));
     fireEvent.change(screen.getByLabelText(/buscar alimentos/i), { target: { value: '' } });
     fireEvent.click(screen.getByRole('tab', { name: /favoritos/i }));
 

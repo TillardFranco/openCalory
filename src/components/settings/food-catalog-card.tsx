@@ -197,7 +197,7 @@ export function FoodCatalogCard({ className }: { className?: string }) {
           Compiled <code className="font-mono text-[10px] text-foreground">food-catalog.db</code> combina bases de datos abiertas, entre ellas{' '}
           <strong className="text-foreground">Open Food Facts</strong> (ODbL-1.0),{' '}
           <strong className="text-foreground">OpenNutrition</strong> (ODbL-1.0),{' '}
-          <strong className="text-foreground">FoodRepo</strong> (CC BY 4.0) y tablas nacionales abiertas de composición de alimentos.
+          <strong className="text-foreground">FoodRepo</strong> (CC BY 4.0) y tablas nacionales abiertas como USDA FoodData Central, BLS 4.0, CNF, CoFID, AUSNUT, MEXT, Ciqual, NEVO, Frida, Livsmedelsverket, TBCA/TACO y Anuvaad INDB.
         </p>
         <p>
           La base de datos se distribuye bajo <strong className="text-foreground">ODbL-1.0</strong> y el código de la aplicación conserva la licencia MIT. Consultá{' '}

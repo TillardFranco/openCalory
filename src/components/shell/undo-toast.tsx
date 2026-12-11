@@ -112,7 +112,7 @@ export function UndoToast() {
   return (
     <div
       role="region"
-      aria-label="Notifications"
+      aria-label="Notificaciones"
       className={`fixed inset-x-0 lg:left-[220px] z-50 flex justify-center px-4 pointer-events-none ${
         hasQuickSearchBar
           ? "bottom-[calc(8.75rem+env(safe-area-inset-bottom))] lg:bottom-6"

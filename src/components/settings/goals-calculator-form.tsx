@@ -57,7 +57,7 @@ const UNIT_SYSTEM_OPTIONS = [
     value: 'metric' as const,
     label: (
       <span className="inline-flex items-baseline gap-1">
-        <span>Metric</span>
+        <span>Métrico</span>
         <span className="text-[10px] opacity-70 font-normal">kg/cm</span>
       </span>
     ),
@@ -114,11 +114,11 @@ const CYCLING_PRESETS = [
 ];
 
 const CYCLING_COLUMNS: Array<{ field: keyof DailyMacroTargets; suffix: string; header: string }> = [
-  { field: 'calories', suffix: 'calories', header: 'kcal' },
-  { field: 'proteinG', suffix: 'protein', header: 'P (g)' },
-  { field: 'carbsG', suffix: 'carbs', header: 'C (g)' },
-  { field: 'fatG', suffix: 'fat', header: 'F (g)' },
-  { field: 'fiberG', suffix: 'fiber', header: "Fibra (g)" },
+  { field: 'calories', suffix: 'calorías', header: 'kcal' },
+  { field: 'proteinG', suffix: 'proteínas', header: 'P (g)' },
+  { field: 'carbsG', suffix: 'carbohidratos', header: 'C (g)' },
+  { field: 'fatG', suffix: 'grasas', header: 'F (g)' },
+  { field: 'fiberG', suffix: 'fibra', header: "Fibra (g)" },
 ];
 
 const FIELD_INPUT_CLS =

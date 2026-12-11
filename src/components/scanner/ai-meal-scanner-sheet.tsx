@@ -62,6 +62,7 @@ const TEXT_MEAL_EXAMPLES = [
 ] as const;
 
 const MEAL_SCAN_MAX_DIMENSION = 640;
+const AI_NOT_CONFIGURED_MESSAGE = 'El análisis con IA todavía no está configurado en este entorno.';
 const MEAL_SCAN_JPEG_QUALITY = 0.72;
 const CLIENT_SCAN_CACHE_LIMIT = 16;
 const SPECULATIVE_SCAN_DEBOUNCE_MS = 600;
@@ -445,7 +446,7 @@ export function AiMealScannerSheet({
             if (errStatus !== undefined) {
               const errMsg = err instanceof Error && err.message ? err.message : `Falló el análisis. Estado ${errStatus}`;
               if (errStatus === 503 && /not configured/i.test(errMsg)) {
-                throw new Error('El análisis con IA todavía no está configurado en este entorno.');
+                throw new Error(AI_NOT_CONFIGURED_MESSAGE);
               }
               const canRetry =
                 attempt < maxRetries &&
@@ -829,11 +830,15 @@ export function AiMealScannerSheet({
     <>
       {syncAuthLocked && <SyncUnlockCard compact onUnlocked={() => setScanError(null)} />}
       {scanError && !syncAuthLocked && (
-        <div className="p-3 rounded-xl bg-surface-sub border border-border text-[var(--neutral-over)] text-xs flex items-start gap-2">
+        <div role="alert" className="p-3 rounded-xl bg-surface-sub border border-border text-[var(--neutral-over)] text-xs flex items-start gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="flex-1 space-y-1">
             <p>{scanError}</p>
-            <p className="text-[11px] text-muted-foreground">{helpText}</p>
+            <p className="text-[11px] text-muted-foreground">
+              {scanError === AI_NOT_CONFIGURED_MESSAGE
+                ? 'Mientras tanto, podés cargar los ingredientes manualmente.'
+                : helpText}
+            </p>
           </div>
         </div>
       )}

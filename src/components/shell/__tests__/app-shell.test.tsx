@@ -153,7 +153,7 @@ describe('AppShell', () => {
       expect(screen.getByText('Removed Chicken Breast')).toBeInTheDocument();
       // Centering lives on the outer Notifications region (not -translate-x-1/2 on the animated card)
       expect(toast.className).not.toContain('-translate-x-1/2');
-      const region = screen.getByRole('region', { name: /notifications/i });
+      const region = screen.getByRole('region', { name: /notificaciones/i });
       expect(region.className).toContain('inset-x-0');
       expect(region.className).toContain('lg:left-[220px]');
       expect(region.className).toContain('justify-center');

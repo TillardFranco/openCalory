@@ -33,7 +33,7 @@ const MANUAL_MACRO_INPUTS = [
   { key: 'protein', placeholder: "Proteínas" },
   { key: 'carbs', placeholder: "Carbohidratos" },
   { key: 'fat', placeholder: "Grasas" },
-  { key: 'fiber', placeholder: "Fibra (g)", ariaLabel: 'Fiber (g)', cls: 'col-span-2 sm:col-span-1' },
+  { key: 'fiber', placeholder: "Fibra (g)", ariaLabel: 'Fibra (g)', cls: 'col-span-2 sm:col-span-1' },
 ] as const;
 const PREVIEW_MACROS = [
   { key: 'protein', label: 'Pro', cls: 'text-[var(--macro-protein)]' },

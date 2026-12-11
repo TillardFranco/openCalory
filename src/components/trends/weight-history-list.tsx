@@ -51,7 +51,7 @@ export function WeightHistoryList({
       await db.weightLogs.delete(entry.id);
       triggerHaptic(12);
       showUndoToast({
-        message: `Se eliminó weigh-in (${formatWeight(entry.weightKg, unit)})`,
+        message: `Se eliminó el registro de peso (${formatWeight(entry.weightKg, unit)})`,
         onUndo: async () => {
           await db.weightLogs.put(snapshot);
         },
@@ -77,7 +77,7 @@ export function WeightHistoryList({
               Historial de peso
             </h2>
             <p className="text-xs text-muted-foreground tabular-nums">
-              {sortedEntries.length} {sortedEntries.length === 1 ? 'weigh-in' : 'weigh-ins'} logged
+              {sortedEntries.length} {sortedEntries.length === 1 ? 'registro de peso' : 'registros de peso'}
             </p>
           </div>
         </div>

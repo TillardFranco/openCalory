@@ -170,7 +170,7 @@ export function MicronutrientPanel({
           aria-expanded={isExpanded}
           className="touch-target tactile-press w-full py-2 text-xs text-muted-foreground hover:text-foreground font-medium flex items-center justify-center gap-1 rounded-xl hover:bg-surface-sub"
         >
-          <span>{isExpanded ? "Ver menos" : `Ver todos los ${filteredList.length} Micronutrients`}</span>
+          <span>{isExpanded ? "Ver menos" : `Ver todos los ${filteredList.length} micronutrientes`}</span>
           <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
         </button>
       )}

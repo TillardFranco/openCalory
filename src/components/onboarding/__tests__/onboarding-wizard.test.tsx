@@ -98,7 +98,7 @@ describe('OnboardingWizard & Gate', () => {
     fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
 
     // Step 3: About You & Daily Movement (Imperial inputs!)
-    expect(screen.getByRole('heading', { name: /quick snapshot/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /tus datos básicos/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /^Femenino$/i }));
     fireEvent.change(screen.getByLabelText(/edad/i), { target: { value: '29' } });
     fireEvent.change(screen.getByLabelText(/Altura \(pies\)/i), { target: { value: '5' } });
@@ -108,20 +108,20 @@ describe('OnboardingWizard & Gate', () => {
     // 4 everyday movement cards
     expect(screen.getByRole('button', { name: /Principalmente sedentario/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Actividad leve/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^active\b/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^actividad moderada\b/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Actividad intensa/i })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /^active\b/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^actividad moderada\b/i }));
 
     fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
 
     // Step 4: Food Style & Allergies (Local-Only -> MUST NOT mention AI)
-    expect(screen.getByRole('heading', { name: /how do you like to eat/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /cómo preferís comer/i })).toBeInTheDocument();
     const dialogEl = screen.getByRole('dialog');
-    expect(dialogEl.textContent).not.toMatch(/\bAI\b/);
+    expect(dialogEl.textContent).not.toMatch(/\bIA\b/);
 
     fireEvent.click(screen.getByRole('button', { name: /Vegetariana/i }));
     fireEvent.click(screen.getByRole('button', { name: /Maní/i }));
-    fireEvent.change(screen.getByLabelText(/anything else/i), {
+    fireEvent.change(screen.getByLabelText(/algo más que quieras tener en cuenta/i), {
       target: { value: 'No cilantro' },
     });
 

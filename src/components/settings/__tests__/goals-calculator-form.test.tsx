@@ -217,8 +217,8 @@ describe('GoalsCalculatorForm', () => {
     // Open Weekly Calorie Cycling editor and enable cycling
     fireEvent.click(screen.getByRole('button', { name: /Objetivos de calorías por día/i }));
     fireEvent.click(screen.getByLabelText(/Activar objetivos distintos por día/i));
-    fireEvent.click(screen.getByRole('button', { name: /higher weekend/i }));
-    fireEvent.change(screen.getByLabelText(/fri calories/i), {
+    fireEvent.click(screen.getByRole('button', { name: /fin de semana/i }));
+    fireEvent.change(screen.getByLabelText(/vie calorías/i), {
       target: { value: '2450' },
     });
 
@@ -370,13 +370,13 @@ describe('GoalsCalculatorForm', () => {
     fireEvent.click(screen.getByLabelText(/Activar objetivos distintos por día/i));
 
     // Initializes from active 2350 kcal (not 2000 kcal placeholder) even when hasSavedGoals is true
-    expect(screen.getByLabelText(/lun calories/i)).toHaveValue(2350);
+    expect(screen.getByLabelText(/lun calorías/i)).toHaveValue(2350);
 
     // Edit Mon to 2700 -> 7-day average becomes (2350 * 6 + 2700) / 7 = 2400 kcal
-    fireEvent.change(screen.getByLabelText(/lun calories/i), { target: { value: '2700' } });
+    fireEvent.change(screen.getByLabelText(/lun calorías/i), { target: { value: '2700' } });
 
     await waitFor(() => {
-      expect(screen.getByTestId('active-targets-calories')).toHaveTextContent(/2,400 kcal/i);
+      expect(screen.getByTestId('active-targets-calories')).toHaveTextContent(/2[.,]400 kcal/i);
     });
 
     fireEvent.click(screen.getByRole('button', { name: /guardar objetivos y preferencias/i }));
@@ -426,11 +426,11 @@ describe('GoalsCalculatorForm', () => {
     fireEvent.change(heightFtInput, { target: { value: '2' } });
     fireEvent.change(heightInInput, { target: { value: '0' } });
     fireEvent.blur(heightInInput);
-    expect(screen.getByText(/3 ft 4 in–8 ft 2 in/i)).toBeInTheDocument();
+    expect(screen.getByText(/3 pies y 4 pulgadas a 8 pies y 2 pulgadas/i)).toBeInTheDocument();
 
     fireEvent.change(heightFtInput, { target: { value: '3' } });
     fireEvent.change(heightInInput, { target: { value: '4' } });
-    expect(screen.queryByText(/3 ft 4 in–8 ft 2 in/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/3 pies y 4 pulgadas a 8 pies y 2 pulgadas/i)).not.toBeInTheDocument();
 
     // Enter valid Imperial values: 154.32 lb (≈ 70 kg) and 5 ft 10 in (≈ 177.8 cm)
     fireEvent.change(weightLbInput, { target: { value: '154.32' } });

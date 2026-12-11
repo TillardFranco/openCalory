@@ -237,11 +237,11 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
 
       // Uncheck Eggs
       fireEvent.click(screen.getByLabelText(/seleccionar eggs/i));
-      expect(screen.getByLabelText(/select oats/i)).toBeChecked();
+      expect(screen.getByLabelText(/seleccionar oats/i)).toBeChecked();
       expect(screen.getByLabelText(/seleccionar eggs/i)).not.toBeChecked();
 
       // Copy Selected
-      fireEvent.click(screen.getByRole('button', { name: /copy selected/i }));
+      fireEvent.click(screen.getByRole('button', { name: /copiar selección/i }));
 
       await waitFor(async () => {
         const target = await db.foodLogs.where('date').equals('2026-11-20').toArray();
@@ -566,8 +566,8 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       fireEvent.click(screen.getByRole('button', { name: /^seleccionar$/i }));
 
       // Check Oats and Boiled Egg, leave Black Coffee unchecked
-      fireEvent.click(screen.getByLabelText(/select rolled oats/i));
-      fireEvent.click(screen.getByLabelText(/select boiled egg/i));
+      fireEvent.click(screen.getByLabelText(/seleccionar rolled oats/i));
+      fireEvent.click(screen.getByLabelText(/seleccionar boiled egg/i));
 
       const saveRecipeBtn = screen.getByRole('button', { name: /Guardar como receta/i });
       expect(saveRecipeBtn).toBeInTheDocument();
@@ -615,14 +615,14 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       await screen.findByText('Chicken Breast');
       fireEvent.click(screen.getByRole('button', { name: /^seleccionar$/i }));
 
-      fireEvent.click(screen.getByLabelText(/select chicken breast/i));
-      fireEvent.click(screen.getByLabelText(/select jasmine rice/i));
+      fireEvent.click(screen.getByLabelText(/seleccionar chicken breast/i));
+      fireEvent.click(screen.getByLabelText(/seleccionar jasmine rice/i));
 
       // Copy to Date flow
       fireEvent.click(screen.getByRole('button', { name: /copiar a otra fecha/i }));
       const targetDateInput = screen.getByLabelText(/Fecha de destino/i);
       fireEvent.change(targetDateInput, { target: { value: '2026-11-22' } });
-      fireEvent.click(screen.getByRole('button', { name: /^copy \d|^confirm copy/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^confirmar copia/i }));
 
       await waitFor(async () => {
         const copied = await db.foodLogs.where('date').equals('2026-11-22').toArray();
@@ -637,8 +637,8 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
 
       // Re-select Broccoli & Chicken Breast and Delete Selected
       fireEvent.click(screen.getByRole('button', { name: /^seleccionar$/i }));
-      fireEvent.click(screen.getByLabelText(/select chicken breast/i));
-      fireEvent.click(screen.getByLabelText(/select broccoli/i));
+      fireEvent.click(screen.getByLabelText(/seleccionar chicken breast/i));
+      fireEvent.click(screen.getByLabelText(/seleccionar broccoli/i));
 
       const deleteSelectedBtn = screen.getByRole('button', { name: /Eliminar selección/i });
       expect(container.innerHTML).not.toMatch(/#ef4444|text-red|bg-red|border-red/i);
@@ -699,17 +699,17 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       fireEvent.click(screen.getByRole('button', { name: /^seleccionar$/i }));
       fireEvent.click(screen.getByRole('button', { name: /^Seleccionar todo$/i }));
 
-      expect(screen.getByLabelText(/select oats/i)).toBeChecked();
-      expect(screen.getByLabelText(/select whey/i)).toBeChecked();
+      expect(screen.getByLabelText(/seleccionar oats/i)).toBeChecked();
+      expect(screen.getByLabelText(/seleccionar whey/i)).toBeChecked();
       expect(screen.getByTestId('multi-select-action-bar')).toHaveTextContent('2 seleccionados');
 
       // Clicking Clear deselects all
       fireEvent.click(screen.getByRole('button', { name: /^Limpiar$/i }));
-      expect(screen.getByLabelText(/select oats/i)).not.toBeChecked();
+      expect(screen.getByLabelText(/seleccionar oats/i)).not.toBeChecked();
       expect(screen.queryByTestId('multi-select-action-bar')).not.toBeInTheDocument();
 
       // Re-select Oats, then navigate activeDate -> exits select mode cleanly
-      fireEvent.click(screen.getByLabelText(/select oats/i));
+      fireEvent.click(screen.getByLabelText(/seleccionar oats/i));
       expect(screen.getByTestId('multi-select-action-bar')).toBeInTheDocument();
 
       act(() => {

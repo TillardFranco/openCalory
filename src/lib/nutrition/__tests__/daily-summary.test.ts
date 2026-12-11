@@ -431,13 +431,13 @@ describe('aggregateDailySummary & Adherence-Neutral Analytics', () => {
       });
       expect(getMicronutrientMeta('vitaminDMcg')).toEqual({
         key: 'vitaminDMcg',
-        name: 'Vitamin D',
+        name: 'Vitamina D',
         unit: 'mcg',
         category: 'vitamin',
       });
       expect(getMicronutrientMeta('folateMcg')).toEqual({
         key: 'folateMcg',
-        name: 'Folate',
+        name: 'Folato',
         unit: 'mcg',
         category: 'vitamin',
       });
