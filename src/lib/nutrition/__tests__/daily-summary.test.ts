@@ -533,12 +533,12 @@ describe('aggregateDailySummary & Adherence-Neutral Analytics', () => {
       render(React.createElement(MicronutrientPanel, { micros: summary.micros }));
 
       // Click Minerals tab
-      fireEvent.click(screen.getByRole('button', { name: /^minerals$/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^minerales$/i }));
       expect(screen.getByText("Hierro")).toBeInTheDocument();
       expect(screen.queryByText("Vitamina C")).not.toBeInTheDocument();
 
       // Click Vitamins tab
-      fireEvent.click(screen.getByRole('button', { name: /^vitamins$/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^vitaminas$/i }));
       expect(screen.queryByText("Hierro")).not.toBeInTheDocument();
       expect(screen.getByText("Vitamina C")).toBeInTheDocument();
 
