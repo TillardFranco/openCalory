@@ -124,7 +124,7 @@ export function HabitsAnalyticsGrid({
                     type="button"
                     onClick={() => onSelectDate?.(day.date)}
                     title={`${day.date}: ${Math.round(day.calories)} kcal`}
-                    aria-label={`View ${day.date} (${Math.round(day.calories)} kcal)`}
+                    aria-label={`Ver ${day.date} (${Math.round(day.calories)} kcal)`}
                     className={`h-full flex items-end justify-center group rounded-md px-0.5 py-0.5 transition-colors ${
                       day.isSelected ? 'bg-surface-sub/70 ring-1 ring-foreground/30' : 'hover:bg-surface-sub/45'
                     }`}
@@ -178,7 +178,7 @@ export function HabitsAnalyticsGrid({
               </Link>
             </div>
 
-            <div role="group" className="grid grid-cols-10 gap-1.5 sm:gap-1" aria-label={`Mapa de registros de los últimos 30 días: ${loggedCount} of ${thirtyDayDots.length} días registrados`}>
+            <div role="group" className="grid grid-cols-10 gap-1.5 sm:gap-1" aria-label={`Mapa de registros de los últimos 30 días: ${loggedCount} de ${thirtyDayDots.length} días registrados`}>
               {thirtyDayDots.map((dot, idx) => {
                 const intensity = resolveDotIntensity(dot, calTarget);
                 const label = `${dot.date}: ${DOT_STATUS[intensity]}${dot.calories !== undefined ? `, ${Math.round(dot.calories)} kcal` : ''}`;

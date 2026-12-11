@@ -543,7 +543,7 @@ describe('aggregateDailySummary & Adherence-Neutral Analytics', () => {
       expect(screen.getByText("Vitamina C")).toBeInTheDocument();
 
       // Click All tab
-      fireEvent.click(screen.getByRole('button', { name: /all/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^todos/i }));
       expect(screen.getByText("Hierro")).toBeInTheDocument();
 
       // Toggle Show All / Show Less

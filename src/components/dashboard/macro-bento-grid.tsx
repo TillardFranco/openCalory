@@ -53,7 +53,7 @@ function MacroColumnBar({
     <div className="flex flex-col items-center gap-1.5 min-w-0">
       <span className="text-xs font-medium text-muted-foreground truncate">{label}</span>
       <div className="relative w-full h-1.5 rounded-full bg-surface-sub overflow-hidden">
-        <progress className="sr-only" max={100} value={clampedPct} aria-label={`${label} progress`} />
+        <progress className="sr-only" max={100} value={clampedPct} aria-label={`Progreso de ${label.toLowerCase()}`} />
         <motion.div
           aria-hidden="true"
           initial={isTest ? false : { scaleX: 0 }}

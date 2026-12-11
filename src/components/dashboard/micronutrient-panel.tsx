@@ -66,7 +66,7 @@ function MicroRow({ item, onSelect, hidden = false }: { item: MicroMetric; onSel
           className="macro-progress w-full h-1.5 block"
           max={100}
           value={safePercent}
-          aria-label={`${item.name} RDA progress`}
+          aria-label={`Progreso del objetivo de ${item.name.toLowerCase()}`}
           style={{ '--progress-bar-fill': fillColor, '--progress-bar-track': 'var(--surface-sub)' } as React.CSSProperties}
         />
       ) : (
@@ -137,10 +137,10 @@ export function MicronutrientPanel({
         className="w-full flex bg-surface-sub p-0.5"
         buttonClassName="flex-1 min-w-0 text-[11px] px-1.5 sm:px-2.5 py-1.5 whitespace-nowrap"
         options={[
-          { value: 'all', label: `All (${microList.length})` },
-          { value: 'minerals', label: 'Minerals' },
-          { value: 'vitamins', label: 'Vitamins' },
-          { value: 'extended', label: 'Extended' },
+          { value: 'all', label: `Todos (${microList.length})` },
+          { value: 'minerals', label: 'Minerales' },
+          { value: 'vitamins', label: 'Vitaminas' },
+          { value: 'extended', label: 'Otros' },
         ]}
       />
 

@@ -110,7 +110,7 @@ describe('MicronutrientPanel', () => {
     expect(screen.queryByText(/k:na ratio/i)).toBeNull();
 
     // Switch to Extended tab and check zero-target nutrients render cleanly without / 0 or NaN
-    fireEvent.click(screen.getByRole('button', { name: /extended/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^otros$/i }));
     const caffeineBtn = screen.getByRole('button', { name: /Cafeína/i });
     expect(caffeineBtn).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Azúcares\b(?! agregados)/i })).toBeInTheDocument();
@@ -152,7 +152,7 @@ describe('MicronutrientPanel', () => {
     // Toggle should not render when weeklyMicros is omitted
     expect(screen.queryByRole('button', { name: /Promedio de 7 días/i })).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: /extended/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^otros$/i }));
     fireEvent.click(screen.getByRole('button', { name: /alcohol/i }));
     const dialog = screen.getByRole('dialog', { name: /principales aportes/i });
     expect(dialog.textContent).toMatch(/no hay aportes registrados/i);
