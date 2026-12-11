@@ -96,7 +96,7 @@ export function DesktopSidebar({
               openCalory
             </div>
             <div className="text-[11px] text-muted-foreground mt-0.5 truncate">
-              Calibration Cockpit
+              Registro de nutrición
             </div>
           </div>
         </Link>
@@ -116,7 +116,7 @@ export function DesktopSidebar({
             className="group w-full h-10 px-4 rounded-full liquid-pill-primary text-xs font-semibold flex items-center justify-center gap-2"
           >
             <Plus className="w-4 h-4 stroke-[2.5] transition-transform duration-300 group-hover:rotate-90" aria-hidden="true" />
-            <span>Log Food</span>
+            <span>Registrar comida</span>
           </motion.button>
 
           <motion.button
@@ -132,7 +132,7 @@ export function DesktopSidebar({
             className="w-full h-9 px-3 rounded-full liquid-input-well text-muted-foreground hover:text-foreground text-xs flex items-center gap-2 transition-colors"
           >
             <Search className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span className="flex-1 text-left truncate font-medium">Search foods</span>
+            <span className="flex-1 text-left truncate font-medium">Buscar alimentos</span>
             <kbd
               onClick={(e) => {
                 e.stopPropagation();
@@ -231,7 +231,7 @@ export function DesktopSidebar({
         transition={SPRING_SNAPPY}
         className="w-full px-3.5 py-2 rounded-full liquid-pill-glass text-[11px] text-muted-foreground hover:text-foreground flex items-center justify-between"
       >
-        <span>Command Menu</span>
+        <span>Menú de acciones</span>
         <span className="font-mono text-[10px]">⌘K</span>
       </motion.button>
     </aside>

@@ -59,7 +59,7 @@ export function WeightTrendChart({ points, unit, onLogFirst, className = '' }: W
         className={`flex-1 min-h-[156px] rounded-xl bg-surface-sub/40 border border-dashed border-border/60 p-5 flex flex-col items-center justify-center text-center gap-3 ${className}`}
       >
         <p className="text-sm text-muted-foreground max-w-xs">
-          No weigh-ins in this range yet. Add one and your trend will appear here.
+          Todavía no hay registros de peso en este período. Agregá uno para empezar a ver la tendencia.
         </p>
         {onLogFirst && (
           <button
@@ -68,7 +68,7 @@ export function WeightTrendChart({ points, unit, onLogFirst, className = '' }: W
             className="touch-target tactile-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90 transition-opacity"
           >
             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Add Weigh-In</span>
+            <span>Registrar peso</span>
           </button>
         )}
       </div>
@@ -76,7 +76,7 @@ export function WeightTrendChart({ points, unit, onLogFirst, className = '' }: W
   }
 
   const latest = clean[clean.length - 1];
-  const summary = `Weight trend, ${clean.length} weigh-in${clean.length === 1 ? '' : 's'}. Latest trend ${formatWeight(latest.trendKg, unit)}, scale ${formatWeight(latest.scaleKg, unit)} on ${latest.date}.`;
+  const summary = `Tendencia de peso, ${clean.length} weigh-in${clean.length === 1 ? '' : 's'}. Latest trend ${formatWeight(latest.trendKg, unit)}, scale ${formatWeight(latest.scaleKg, unit)} on ${latest.date}.`;
   const trendPts: Array<[number, number]> = clean.map((p, i) => [geo.xs[i], geo.yScale(p.trendKg)]);
   const a = scrub.active !== null ? clean[scrub.active] : null;
   const ticks = [geo.y0, (geo.y0 + geo.y1) / 2, geo.y1];
@@ -143,7 +143,7 @@ export function WeightTrendChart({ points, unit, onLogFirst, className = '' }: W
       </svg>
       {a && (
         <div data-testid="scrub-readout" className="mt-1 text-xs tabular-nums text-foreground" aria-live="polite">
-          {a.date} · scale {formatWeight(a.scaleKg, unit)} · trend {formatWeight(a.trendKg, unit)}
+          {a.date} · balanza {formatWeight(a.scaleKg, unit)} · tendencia {formatWeight(a.trendKg, unit)}
         </div>
       )}
       <div
@@ -153,7 +153,7 @@ export function WeightTrendChart({ points, unit, onLogFirst, className = '' }: W
         onBlur={scrub.onBlur}
         className="sr-only focus:not-sr-only focus:mt-1 focus:text-xs focus:text-muted-foreground"
       >
-        {summary} Use left and right arrow keys to read each weigh-in.
+        {summary} Usá las flechas izquierda y derecha para recorrer los registros de peso.
       </div>
     </div>
   );

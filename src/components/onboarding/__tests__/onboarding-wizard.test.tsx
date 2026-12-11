@@ -69,18 +69,18 @@ describe('OnboardingWizard & Gate', () => {
 
     // Step 1: Welcome, Units & Privacy Mode
     expect(screen.getByRole('dialog')).toBeInTheDocument();
-    expect(screen.getByText(/you can change these anytime in settings\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Podés cambiar estas opciones desde Ajustes\./i)).toBeInTheDocument();
 
     // Select Imperial units
     fireEvent.click(screen.getByRole('button', { name: /imperial/i }));
 
     // Select Local-Only Mode -> reveals online food search sub-toggle
-    fireEvent.click(screen.getByRole('button', { name: /local-only mode/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Modo solo local/i }));
     expect(isLocalOnlyMode()).toBe(true);
     expect(isOnlineFoodSearchAllowed()).toBe(false);
 
     const onlineSearchToggle = screen.getByRole('checkbox', {
-      name: /allow online food search/i,
+      name: /permitir la búsqueda en línea/i,
     });
     expect(onlineSearchToggle).not.toBeChecked();
     fireEvent.click(onlineSearchToggle);
@@ -88,56 +88,56 @@ describe('OnboardingWizard & Gate', () => {
     expect(isOnlineFoodSearchAllowed()).toBe(true);
 
     // Advance to Step 2
-    fireEvent.click(screen.getByRole('button', { name: /continue/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
 
     // Step 2: Your Goal & Pace
     expect(screen.getByRole('heading', { name: /what are you aiming for/i })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /lose weight/i }));
-    fireEvent.click(screen.getByRole('button', { name: /easy & gentle/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Bajar de peso/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Ritmo gradual/i }));
 
-    fireEvent.click(screen.getByRole('button', { name: /continue/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
 
     // Step 3: About You & Daily Movement (Imperial inputs!)
     expect(screen.getByRole('heading', { name: /quick snapshot/i })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /^female$/i }));
-    fireEvent.change(screen.getByLabelText(/age/i), { target: { value: '29' } });
-    fireEvent.change(screen.getByLabelText(/height \(ft\)/i), { target: { value: '5' } });
-    fireEvent.change(screen.getByLabelText(/height \(in\)/i), { target: { value: '6' } });
-    fireEvent.change(screen.getByLabelText(/weight \(lb\)/i), { target: { value: '143.3' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Femenino$/i }));
+    fireEvent.change(screen.getByLabelText(/edad/i), { target: { value: '29' } });
+    fireEvent.change(screen.getByLabelText(/Altura \(pies\)/i), { target: { value: '5' } });
+    fireEvent.change(screen.getByLabelText(/Altura \(pulgadas\)/i), { target: { value: '6' } });
+    fireEvent.change(screen.getByLabelText(/peso \(lb\)/i), { target: { value: '143.3' } });
 
     // 4 everyday movement cards
-    expect(screen.getByRole('button', { name: /mostly desk-based/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /lightly active/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Principalmente sedentario/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Actividad leve/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^active\b/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /very active/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Actividad intensa/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /^active\b/i }));
 
-    fireEvent.click(screen.getByRole('button', { name: /continue/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
 
     // Step 4: Food Style & Allergies (Local-Only -> MUST NOT mention AI)
     expect(screen.getByRole('heading', { name: /how do you like to eat/i })).toBeInTheDocument();
     const dialogEl = screen.getByRole('dialog');
     expect(dialogEl.textContent).not.toMatch(/\bAI\b/);
 
-    fireEvent.click(screen.getByRole('button', { name: /vegetarian/i }));
-    fireEvent.click(screen.getByRole('button', { name: /peanuts/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Vegetariana/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Maní/i }));
     fireEvent.change(screen.getByLabelText(/anything else/i), {
       target: { value: 'No cilantro' },
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /see my plan/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Ver mi plan/i }));
 
     // Step 5: Animated Target Reveal + Quick Tweak + Start Tracking
-    expect(screen.getByRole('heading', { name: /your daily plan is ready/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Tu plan diario está listo/i })).toBeInTheDocument();
     expect(screen.getByTestId('onboarding-calories-reveal')).toBeInTheDocument();
 
     // Open Quick Tweak and tweak calories slightly
-    fireEvent.click(screen.getByRole('button', { name: /quick tweak/i }));
-    const tweakCalInput = screen.getByLabelText(/daily calories/i);
+    fireEvent.click(screen.getByRole('button', { name: /Ajuste rápido/i }));
+    const tweakCalInput = screen.getByLabelText(/calorías diarias/i);
     fireEvent.change(tweakCalInput, { target: { value: '1950' } });
 
     // Complete onboarding
-    fireEvent.click(screen.getByRole('button', { name: /start tracking/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Empezar a registrar/i }));
 
     await waitFor(async () => {
       const saved = await db.userGoals.get('active');
@@ -162,27 +162,27 @@ describe('OnboardingWizard & Gate', () => {
     setServerLocalOnlyFlag(true, { silent: true });
     render(<OnboardingWizard open onClose={vi.fn()} />);
 
-    expect(screen.queryByRole('button', { name: /standard mode/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /local-only mode/i })).not.toBeInTheDocument();
-    expect(screen.getByText(/local-only mode is active/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Modo estándar/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Modo solo local/i })).not.toBeInTheDocument();
+    expect(screen.getByText(/El modo solo local está activo/i)).toBeInTheDocument();
   });
 
   it('mentions AI Meal Ideas in Step 4 when Standard Mode is active', () => {
     render(<OnboardingWizard open onClose={vi.fn()} />);
 
     // Step 1 -> Step 2 -> Step 3 -> Step 4
-    fireEvent.click(screen.getByRole('button', { name: /continue/i }));
-    fireEvent.click(screen.getByRole('button', { name: /continue/i }));
-    fireEvent.click(screen.getByRole('button', { name: /continue/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
 
-    expect(screen.getByText(/AI Meal Ideas/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ideas de comidas con IA/i)).toBeInTheDocument();
   });
 
   it('persists onboardingDismissedAt and localStorage marker when clicking Skip for now', async () => {
     const onClose = vi.fn();
     render(<OnboardingWizard open onClose={onClose} />);
 
-    fireEvent.click(screen.getByRole('button', { name: /skip for now/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Omitir por ahora/i }));
 
     await waitFor(async () => {
       const saved = await db.userGoals.get('active');
@@ -250,14 +250,14 @@ describe('OnboardingWizard & Gate', () => {
     const banner = await screen.findByTestId('first-run-targets-banner');
     expect(banner).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /set my targets/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Calcular mis objetivos/i }));
     expect(useLoggerStore.getState().isOnboardingOpen).toBe(true);
   });
 
   it('re-opens guided onboarding when clicking Redo Guided Setup in Settings GoalsCalculatorForm', () => {
     render(<GoalsCalculatorForm />);
 
-    const redoButton = screen.getByRole('button', { name: /redo guided setup/i });
+    const redoButton = screen.getByRole('button', { name: /Volver a la configuración guiada/i });
     expect(redoButton).toBeInTheDocument();
 
     fireEvent.click(redoButton);
@@ -270,11 +270,11 @@ describe('OnboardingWizard & Gate', () => {
 
     // Step 1: pick Imperial -> Step 2 -> Step 3
     fireEvent.click(screen.getByRole('button', { name: /imperial/i }));
-    fireEvent.click(screen.getByRole('button', { name: /continue/i }));
-    fireEvent.click(screen.getByRole('button', { name: /continue/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
 
     // Step 3: Age input allows clearing and intermediate typing without snapping back
-    const ageInput = screen.getByLabelText(/age/i) as HTMLInputElement;
+    const ageInput = screen.getByLabelText(/edad/i) as HTMLInputElement;
     fireEvent.change(ageInput, { target: { value: '' } });
     expect(ageInput.value).toBe('');
     fireEvent.change(ageInput, { target: { value: '2' } });
@@ -283,8 +283,8 @@ describe('OnboardingWizard & Gate', () => {
     expect(ageInput.value).toBe('28');
 
     // Step 3: Set Imperial height to 5 ft 6 in (167.6 cm), then clear ft -> heightCm MUST NOT become 15.2 cm
-    const heightFtInput = screen.getByLabelText(/height \(ft\)/i) as HTMLInputElement;
-    const heightInInput = screen.getByLabelText(/height \(in\)/i) as HTMLInputElement;
+    const heightFtInput = screen.getByLabelText(/Altura \(pies\)/i) as HTMLInputElement;
+    const heightInInput = screen.getByLabelText(/Altura \(pulgadas\)/i) as HTMLInputElement;
     fireEvent.change(heightFtInput, { target: { value: '5' } });
     fireEvent.change(heightInInput, { target: { value: '6' } });
 
@@ -307,14 +307,14 @@ describe('OnboardingWizard & Gate', () => {
     expect(heightInInput.value).toBe('6');
 
     // Advance Step 3 -> Step 4 -> Step 5
-    fireEvent.click(screen.getByRole('button', { name: /continue/i }));
-    fireEvent.click(screen.getByRole('button', { name: /see my plan/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Ver mi plan/i }));
 
     // Open Quick Tweak
-    fireEvent.click(screen.getByRole('button', { name: /quick tweak/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Ajuste rápido/i }));
 
-    const calInput = screen.getByLabelText(/daily calories/i) as HTMLInputElement;
-    const proInput = screen.getByLabelText(/protein \(g\)/i) as HTMLInputElement;
+    const calInput = screen.getByLabelText(/calorías diarias/i) as HTMLInputElement;
+    const proInput = screen.getByLabelText(/Proteínas \(g\)/i) as HTMLInputElement;
 
     // Simulate Backspace / intermediate typing: "200" -> "1" -> "1850"
     fireEvent.change(calInput, { target: { value: '200' } });
@@ -335,7 +335,7 @@ describe('OnboardingWizard & Gate', () => {
     expect(proInput.value).toBe('140');
 
     // Save and verify committed values
-    fireEvent.click(screen.getByRole('button', { name: /start tracking/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Empezar a registrar/i }));
 
     await waitFor(async () => {
       const saved = await db.userGoals.get('active');

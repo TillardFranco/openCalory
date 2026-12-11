@@ -117,11 +117,11 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
       // Open via trigger
-      fireEvent.click(screen.getByRole('button', { name: /nov 20, 2026/i }));
+      fireEvent.click(screen.getByRole('button', { name: /20.*noviembre.*2026/i }));
 
       const dialog = await screen.findByRole('dialog');
       expect(dialog).toBeInTheDocument();
-      expect(within(dialog).getByText(/november 2026/i)).toBeInTheDocument();
+      expect(within(dialog).getByText(/noviembre de 2026/i)).toBeInTheDocument();
 
       // Selected day has aria-current="date"
       const selectedDayBtn = within(dialog).getByRole('button', { name: /2026-11-20/i });
@@ -138,43 +138,43 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       );
 
       // Prev month shows October 2026 and its logged dot
-      fireEvent.click(within(dialog).getByRole('button', { name: /previous month/i }));
-      expect(within(dialog).getByText(/october 2026/i)).toBeInTheDocument();
+      fireEvent.click(within(dialog).getByRole('button', { name: /Mes anterior/i }));
+      expect(within(dialog).getByText(/octubre de 2026/i)).toBeInTheDocument();
       await waitFor(() => {
         expect(screen.getByTestId('calendar-dot-2026-10-05')).toBeInTheDocument();
       });
 
       // Next month across year boundary: Oct -> Nov -> Dec 2026 -> Jan 2027 -> Dec 2026 -> Nov 2026
-      fireEvent.click(within(dialog).getByRole('button', { name: /next month/i }));
-      expect(within(dialog).getByText(/november 2026/i)).toBeInTheDocument();
-      fireEvent.click(within(dialog).getByRole('button', { name: /next month/i }));
-      expect(within(dialog).getByText(/december 2026/i)).toBeInTheDocument();
-      fireEvent.click(within(dialog).getByRole('button', { name: /next month/i }));
+      fireEvent.click(within(dialog).getByRole('button', { name: /Mes siguiente/i }));
+      expect(within(dialog).getByText(/noviembre de 2026/i)).toBeInTheDocument();
+      fireEvent.click(within(dialog).getByRole('button', { name: /Mes siguiente/i }));
+      expect(within(dialog).getByText(/diciembre de 2026/i)).toBeInTheDocument();
+      fireEvent.click(within(dialog).getByRole('button', { name: /Mes siguiente/i }));
       expect(within(dialog).getByText(/january 2027/i)).toBeInTheDocument();
-      fireEvent.click(within(dialog).getByRole('button', { name: /previous month/i }));
-      expect(within(dialog).getByText(/december 2026/i)).toBeInTheDocument();
-      fireEvent.click(within(dialog).getByRole('button', { name: /previous month/i }));
-      expect(within(dialog).getByText(/november 2026/i)).toBeInTheDocument();
+      fireEvent.click(within(dialog).getByRole('button', { name: /Mes anterior/i }));
+      expect(within(dialog).getByText(/diciembre de 2026/i)).toBeInTheDocument();
+      fireEvent.click(within(dialog).getByRole('button', { name: /Mes anterior/i }));
+      expect(within(dialog).getByText(/noviembre de 2026/i)).toBeInTheDocument();
 
       fireEvent.click(within(dialog).getByRole('button', { name: /2026-11-10/i }));
       expect(onSelectDate).toHaveBeenCalledWith('2026-11-10');
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
       // Reopen and test Today button
-      fireEvent.click(screen.getByRole('button', { name: /nov 20, 2026/i }));
+      fireEvent.click(screen.getByRole('button', { name: /20.*noviembre.*2026/i }));
       const reopened = await screen.findByRole('dialog');
-      fireEvent.click(within(reopened).getByRole('button', { name: /^today$/i }));
+      fireEvent.click(within(reopened).getByRole('button', { name: /^Hoy$/i }));
       expect(onSelectDate).toHaveBeenCalledWith(getTodayIso());
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
       // Reopen and close via Escape
-      fireEvent.click(screen.getByRole('button', { name: /nov 20, 2026/i }));
+      fireEvent.click(screen.getByRole('button', { name: /20.*noviembre.*2026/i }));
       await screen.findByRole('dialog');
       fireEvent.keyDown(window, { key: 'Escape' });
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
       // Reopen and close via outside click
-      fireEvent.click(screen.getByRole('button', { name: /nov 20, 2026/i }));
+      fireEvent.click(screen.getByRole('button', { name: /20.*noviembre.*2026/i }));
       await screen.findByRole('dialog');
       fireEvent.mouseDown(screen.getByTestId('outside-area'));
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -184,7 +184,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       await db.foodLogs.put(makeEntry('nov-08', '2026-11-08', 'Yogurt'));
 
       const { unmount } = render(<HomePage />);
-      const homeTrigger = screen.getByRole('button', { name: /november 20/i });
+      const homeTrigger = screen.getByRole('button', { name: /20.*noviembre/i });
       fireEvent.click(homeTrigger);
 
       const homeDialog = await screen.findByRole('dialog');
@@ -193,13 +193,13 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       });
       fireEvent.click(within(homeDialog).getByRole('button', { name: /2026-11-08/i }));
       expect(useLoggerStore.getState().activeDate).toBe('2026-11-08');
-      expect(screen.getByRole('button', { name: /previous day/i })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /next day/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Día anterior/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Día siguiente/i })).toBeInTheDocument();
       unmount();
 
       useLoggerStore.setState({ activeDate: '2026-11-20' });
       render(<LogPage />);
-      const logTrigger = screen.getByRole('button', { name: /nov 20/i });
+      const logTrigger = screen.getByRole('button', { name: /20.*nov/i });
       fireEvent.click(logTrigger);
 
       const logDialog = await screen.findByRole('dialog');
@@ -208,8 +208,8 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       });
       fireEvent.click(within(logDialog).getByRole('button', { name: /2026-11-08/i }));
       expect(useLoggerStore.getState().activeDate).toBe('2026-11-08');
-      expect(screen.getByRole('button', { name: /previous day/i })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /next day/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Día anterior/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Día siguiente/i })).toBeInTheDocument();
     });
   });
 
@@ -226,7 +226,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
         <CopyFromDateDrawer open targetDate="2026-11-20" onClose={onClose} />
       );
 
-      const sourceDateInput = screen.getByLabelText(/source date/i) as HTMLInputElement;
+      const sourceDateInput = screen.getByLabelText(/Fecha de origen/i) as HTMLInputElement;
       expect(sourceDateInput.value).toBe('2026-11-19');
       await waitFor(() => expect(screen.getByText('Yesterday Toast')).toBeInTheDocument());
 
@@ -277,7 +277,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       await waitFor(() => expect(screen.getByText('Chicken Rice')).toBeInTheDocument());
       fireEvent.click(screen.getByLabelText(/select whey shake/i));
 
-      fireEvent.click(screen.getByRole('button', { name: /copy all/i }));
+      fireEvent.click(screen.getByRole('button', { name: /copiar todo/i }));
 
       await waitFor(async () => {
         const target = await db.foodLogs.where('date').equals('2026-11-20').toArray();
@@ -355,13 +355,13 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
 
       expect(screen.getByText('Rolled Oats')).toBeInTheDocument();
       expect(screen.getByText('Whole Egg')).toBeInTheDocument();
-      expect(screen.getByText(/180g total weight/i)).toBeInTheDocument();
+      expect(screen.getByText(/180\s*g de peso total/i)).toBeInTheDocument();
 
-      fireEvent.change(screen.getByPlaceholderText(/recipe title/i), {
+      fireEvent.change(screen.getByPlaceholderText(/por ejemplo, tostada con palta/i), {
         target: { value: 'Morning Oats & Eggs' },
       });
       await act(async () => {
-        fireEvent.click(screen.getByRole('button', { name: /save recipe/i }));
+        fireEvent.click(screen.getByRole('button', { name: /Guardar receta/i }));
       });
 
       await waitFor(async () => {
@@ -497,7 +497,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       const amountInput = screen.getByDisplayValue('2');
       fireEvent.change(amountInput, { target: { value: '1' } });
       expect(screen.getByText(/105 kcal/)).toBeInTheDocument();
-      expect(screen.getByText(/118g total weight/i)).toBeInTheDocument();
+      expect(screen.getByText(/118\s*g de peso total/i)).toBeInTheDocument();
     });
   });
 
@@ -569,10 +569,10 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       fireEvent.click(screen.getByLabelText(/select rolled oats/i));
       fireEvent.click(screen.getByLabelText(/select boiled egg/i));
 
-      const saveRecipeBtn = screen.getByRole('button', { name: /save as recipe/i });
+      const saveRecipeBtn = screen.getByRole('button', { name: /Guardar como receta/i });
       expect(saveRecipeBtn).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /copy to date/i })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /delete selected/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /copiar a otra fecha/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Eliminar selección/i })).toBeInTheDocument();
 
       await act(async () => {
         fireEvent.click(saveRecipeBtn);
@@ -583,13 +583,13 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       expect(within(modal).getByText('Boiled Egg')).toBeInTheDocument();
       expect(within(modal).queryByText('Black Coffee')).not.toBeInTheDocument();
       // 80g oats + 2 * 50g egg = 180g total weight
-      expect(within(modal).getByText(/180g total weight/i)).toBeInTheDocument();
+      expect(within(modal).getByText(/180\s*g de peso total/i)).toBeInTheDocument();
 
-      fireEvent.change(within(modal).getByPlaceholderText(/recipe title/i), {
+      fireEvent.change(within(modal).getByPlaceholderText(/por ejemplo, tostada con palta/i), {
         target: { value: 'Oats & Eggs Combo' },
       });
       await act(async () => {
-        fireEvent.click(within(modal).getByRole('button', { name: /save recipe/i }));
+        fireEvent.click(within(modal).getByRole('button', { name: /Guardar receta/i }));
       });
 
       await waitFor(async () => {
@@ -619,8 +619,8 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       fireEvent.click(screen.getByLabelText(/select jasmine rice/i));
 
       // Copy to Date flow
-      fireEvent.click(screen.getByRole('button', { name: /copy to date/i }));
-      const targetDateInput = screen.getByLabelText(/target date/i);
+      fireEvent.click(screen.getByRole('button', { name: /copiar a otra fecha/i }));
+      const targetDateInput = screen.getByLabelText(/Fecha de destino/i);
       fireEvent.change(targetDateInput, { target: { value: '2026-11-22' } });
       fireEvent.click(screen.getByRole('button', { name: /^copy \d|^confirm copy/i }));
 
@@ -640,7 +640,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       fireEvent.click(screen.getByLabelText(/select chicken breast/i));
       fireEvent.click(screen.getByLabelText(/select broccoli/i));
 
-      const deleteSelectedBtn = screen.getByRole('button', { name: /delete selected/i });
+      const deleteSelectedBtn = screen.getByRole('button', { name: /Eliminar selección/i });
       expect(container.innerHTML).not.toMatch(/#ef4444|text-red|bg-red|border-red/i);
       fireEvent.click(deleteSelectedBtn);
 
@@ -668,16 +668,16 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
 
       render(<MealSlotsView />);
 
-      const trigger = await screen.findByRole('button', { name: /copy from date/i });
+      const trigger = await screen.findByRole('button', { name: /Copiar desde otra fecha/i });
       fireEvent.click(trigger);
 
       const drawer = await screen.findByRole('dialog');
-      fireEvent.change(within(drawer).getByLabelText(/source date/i), {
+      fireEvent.change(within(drawer).getByLabelText(/Fecha de origen/i), {
         target: { value: '2026-11-12' },
       });
 
       await waitFor(() => expect(within(drawer).getByText('Tuna Melt')).toBeInTheDocument());
-      fireEvent.click(within(drawer).getByRole('button', { name: /copy all/i }));
+      fireEvent.click(within(drawer).getByRole('button', { name: /copiar todo/i }));
 
       await waitFor(async () => {
         const target = await db.foodLogs.where('date').equals('2026-11-20').toArray();
@@ -697,14 +697,14 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
 
       await screen.findByText('Oats');
       fireEvent.click(screen.getByRole('button', { name: /^select$/i }));
-      fireEvent.click(screen.getByRole('button', { name: /^select all$/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^Seleccionar todo$/i }));
 
       expect(screen.getByLabelText(/select oats/i)).toBeChecked();
       expect(screen.getByLabelText(/select whey/i)).toBeChecked();
-      expect(screen.getByTestId('multi-select-action-bar')).toHaveTextContent('2 selected');
+      expect(screen.getByTestId('multi-select-action-bar')).toHaveTextContent('2 seleccionados');
 
       // Clicking Clear deselects all
-      fireEvent.click(screen.getByRole('button', { name: /^clear$/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^Limpiar$/i }));
       expect(screen.getByLabelText(/select oats/i)).not.toBeChecked();
       expect(screen.queryByTestId('multi-select-action-bar')).not.toBeInTheDocument();
 

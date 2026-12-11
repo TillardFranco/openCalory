@@ -16,13 +16,13 @@ describe('BackupPanel', () => {
   it('renders backup export, CSV export, and import controls', () => {
     render(<BackupPanel />);
 
-    expect(screen.getByRole('button', { name: /export backup/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /food logs csv/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /daily summary csv/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /weigh-ins csv/i })).toBeInTheDocument();
-    expect(screen.getByText(/data backup & restore/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^merge$/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^replace$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Exportar copia de seguridad/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Registros de comidas en CSV/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Resumen diario en CSV/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Registros de peso en CSV/i })).toBeInTheDocument();
+    expect(screen.getByText(/Copias de seguridad y restauración/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Combinar$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Reemplazar$/i })).toBeInTheDocument();
   });
 
   it('triggers export and creates a downloadable JSON file', async () => {
@@ -37,13 +37,13 @@ describe('BackupPanel', () => {
 
     render(<BackupPanel />);
 
-    const exportBtn = screen.getByRole('button', { name: /export backup/i });
+    const exportBtn = screen.getByRole('button', { name: /Exportar copia de seguridad/i });
     fireEvent.click(exportBtn);
 
     await waitFor(() => {
       expect(backupModule.exportBackupJson).toHaveBeenCalled();
       expect(createObjectURLSpy).toHaveBeenCalled();
-      expect(screen.getByText(/backup exported successfully/i)).toBeInTheDocument();
+      expect(screen.getByText(/se exportó la copia de seguridad/i)).toBeInTheDocument();
     });
   });
 
@@ -87,21 +87,21 @@ describe('BackupPanel', () => {
 
     render(<BackupPanel />);
 
-    fireEvent.click(screen.getByRole('button', { name: /food logs csv/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Registros de comidas en CSV/i }));
     await waitFor(() => {
       expect(foodCsvSpy).toHaveBeenCalledTimes(1);
       expect(createObjectURLSpy).toHaveBeenCalledTimes(1);
-      expect(screen.getByText(/food logs csv exported/i)).toBeInTheDocument();
+      expect(screen.getByText(/se exportaron los registros de comidas/i)).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /daily summary csv/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Resumen diario en CSV/i }));
     await waitFor(() => {
       expect(summaryCsvSpy).toHaveBeenCalledTimes(1);
       expect(createObjectURLSpy).toHaveBeenCalledTimes(2);
       expect(screen.getByText(/daily summary csv exported/i)).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /weigh-ins csv/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Registros de peso en CSV/i }));
     await waitFor(() => {
       expect(weightCsvSpy).toHaveBeenCalledTimes(1);
       expect(createObjectURLSpy).toHaveBeenCalledTimes(3);
@@ -175,10 +175,10 @@ describe('BackupPanel', () => {
     render(<BackupPanel />);
 
     // Switch to replace mode
-    const replaceBtn = screen.getByRole('button', { name: /^replace$/i });
+    const replaceBtn = screen.getByRole('button', { name: /^Reemplazar$/i });
     fireEvent.click(replaceBtn);
 
-    expect(screen.getByText(/replace mode:/i)).toBeInTheDocument();
+    expect(screen.getByText(/^Reemplazar$/i)).toBeInTheDocument();
 
     const file = new File(['{"version": 1}'], 'replace.json', { type: 'application/json' });
     const fileInput = screen.getByTestId('backup-file-input');
@@ -188,7 +188,7 @@ describe('BackupPanel', () => {
     await waitFor(() => {
       expect(screen.getByTestId('replace-confirm-modal')).toBeInTheDocument();
     });
-    fireEvent.click(screen.getByRole('button', { name: /^cancel$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Cancelar$/i }));
     expect(screen.queryByTestId('replace-confirm-modal')).not.toBeInTheDocument();
     expect(importSpy).not.toHaveBeenCalled();
 
@@ -197,7 +197,7 @@ describe('BackupPanel', () => {
     await waitFor(() => {
       expect(screen.getByTestId('replace-confirm-modal')).toBeInTheDocument();
     });
-    fireEvent.click(screen.getByRole('button', { name: /replace all data/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Reemplazar todos los datos/i }));
 
     await waitFor(() => {
       expect(importSpy).toHaveBeenCalledWith(expect.any(String), 'replace');
@@ -219,7 +219,7 @@ describe('BackupPanel', () => {
     });
 
     render(<BackupPanel />);
-    fireEvent.click(screen.getByRole('button', { name: /^replace$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Reemplazar$/i }));
 
     const file = new File(['{"version": 2}'], 'replace.json', { type: 'application/json' });
     fireEvent.change(screen.getByTestId('backup-file-input'), {
@@ -229,7 +229,7 @@ describe('BackupPanel', () => {
     await waitFor(() => {
       expect(screen.getByTestId('replace-confirm-modal')).toBeInTheDocument();
     });
-    fireEvent.click(screen.getByRole('button', { name: /replace all data/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Reemplazar todos los datos/i }));
 
     await waitFor(() => {
       expect(

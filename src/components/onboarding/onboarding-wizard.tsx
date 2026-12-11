@@ -388,7 +388,7 @@ export function OnboardingWizard({ open, onClose, initialGoals = null }: Onboard
             <div
               className="grid grid-cols-5 gap-1.5"
               role="progressbar"
-              aria-label="Setup progress"
+              aria-label="Progreso de la configuración"
               aria-valuemin={1}
               aria-valuemax={TOTAL_STEPS}
               aria-valuenow={draft.step}
@@ -418,7 +418,7 @@ export function OnboardingWizard({ open, onClose, initialGoals = null }: Onboard
             disabled={isSaving}
             className="touch-target tactile-press px-3 py-1.5 rounded-full text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-surface-sub transition-colors shrink-0"
           >
-            Skip for now
+            Omitir por ahora
           </button>
         </div>
 
@@ -529,7 +529,7 @@ export function OnboardingWizard({ open, onClose, initialGoals = null }: Onboard
               className="touch-target tactile-press inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full liquid-pill-glass text-xs sm:text-sm font-semibold text-foreground"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Back</span>
+              <span>Volver</span>
             </button>
           ) : (
             <span aria-hidden="true" />
@@ -545,7 +545,7 @@ export function OnboardingWizard({ open, onClose, initialGoals = null }: Onboard
               }}
               className="touch-target inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full liquid-pill-primary text-xs sm:text-sm font-semibold"
             >
-              <span>{draft.step === 4 ? 'See My Plan' : 'Continue'}</span>
+              <span>{draft.step === 4 ? "Ver mi plan" : "Continuar"}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           ) : (
@@ -555,7 +555,7 @@ export function OnboardingWizard({ open, onClose, initialGoals = null }: Onboard
               onClick={() => void handleComplete()}
               className="touch-target inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full liquid-pill-primary text-xs sm:text-sm font-semibold disabled:opacity-60"
             >
-              <span>{isSaving ? 'Saving...' : 'Start Tracking'}</span>
+              <span>{isSaving ? 'Saving...' : "Empezar a registrar"}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           )}

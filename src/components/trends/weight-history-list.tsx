@@ -51,7 +51,7 @@ export function WeightHistoryList({
       await db.weightLogs.delete(entry.id);
       triggerHaptic(12);
       showUndoToast({
-        message: `Removed weigh-in (${formatWeight(entry.weightKg, unit)})`,
+        message: `Se eliminó weigh-in (${formatWeight(entry.weightKg, unit)})`,
         onUndo: async () => {
           await db.weightLogs.put(snapshot);
         },
@@ -63,7 +63,7 @@ export function WeightHistoryList({
 
   return (
     <section
-      aria-label="Weight History"
+      aria-label="Historial de peso"
       data-testid="weight-history-list"
       className={`bg-card border border-border/50 rounded-2xl p-4 sm:p-5 space-y-3.5 ${className}`}
     >
@@ -74,7 +74,7 @@ export function WeightHistoryList({
           </div>
           <div className="min-w-0">
             <h2 className="text-base font-bold tracking-tight text-foreground">
-              Weight History
+              Historial de peso
             </h2>
             <p className="text-xs text-muted-foreground tabular-nums">
               {sortedEntries.length} {sortedEntries.length === 1 ? 'weigh-in' : 'weigh-ins'} logged
@@ -85,9 +85,9 @@ export function WeightHistoryList({
 
       {sortedEntries.length === 0 ? (
         <div className="rounded-xl bg-surface-sub/60 border border-border/40 p-6 text-center space-y-2.5">
-          <p className="text-sm font-semibold text-foreground">No weigh-ins logged yet</p>
+          <p className="text-sm font-semibold text-foreground">Todavía no registraste tu peso</p>
           <p className="text-xs text-muted-foreground max-w-[34ch] mx-auto leading-relaxed">
-            Record periodic scale weights to smooth daily fluctuations and unlock adaptive TDEE tracking.
+            Registrá tu peso periódicamente para ver la tendencia y estimar tu gasto energético.
           </p>
           <button
             type="button"
@@ -98,7 +98,7 @@ export function WeightHistoryList({
             className="tactile-press mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90"
           >
             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Log First Weigh-In</span>
+            <span>Registrar primer peso</span>
           </button>
         </div>
       ) : (
@@ -147,7 +147,7 @@ export function WeightHistoryList({
                       triggerHaptic(8);
                       onEdit(entry);
                     }}
-                    aria-label={`Edit weigh-in ${entry.date}`}
+                    aria-label={`Editar registro de peso del ${entry.date}`}
                     className="touch-target tactile-press w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-sub"
                   >
                     <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
@@ -155,7 +155,7 @@ export function WeightHistoryList({
                   <button
                     type="button"
                     onClick={() => void handleDelete(entry)}
-                    aria-label={`Delete weigh-in ${entry.date}`}
+                    aria-label={`Eliminar registro de peso del ${entry.date}`}
                     className="touch-target tactile-press w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-sub"
                   >
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />

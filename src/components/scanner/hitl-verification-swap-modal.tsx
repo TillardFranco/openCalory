@@ -27,9 +27,9 @@ export interface HitlVerificationSwapModalProps {
 
 const MANUAL_EMPTY = { name: '', grams: '100', calories: '100', protein: '0', carbs: '0', fat: '0' };
 const MANUAL_MACRO_COLS = [
-  { key: 'protein', label: 'Protein / 100g', placeholder: 'Protein' },
-  { key: 'carbs', label: 'Carbs / 100g', placeholder: 'Carbs' },
-  { key: 'fat', label: 'Fat / 100g', placeholder: 'Fat' },
+  { key: 'protein', label: "Proteínas por 100 g", placeholder: "Proteínas" },
+  { key: 'carbs', label: "Carbohidratos por 100 g", placeholder: "Carbohidratos" },
+  { key: 'fat', label: "Grasas por 100 g", placeholder: "Grasas" },
 ] as const;
 
 const round2 = (v: number) => Math.round((v + Number.EPSILON) * 100) / 100;
@@ -211,7 +211,7 @@ export function HitlVerificationSwapModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={targetItem ? 'Verify or swap food' : 'Add ingredient'}
+      aria-label={targetItem ? "Verificar o reemplazar alimento" : "Agregar ingrediente"}
       className="modal-viewport-overlay z-50 flex flex-col justify-end sm:items-center sm:justify-center sm:p-6 bg-black/72 animate-backdrop-in"
       onClick={onClose}
     >
@@ -223,16 +223,16 @@ export function HitlVerificationSwapModal({
         <div className="flex items-center justify-between pb-3 border-b border-border shrink-0">
           <div>
             <h2 className="text-sm font-semibold text-foreground">
-              {targetItem ? `Verify or Swap "${targetItem.name}"` : 'Add Missing Ingredient'}
+              {targetItem ? `Verificar o reemplazar "${targetItem.name}"` : "Agregar ingrediente faltante"}
             </h2>
             <p className="text-[11px] text-muted-foreground">
-              {targetItem ? 'Preserves current grams while updating nutrition facts' : 'Search verified database or enter manually'}
+              {targetItem ? "Conservá el peso y actualizá los valores nutricionales." : "Buscá en el catálogo o ingresá un alimento manualmente."}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label="Cerrar ventana"
             className="touch-target macro-spring active:scale-90 p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -251,7 +251,7 @@ export function HitlVerificationSwapModal({
                 if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
                 searchDebounceRef.current = setTimeout(() => executeSearch(val), 80);
               }}
-              placeholder="Search staples, USDA, or saved foods..."
+              placeholder="Buscá en el catálogo o entre tus alimentos"
               className="w-full pl-9 pr-9 py-2 text-base sm:text-xs rounded-xl bg-surface-sub border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground/60"
               autoFocus
             />
@@ -262,7 +262,7 @@ export function HitlVerificationSwapModal({
 
           {results.length > 0 && (
             <div className="space-y-2">
-              <span className="text-[11px] font-semibold text-muted-foreground block">Search Results:</span>
+              <span className="text-[11px] font-semibold text-muted-foreground block">Resultados de búsqueda</span>
               {results.map((food) => (
                 <button
                   key={food.id}
@@ -284,7 +284,7 @@ export function HitlVerificationSwapModal({
                       <span className="text-[var(--macro-carbs)]">{food.nutrientsPerBasis.carbs}g C</span> &bull;{' '}
                       <span className="text-[var(--macro-fat)]">{food.nutrientsPerBasis.fat}g F</span>
                       <span className="text-[10px] ml-1 opacity-70">
-                        ({food.basis === 'perServing' ? `${food.servingSize}${food.servingUnit}` : 'per 100g'})
+                        ({food.basis === 'perServing' ? `${food.servingSize}${food.servingUnit}` : "por 100 g"})
                       </span>
                     </p>
                   </div>
@@ -297,18 +297,18 @@ export function HitlVerificationSwapModal({
           )}
 
           {query.trim() && !isSearching && results.length === 0 && (
-            <div className="py-2 text-center text-xs text-muted-foreground">No verified foods found matching &ldquo;{query}&rdquo;.</div>
+            <div className="py-2 text-center text-xs text-muted-foreground">No encontramos alimentos verificados para &ldquo;{query}&rdquo;.</div>
           )}
 
           {!targetItem && (
             <div className="pt-2 border-t border-border">
-              <span className="text-[11px] font-semibold text-muted-foreground block mb-2">Or enter ingredient manually:</span>
+              <span className="text-[11px] font-semibold text-muted-foreground block mb-2">También podés cargar el ingrediente manualmente.</span>
               <form onSubmit={handleAddManualIngredient} className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Ingredient Name</label>
+                  <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Nombre del ingrediente</label>
                   <input
                     type="text"
-                    placeholder="Ingredient Name"
+                    placeholder="Nombre del ingrediente"
                     value={manual.name}
                     onChange={(e) => setManual((m) => ({ ...m, name: e.target.value }))}
                     required
@@ -317,7 +317,7 @@ export function HitlVerificationSwapModal({
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Portion (grams)</label>
+                    <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Porción (gramos)</label>
                     <input
                       type="number"
                       placeholder="Grams"
@@ -329,10 +329,10 @@ export function HitlVerificationSwapModal({
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Calories per 100g</label>
+                    <label className="text-[11px] font-semibold text-muted-foreground block mb-1">Calorías por 100 g</label>
                     <input
                       type="number"
-                      placeholder="Calories per 100g"
+                      placeholder="Calorías por 100 g"
                       value={manual.calories}
                       onChange={(e) => setManual((m) => ({ ...m, calories: e.target.value }))}
                       min="0"
@@ -363,7 +363,7 @@ export function HitlVerificationSwapModal({
                     className="macro-spring active:scale-95 w-full py-2.5 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-1.5"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Add to Meal</span>
+                    <span>Agregar a la comida</span>
                   </button>
                 </div>
               </form>

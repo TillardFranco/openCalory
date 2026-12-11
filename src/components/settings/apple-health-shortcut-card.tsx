@@ -22,8 +22,8 @@ type CopyField =
   | 'import-steps';
 
 const DIRECTION_TAB_OPTIONS = [
-  { value: 'export' as const, id: 'apple-health-tab-export', label: 'Export to Apple Health', icon: ArrowUpRight },
-  { value: 'import' as const, id: 'apple-health-tab-import', label: 'Import from Apple Health', icon: ArrowDownLeft },
+  { value: 'export' as const, id: 'apple-health-tab-export', label: "Exportar a Salud de Apple", icon: ArrowUpRight },
+  { value: 'import' as const, id: 'apple-health-tab-import', label: "Importar desde Salud de Apple", icon: ArrowDownLeft },
 ] as const;
 
 const DEFAULT_ORIGIN = 'https://your-opencalory.vercel.app';
@@ -41,7 +41,7 @@ const C = ({ children }: { children: React.ReactNode }) => <code className="font
 const B = ({ children }: { children: React.ReactNode }) => <strong className="text-foreground font-medium">{children}</strong>;
 
 function CopySnippetButton({
-  copied, label, copiedLabel = 'Copied', onClick,
+  copied, label, copiedLabel = "Copiado", onClick,
 }: {
   copied: boolean;
   label: string;
@@ -164,15 +164,15 @@ export function AppleHealthShortcutCard() {
   ].join('\n\n');
 
   return (
-    <section aria-label="Apple Health iOS Shortcut" className="bg-card border border-border/50 rounded-2xl p-4 sm:p-5 space-y-3.5">
+    <section aria-label="Atajo de iOS para Salud de Apple" className="bg-card border border-border/50 rounded-2xl p-4 sm:p-5 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <div className="w-9 h-9 rounded-2xl bg-[var(--macro-fiber)]/15 flex items-center justify-center text-[var(--macro-fiber)] shrink-0">
             <Smartphone className="w-4 h-4" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-base font-bold text-foreground tracking-tight">Apple Health iOS Shortcut</h2>
-            <p className="text-xs text-muted-foreground">Two-way weigh-in sync with Apple Health via iOS Shortcuts</p>
+            <h2 className="text-base font-bold text-foreground tracking-tight">Atajo de iOS para Salud de Apple</h2>
+            <p className="text-xs text-muted-foreground">Sincronizá los registros de peso en ambas direcciones con Atajos de iOS.</p>
           </div>
         </div>
 
@@ -180,32 +180,32 @@ export function AppleHealthShortcutCard() {
           type="button"
           onClick={() => void checkShortcutStatus()}
           disabled={isChecking}
-          aria-label="Refresh shortcut API status"
+          aria-label="Actualizar el estado de la API del atajo"
           className="touch-target tactile-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-surface-sub text-foreground hover:bg-surface-elevated disabled:opacity-50 shrink-0"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isChecking ? 'animate-spin' : ''}`} aria-hidden="true" />
-          <span>{isChecking ? 'Checking...' : 'Check Status'}</span>
+          <span>{isChecking ? 'Checking...' : "Verificar estado"}</span>
         </button>
       </div>
 
       <details className="group rounded-xl bg-surface-sub/60 border border-border/50 p-3 space-y-3 text-xs">
         <summary className="cursor-pointer select-none list-none flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="font-semibold text-foreground">Setup Guide &amp; Endpoint Details</span>
+            <span className="font-semibold text-foreground">Guía de configuración y detalles de la API</span>
             {configured === true && connected ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--macro-carbs)]">
-                <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" /><span>Connected</span>
+                <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" /><span>Conectado</span>
               </span>
             ) : configured === true ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground">
-                <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /><span>Awaiting Shortcut Setup</span>
+                <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /><span>Falta configurar el atajo</span>
               </span>
             ) : configured === false ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--neutral-over)]">
-                <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /><span>Not Configured</span>
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /><span>Sin configurar</span>
               </span>
             ) : (
-              <span className="text-[11px] text-muted-foreground">Checking...</span>
+              <span className="text-[11px] text-muted-foreground">Verificando…</span>
             )}
           </div>
           <span className="text-[10px] text-muted-foreground group-open:hidden shrink-0">Show</span>
@@ -215,24 +215,24 @@ export function AppleHealthShortcutCard() {
         <div className="bg-surface-sub rounded-xl p-3 space-y-2 text-xs mt-2.5">
           {configured === false && (
             <p className="text-[11px] text-[var(--neutral-over)]">
-              Set <C>SHORTCUT_API_KEY</C> in your server environment variables to enable these endpoints.
+              Set <C>SHORTCUT_API_KEY</C> entre las variables de entorno del servidor para habilitar estas rutas.
             </p>
           )}
           {configured === true && !connected && (
             <p className="text-[11px] text-muted-foreground">
-              Server API key is ready. Build and run your iOS Shortcut once to verify and mark this integration as <B>Connected</B>.
+              La clave de la API está lista. Creá y ejecutá el atajo una vez para marcar la integración como <B>Conectado</B>.
             </p>
           )}
           {configured === true && connected && lastSyncedAt && (
             <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-              <span>Last Shortcut Sync</span>
+              <span>Última sincronización del atajo</span>
               <span className="font-mono text-[10px] text-foreground tabular-nums">{new Date(lastSyncedAt).toLocaleString()}</span>
             </div>
           )}
           <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Detected Timezone</span>
+              <span>Zona horaria detectada</span>
             </span>
             <span className="font-mono text-[10px] text-foreground">{timeZone}</span>
           </div>
@@ -241,7 +241,7 @@ export function AppleHealthShortcutCard() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <SegmentedControl
             role="tablist"
-            ariaLabel="Apple Health shortcut direction"
+            ariaLabel="Dirección del atajo de Salud de Apple"
             options={DIRECTION_TAB_OPTIONS}
             value={direction}
             onChange={(next) => { triggerHaptic(6); setDirection(next); }}
@@ -257,20 +257,20 @@ export function AppleHealthShortcutCard() {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-card border border-border font-mono text-[10px] font-semibold text-foreground">GET</span>
-                    <span className="text-[11px] text-muted-foreground">Export Endpoint URL</span>
+                    <span className="text-[11px] text-muted-foreground">URL de exportación</span>
                   </div>
-                  <CopySnippetButton copied={copiedField === 'export-url'} label="Copy URL" onClick={() => void handleCopy('export-url', exportEndpointUrl)} />
+                  <CopySnippetButton copied={copiedField === 'export-url'} label="Copiar URL" onClick={() => void handleCopy('export-url', exportEndpointUrl)} />
                 </div>
                 <div className="font-mono text-[11px] text-foreground bg-card border border-border rounded-lg px-2.5 py-1.5 break-all">{exportEndpointUrl}</div>
                 <p className="text-[11px] text-muted-foreground leading-relaxed">
-                  Only returns manual weigh-ins logged for today&apos;s date (ignoring backfilled past entries and imported Apple Health rows so two-way sync never loops). When none exists for today, returns <C>200 OK</C> with <C>&quot;id&quot;: null</C> so <em>If id has any value</em> cleanly skips logging.
+                  Devuelve el peso registrado manualmente para hoy. Omite registros anteriores e importados desde Salud de Apple para evitar duplicados. Si hoy no hay un registro, devuelve <C>200 OK</C> con <C>&quot;id&quot;: null</C> so <em>If id has any value</em> cleanly skips logging.
                 </p>
               </div>
 
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-muted-foreground">Request Header</span>
-                  <CopySnippetButton copied={copiedField === 'export-header'} label="Copy Header" onClick={() => void handleCopy('export-header', authHeaderSnippet)} />
+                  <span className="text-[11px] text-muted-foreground">Encabezado de la solicitud</span>
+                  <CopySnippetButton copied={copiedField === 'export-header'} label="Copiar encabezado" onClick={() => void handleCopy('export-header', authHeaderSnippet)} />
                 </div>
                 <div className="font-mono text-[11px] text-foreground bg-card border border-border rounded-lg px-2.5 py-1.5 break-all">{authHeaderSnippet}</div>
               </div>
@@ -279,7 +279,7 @@ export function AppleHealthShortcutCard() {
             <div className="bg-surface-sub rounded-xl p-3 space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="font-semibold text-foreground">
-                  {latestManualEntry ? 'Latest Weigh-In JSON Preview' : 'Sample JSON Response'}
+                  {latestManualEntry ? "Último registro de peso en JSON" : "Ejemplo de respuesta JSON"}
                 </span>
                 <span className="text-muted-foreground tabular-nums">
                   {previewPayload.weight_kg} kg &middot; {previewPayload.weight_lb} lb
@@ -292,46 +292,46 @@ export function AppleHealthShortcutCard() {
 
             <div className="bg-surface-sub rounded-xl p-3 space-y-2.5 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-foreground">5-Step iOS Personal Automation Guide</span>
-                <CopySnippetButton copied={copiedField === 'export-steps'} label="Copy Steps" copiedLabel="Copied Guide" onClick={() => void handleCopy('export-steps', exportStepsText)} />
+                <span className="font-semibold text-foreground">Automatización personal en iOS en cinco pasos</span>
+                <CopySnippetButton copied={copiedField === 'export-steps'} label="Copiar pasos" copiedLabel="Guía copiada" onClick={() => void handleCopy('export-steps', exportStepsText)} />
               </div>
               <ol className="list-decimal list-inside space-y-2.5 text-[11px] text-muted-foreground leading-relaxed">
                 <li>
-                  <B>Get Contents of URL:</B> Call <C>GET {exportEndpointUrl}</C> with header <C>Authorization: Bearer &lt;key&gt;</C>.
+                  <B>Obtener contenido de URL</B> Call <C>GET {exportEndpointUrl}</C> con el encabezado <C>Authorization: Bearer &lt;key&gt;</C>.
                 </li>
                 <li>
-                  <B>Get Dictionary Value &amp; Validate:</B>
+                  <B>Obtener valor del diccionario y validar</B>
                   <ul className="list-disc list-inside pl-3 mt-1 space-y-1">
-                    <li>Get Value for <C>id</C> in <C>Contents of URL</C>.</li>
-                    <li>Get Value for <C>weight_kg</C> in <C>Contents of URL</C>.</li>
-                    <li><B>If</B> <C>weight_kg</C> (<C>Dictionary Value</C>) is less than or equal to <C>0</C> &rarr; <B>Stop this shortcut</B>. (Also verify <C>id</C> has a value if no entry exists today.)</li>
-                    <li><B>End If</B></li>
+                    <li>Obtener el valor de <C>id</C> in <C>Contenido de URL</C>.</li>
+                    <li>Obtener el valor de <C>weight_kg</C> in <C>Contenido de URL</C>.</li>
+                    <li><B>If</B> <C>weight_kg</C> (<C>Valor del diccionario</C>) es menor o igual que <C>0</C> &rarr; <B>Detener este atajo</B>. (Also verify <C>id</C> tiene un valor cuando hoy no hay un registro.)</li>
+                    <li><B>Fin del condicional</B></li>
                   </ul>
                 </li>
                 <li>
-                  <B>Parse Date &amp; Check Deduplication File:</B>
+                  <B>Leer la fecha y comprobar si ya se registró</B>
                   <ul className="list-disc list-inside pl-3 mt-1 space-y-1">
-                    <li>Get Value for <C>recorded_at</C> in <C>Contents of URL</C>.</li>
-                    <li><B>Get dates from</B> <C>recorded_at</C> (<C>Dictionary Value</C>).</li>
-                    <li><B>Get file from</B> <C>Shortcuts</C> at path <C>opencalory-last-weight-id.txt</C> (with <em>Error If Not Found</em> turned off).</li>
+                    <li>Obtener el valor de <C>recorded_at</C> in <C>Contenido de URL</C>.</li>
+                    <li><B>Obtener fechas de</B> <C>recorded_at</C> (<C>Valor del diccionario</C>).</li>
+                    <li><B>Obtener archivo de</B> <C>Shortcuts</C> en la ruta <C>opencalory-last-weight-id.txt</C> (con <em>Mostrar error si no se encuentra</em> desactivado).</li>
                   </ul>
                 </li>
                 <li>
-                  <B>Log Health Sample &amp; Save ID:</B>
+                  <B>Registrar el peso en Salud y guardar el ID</B>
                   <ul className="list-disc list-inside pl-3 mt-1 space-y-1">
                     <li>
-                      <B>If</B> <C>File</C> is not <C>id</C> (<C>Dictionary Value</C>):
+                      <B>If</B> <C>File</C> es distinto de <C>id</C> (<C>Valor del diccionario</C>):
                       <ul className="list-disc list-inside pl-3.5 mt-1 space-y-1">
-                        <li><B>Log Health Sample:</B> Type = <C>Weight</C>, Value = <C>weight_kg</C> (<C>Dictionary Value</C>) <C>kg</C>, Date = <C>Dates</C>.</li>
-                        <li><B>Text:</B> Set to <C>id</C> (<C>Dictionary Value</C>).</li>
-                        <li><B>Save</B> <C>Text</C> to <C>Shortcuts</C> (path: <C>opencalory-last-weight-id.txt</C>, with <em>Overwrite If File Already Exists</em> turned on).</li>
+                        <li><B>Registrar muestra de Salud</B> Tipo = <C>Peso</C>, valor = <C>weight_kg</C> (<C>Valor del diccionario</C>) <C>kg</C>, fecha = <C>Dates</C>.</li>
+                        <li><B>Texto</B> Establecer en <C>id</C> (<C>Valor del diccionario</C>).</li>
+                        <li><B>Guardar</B> <C>Text</C> to <C>Shortcuts</C> (ruta: <C>opencalory-last-weight-id.txt</C>, con <em>Sobrescribir si el archivo ya existe</em> activado).</li>
                       </ul>
                     </li>
-                    <li><B>End If</B></li>
+                    <li><B>Fin del condicional</B></li>
                   </ul>
                 </li>
                 <li>
-                  <B>Automate Daily Sync:</B> Open the <B>Automation</B> tab in Shortcuts &rarr; tap <B>+</B> &rarr; <B>Time of Day</B> &rarr; set your preferred daily sync time (e.g., <C>11:30 PM</C>), select <B>Daily</B> and <B>Run Immediately</B> &rarr; tap <B>Next</B> and choose your shortcut (<C>Run Shortcut</C> &rarr; select the shortcut you built).
+                  <B>Automatizar la sincronización diaria</B> Abrí la pestaña <B>Automation</B> en Atajos &rarr; tocá <B>+</B> &rarr; <B>Momento del día</B> &rarr; elegí la hora de sincronización (por ejemplo, <C>11:30 PM</C>), seleccioná <B>Diariamente</B> and <B>Ejecutar inmediatamente</B> &rarr; tocá <B>Siguiente</B> y elegí tu atajo (<C>Ejecutar atajo</C> &rarr; seleccioná el atajo que creaste).
                 </li>
               </ol>
             </div>
@@ -343,20 +343,20 @@ export function AppleHealthShortcutCard() {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-card border border-border font-mono text-[10px] font-semibold text-foreground">POST</span>
-                    <span className="text-[11px] text-muted-foreground">Import Endpoint URL</span>
+                    <span className="text-[11px] text-muted-foreground">URL de importación</span>
                   </div>
-                  <CopySnippetButton copied={copiedField === 'import-url'} label="Copy URL" onClick={() => void handleCopy('import-url', importEndpointUrl)} />
+                  <CopySnippetButton copied={copiedField === 'import-url'} label="Copiar URL" onClick={() => void handleCopy('import-url', importEndpointUrl)} />
                 </div>
                 <div className="font-mono text-[11px] text-foreground bg-card border border-border rounded-lg px-2.5 py-1.5 break-all">{importEndpointUrl}</div>
                 <p className="text-[11px] text-muted-foreground leading-relaxed">
-                  Upserts one Apple Health weigh-in per calendar day (<C>w_apple_health_&lt;YYYY-MM-DD&gt;</C>, valid range 20&ndash;400 kg). Imported entries are excluded from <C>GET /api/weight/latest</C> by default to prevent echo loops.
+                  Upserts one Apple Health weigh-in per calendar day (<C>w_apple_health_&lt;YYYY-MM-DD&gt;</C>, entre 20 y 400 kg). La ruta <C>GET /api/weight/latest</C> omite los registros importados para evitar duplicados.
                 </p>
               </div>
 
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-muted-foreground">Request Headers</span>
-                  <CopySnippetButton copied={copiedField === 'import-header'} label="Copy Headers" onClick={() => void handleCopy('import-header', importHeadersSnippet)} />
+                  <span className="text-[11px] text-muted-foreground">Encabezados de la solicitud</span>
+                  <CopySnippetButton copied={copiedField === 'import-header'} label="Copiar encabezados" onClick={() => void handleCopy('import-header', importHeadersSnippet)} />
                 </div>
                 <pre className="font-mono text-[11px] text-foreground bg-card border border-border rounded-lg px-2.5 py-1.5 overflow-x-auto leading-relaxed">
                   {importHeadersSnippet}
@@ -366,8 +366,8 @@ export function AppleHealthShortcutCard() {
 
             <div className="bg-surface-sub rounded-xl p-3 space-y-1.5">
               <div className="flex items-center justify-between gap-2 text-[11px]">
-                <span className="font-semibold text-foreground">JSON Request Body</span>
-                <CopySnippetButton copied={copiedField === 'import-body'} label="Copy Body" copiedLabel="Copied Body" onClick={() => void handleCopy('import-body', importBodySnippet)} />
+                <span className="font-semibold text-foreground">Cuerpo JSON de la solicitud</span>
+                <CopySnippetButton copied={copiedField === 'import-body'} label="Copiar cuerpo" copiedLabel="Cuerpo copiado" onClick={() => void handleCopy('import-body', importBodySnippet)} />
               </div>
               <pre className="font-mono text-[11px] tabular-nums text-foreground bg-card border border-border rounded-lg p-2.5 overflow-x-auto leading-relaxed">
                 {importBodySnippet}
@@ -379,21 +379,21 @@ export function AppleHealthShortcutCard() {
 
             <div className="bg-surface-sub rounded-xl p-3 space-y-2.5 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-foreground">4-Step Apple Health Import Guide</span>
-                <CopySnippetButton copied={copiedField === 'import-steps'} label="Copy Steps" copiedLabel="Copied Guide" onClick={() => void handleCopy('import-steps', importStepsText)} />
+                <span className="font-semibold text-foreground">Importar desde Salud de Apple en cuatro pasos</span>
+                <CopySnippetButton copied={copiedField === 'import-steps'} label="Copiar pasos" copiedLabel="Guía copiada" onClick={() => void handleCopy('import-steps', importStepsText)} />
               </div>
               <ol className="list-decimal list-inside space-y-2.5 text-[11px] text-muted-foreground leading-relaxed">
                 <li>
-                  <B>Find Health Samples:</B> Type = <C>Weight</C>, Filter = <C>Start Date is in the last 1 day</C>, Sort by = <C>Start Date</C> (<C>Latest First</C>), Limit = <C>1</C>.
+                  <B>Buscar muestras de Salud</B> Tipo = <C>Peso</C>, filtro = <C>Fecha de inicio en el último día</C>, ordenar por = <C>Fecha de inicio</C> (<C>Más reciente primero</C>), límite = <C>1</C>.
                 </li>
                 <li>
-                  <B>Validate Sample:</B> <B>If</B> <C>Health Samples</C> does not have any value &rarr; <B>Stop this shortcut</B>. Read its numeric <C>Value</C> (kg or lb) and <C>Start Date</C>.
+                  <B>Validar muestra</B> <B>If</B> <C>Muestras de Salud</C> no contiene ningún valor &rarr; <B>Detener este atajo</B>. Read its numeric <C>Value</C> (kg or lb) and <C>Fecha de inicio</C>.
                 </li>
                 <li>
-                  <B>Get Contents of URL:</B> Set Method to <C>POST</C>, URL to <C>{importEndpointUrl}</C>, add headers <C>Authorization: Bearer &lt;key&gt;</C> and <C>Content-Type: application/json</C>, and send Request Body as <C>JSON</C> with <C>weight_kg</C> (or <C>weight_lb</C>), <C>tz: &quot;{timeZone}&quot;</C>, and <C>recorded_at</C> (from <C>Start Date</C> as ISO-8601).
+                  <B>Obtener contenido de URL</B> Seleccioná el método <C>POST</C>, ingresá la URL <C>{importEndpointUrl}</C>y agregá los encabezados <C>Authorization: Bearer &lt;key&gt;</C> and <C>Content-Type: application/json</C>y enviá el cuerpo como <C>JSON</C> con <C>weight_kg</C> (or <C>weight_lb</C>), <C>tz: &quot;{timeZone}&quot;</C>, and <C>recorded_at</C> (desde <C>Fecha de inicio</C> en formato ISO-8601).
                 </li>
                 <li>
-                  <B>Automate Daily Sync:</B> In the <B>Automation</B> tab, create a <B>Time of Day</B> automation set to <B>Daily</B> and <B>Run Immediately</B> to pull your latest Apple Health scale weigh-in automatically.
+                  <B>Automatizar la sincronización diaria</B> En la pestaña <B>Automation</B> creá una automatización de <B>Momento del día</B> y elegí <B>Diariamente</B> and <B>Ejecutar inmediatamente</B> para importar automáticamente tu último peso de Salud.
                 </li>
               </ol>
             </div>

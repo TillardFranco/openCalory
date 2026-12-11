@@ -34,10 +34,10 @@ const MACRO_META: Array<{
   shortLabel: string;
   colorCls: string;
 }> = [
-  { key: 'protein', id: 'edit-entry-protein', label: 'Protein (g)', shortLabel: 'Protein', colorCls: 'text-[var(--macro-protein)]' },
-  { key: 'carbs', id: 'edit-entry-carbs', label: 'Carbs (g)', shortLabel: 'Carbs', colorCls: 'text-[var(--macro-carbs)]' },
-  { key: 'fat', id: 'edit-entry-fat', label: 'Fat (g)', shortLabel: 'Fat', colorCls: 'text-[var(--macro-fat)]' },
-  { key: 'fiber', id: 'edit-entry-fiber', label: 'Fiber (g)', shortLabel: 'Fiber', colorCls: 'text-[var(--macro-fiber)]' },
+  { key: 'protein', id: 'edit-entry-protein', label: "Proteínas (g)", shortLabel: "Proteínas", colorCls: 'text-[var(--macro-protein)]' },
+  { key: 'carbs', id: 'edit-entry-carbs', label: "Carbohidratos (g)", shortLabel: "Carbohidratos", colorCls: 'text-[var(--macro-carbs)]' },
+  { key: 'fat', id: 'edit-entry-fat', label: "Grasas (g)", shortLabel: "Grasas", colorCls: 'text-[var(--macro-fat)]' },
+  { key: 'fiber', id: 'edit-entry-fiber', label: "Fibra (g)", shortLabel: "Fibra", colorCls: 'text-[var(--macro-fiber)]' },
 ];
 
 const METRIC_PRESETS = [50, 100, 150, 200, 250];
@@ -115,7 +115,7 @@ export function recipeToFoodItem(recipe: CustomRecipe): FoodItem {
     : [
         {
           id: 'serving',
-          label: servingWeightGrams ? `serving (${servingWeightGrams}g)` : 'serving',
+          label: servingWeightGrams ? `serving (${servingWeightGrams}g)` : "porción",
           unit: 'serving',
           grams: servingWeightGrams ?? 0,
           defaultAmount: 1,
@@ -409,7 +409,7 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
       onClose();
     } catch (err) {
       console.error('Failed to update log entry:', err);
-      setErrorMessage('Unable to save changes offline. Please check storage and try again.');
+      setErrorMessage("No se pudieron guardar los cambios. Revisá el almacenamiento del navegador y volvé a intentar.");
     } finally {
       setIsSaving(false);
     }
@@ -424,7 +424,7 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Edit Log Entry"
+      aria-label="Editar registro"
       data-testid="edit-log-entry-drawer"
       initial={isTestEnvironment() ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -459,7 +459,7 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close edit drawer"
+            aria-label="Cerrar edición"
             className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub shrink-0"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -469,14 +469,14 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
         <form onSubmit={handleSubmit} className="pt-4 space-y-4 flex-1 min-h-0 overflow-y-auto overscroll-contain">
           <div className="bg-surface-sub border border-border rounded-2xl p-3.5 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <label htmlFor="edit-entry-amount" className="text-xs font-semibold text-foreground">Portion Amount</label>
+              <label htmlFor="edit-entry-amount" className="text-xs font-semibold text-foreground">Cantidad</label>
               {activeServingOption && !isMetricMode && computedScaled.effectiveGrams !== undefined && (
                 <span className="text-[11px] text-muted-foreground tabular-nums">&asymp; {computedScaled.effectiveGrams}g</span>
               )}
             </div>
 
             {servingOptions.length > 1 && (
-              <div role="group" aria-label="Serving unit options" className="flex flex-wrap items-center gap-1.5">
+              <div role="group" aria-label="Unidades de porción" className="flex flex-wrap items-center gap-1.5">
                 {servingOptions.map((opt) => {
                   const isActive = activeServingOption?.id === opt.id;
                   return (
@@ -500,7 +500,7 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
               <div className="flex-1">
                 <input
                   id="edit-entry-amount"
-                  aria-label="Portion amount"
+                  aria-label="Cantidad de la porción"
                   type="number"
                   step="any"
                   min="0"
@@ -512,7 +512,7 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
               <div className="w-24">
                 <input
                   id="edit-entry-unit"
-                  aria-label="Portion unit"
+                  aria-label="Unidad de porción"
                   type="text"
                   value={unit}
                   onChange={(e) => {
@@ -563,7 +563,7 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
           {!directMacroEdit && (
             <div className="space-y-2">
               <div className="flex items-center justify-between px-1">
-                <span className="text-xs font-semibold text-foreground">Scaled Nutrition</span>
+                <span className="text-xs font-semibold text-foreground">Aporte de la porción</span>
                 <span className="text-xs font-bold text-[var(--macro-calories)] tabular-nums">
                   {previewNutrition.macros.calories} kcal
                 </span>
@@ -583,7 +583,7 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
             <label htmlFor="edit-macros-directly-switch" className="flex items-center justify-between gap-3 cursor-pointer select-none">
               <span className="flex items-center gap-2 text-xs font-semibold text-foreground">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
-                <span>Edit macros directly</span>
+                <span>Editar macros manualmente</span>
               </span>
               <span className="relative inline-flex items-center shrink-0">
                 <input
@@ -617,16 +617,16 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <label htmlFor="edit-entry-calories" className="text-[11px] font-semibold text-[var(--macro-calories)]">
-                      Calories (kcal)
+                      Calorías (kcal)
                     </label>
                     <button
                       type="button"
                       onClick={handleSyncToMacros}
-                      aria-label="Sync to macros"
+                      aria-label="Calcular a partir de macros"
                       className="tactile-press inline-flex items-center gap-1 text-[10px] text-muted-foreground hover:text-foreground px-2.5 py-1 rounded-full bg-card border border-border"
                     >
                       <RefreshCw className="w-2.5 h-2.5" aria-hidden="true" />
-                      <span>Sync to macros</span>
+                      <span>Calcular a partir de macros</span>
                     </button>
                   </div>
                   <input
@@ -667,11 +667,11 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
             <div className="bg-surface-sub border border-border rounded-xl p-3 flex items-center justify-between gap-3">
               <label htmlFor="edit-entry-date" className="flex items-center gap-2 text-xs font-semibold text-foreground shrink-0">
                 <Calendar className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                <span>Log Date</span>
+                <span>Fecha del registro</span>
               </label>
               <input
                 id="edit-entry-date"
-                aria-label="Log date"
+                aria-label="Fecha del registro"
                 type="date"
                 value={logDate}
                 onChange={(e) => setLogDate(e.target.value)}
@@ -681,15 +681,15 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
             <div className="bg-surface-sub border border-border rounded-xl p-3 space-y-1.5">
               <label htmlFor="edit-entry-note" className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
                 <StickyNote className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
-                <span>Note (Optional)</span>
+                <span>Nota (opcional)</span>
               </label>
               <textarea
                 id="edit-entry-note"
-                aria-label="Note"
+                aria-label="Nota"
                 rows={2}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="Add context (e.g. post-workout, air-fried, brand variant)..."
+                placeholder="Agregá una nota, por ejemplo la preparación o la variedad del producto."
                 className="w-full px-3 py-2 text-base sm:text-xs rounded-xl bg-card border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground/55 resize-none"
               />
             </div>
@@ -710,7 +710,7 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
             className="tactile-press w-full py-2.5 px-4 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-xs"
           >
             <Check className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Save Changes</span>
+            <span>Guardar cambios</span>
           </button>
         </form>
       </motion.div>

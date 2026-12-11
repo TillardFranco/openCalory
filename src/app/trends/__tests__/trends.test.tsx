@@ -150,9 +150,9 @@ describe('TrendsPage workspace & Weekly Check-In', () => {
     expect(screen.queryByTestId('quick-search-strip')).toBeNull();
 
     // Summary telemetry cards
-    expect(await screen.findByText(/weekly calorie bank/i)).toBeInTheDocument();
-    expect(screen.getByText(/daily avg intake/i)).toBeInTheDocument();
-    expect(screen.getByText(/macro split/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Balance semanal de calorías/i)).toBeInTheDocument();
+    expect(screen.getByText(/Consumo diario promedio/i)).toBeInTheDocument();
+    expect(screen.getByText(/Distribución de macros/i)).toBeInTheDocument();
 
     // Switch range to 7D and back to 30D
     fireEvent.click(screen.getByRole('button', { name: '7D' }));
@@ -167,9 +167,9 @@ describe('TrendsPage workspace & Weekly Check-In', () => {
 
     // Weekly Check-In Card should be visible with Accept and Dismiss buttons
     const checkInRegion = await screen.findByTestId('weekly-checkin-card');
-    expect(within(checkInRegion).getByText(/observed tdee/i)).toBeInTheDocument();
+    expect(within(checkInRegion).getByText(/^Gasto energético estimado$/i)).toBeInTheDocument();
 
-    const acceptBtn = within(checkInRegion).getByRole('button', { name: /accept/i });
+    const acceptBtn = within(checkInRegion).getByRole('button', { name: /Aceptar/i });
     fireEvent.click(acceptBtn);
 
     // Verify db.userGoals updated & lastCheckInAt set
@@ -200,7 +200,7 @@ describe('TrendsPage workspace & Weekly Check-In', () => {
     render(<TrendsPage />);
 
     const checkInRegion = await screen.findByTestId('weekly-checkin-card');
-    const dismissBtn = within(checkInRegion).getByRole('button', { name: /dismiss/i });
+    const dismissBtn = within(checkInRegion).getByRole('button', { name: /Cerrar/i });
     fireEvent.click(dismissBtn);
 
     await waitFor(async () => {
@@ -242,22 +242,22 @@ describe('TrendsPage workspace & Weekly Check-In', () => {
     });
 
     // Click + Weigh In opens WeighInDrawer in create mode
-    fireEvent.click(screen.getByRole('button', { name: /\+ weigh in|weigh in/i }));
+    fireEvent.click(screen.getByRole('button', { name: /registrar peso/i }));
     expect(await screen.findByTestId('weigh-in-drawer')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /log weigh-in/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Registrar peso/i })).toBeInTheDocument();
 
     // Close drawer, then click Edit on a weight history row
-    fireEvent.click(screen.getByRole('button', { name: /close weigh-in drawer/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Cerrar registro de peso/i }));
     await waitFor(() => {
       expect(screen.queryByTestId('weigh-in-drawer')).toBeNull();
     });
 
     const editBtns = within(screen.getByTestId('weight-history-list')).getAllByRole('button', {
-      name: /edit weigh-in/i,
+      name: /Editar registro de peso/i,
     });
     fireEvent.click(editBtns[0]);
     expect(await screen.findByTestId('weigh-in-drawer')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /edit weigh-in/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Editar registro de peso/i })).toBeInTheDocument();
   });
 
   it('renders calm empty state with Log First Weigh-In button when no weigh-ins exist', async () => {
@@ -265,7 +265,7 @@ describe('TrendsPage workspace & Weekly Check-In', () => {
 
     render(<TrendsPage />);
 
-    const logFirstBtn = await screen.findByRole('button', { name: /log first weigh-in/i });
+    const logFirstBtn = await screen.findByRole('button', { name: /Registrar primer peso/i });
     expect(logFirstBtn).toBeInTheDocument();
     fireEvent.click(logFirstBtn);
     expect(await screen.findByTestId('weigh-in-drawer')).toBeInTheDocument();
@@ -316,7 +316,7 @@ describe('Dashboard refinements (cycling targets, AI Meal Ideas, Weight Trend)',
     expect(await screen.findByText(/79\.4 kg/i)).toBeInTheDocument();
 
     // AI Meal Ideas trigger opens the meal-ideas sheet
-    const mealIdeasBtn = screen.getByRole('button', { name: /ai meal ideas/i });
+    const mealIdeasBtn = screen.getByRole('button', { name: /Ideas de comidas con IA/i });
     fireEvent.click(mealIdeasBtn);
     expect(useLoggerStore.getState().activeSheet).toBe('meal-ideas');
   });

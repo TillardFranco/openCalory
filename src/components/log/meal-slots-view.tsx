@@ -192,7 +192,7 @@ export function MealSlotsView() {
       setIsCopyToDateOpen(false);
       setSelectionState({ date: activeDate, active: false, ids: [] });
       showUndoToast({
-        message: `Removed ${snapshots.length} ${snapshots.length === 1 ? 'entry' : 'entries'}`,
+        message: `Se eliminó ${snapshots.length} ${snapshots.length === 1 ? 'entry' : 'entries'}`,
         onUndo: async () => {
           await db.foodLogs.bulkPut(snapshots);
         },
@@ -209,7 +209,7 @@ export function MealSlotsView() {
       triggerHaptic(12);
       setExpandedEntryId((prev) => (prev === entry.id ? null : prev));
       showUndoToast({
-        message: `Removed ${entry.name}`,
+        message: `Se eliminó ${entry.name}`,
         onUndo: async () => {
           await db.foodLogs.put(snapshot);
         },
@@ -229,9 +229,9 @@ export function MealSlotsView() {
   };
 
   const macroProgressRows = [
-    { label: 'Protein', total: totalProtein, target: activeGoals.proteinG, cls: 'progress-protein', textCls: 'text-[var(--macro-protein)]' },
-    { label: 'Fat', total: totalFat, target: activeGoals.fatG, cls: 'progress-fat', textCls: 'text-[var(--macro-fat)]' },
-    { label: 'Carbs', total: totalCarbs, target: activeGoals.carbsG, cls: 'progress-carbs', textCls: 'text-[var(--macro-carbs)]' },
+    { label: "Proteínas", total: totalProtein, target: activeGoals.proteinG, cls: 'progress-protein', textCls: 'text-[var(--macro-protein)]' },
+    { label: "Grasas", total: totalFat, target: activeGoals.fatG, cls: 'progress-fat', textCls: 'text-[var(--macro-fat)]' },
+    { label: "Carbohidratos", total: totalCarbs, target: activeGoals.carbsG, cls: 'progress-carbs', textCls: 'text-[var(--macro-carbs)]' },
   ];
 
   const showToolbarActions = !isSelectMode && (sortedLogs.length > 0 || diaryViewMode === 'meals');
@@ -239,13 +239,13 @@ export function MealSlotsView() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6 items-start animate-card-enter">
       <aside
-        aria-label="Daily nutrition totals"
+        aria-label="Totales diarios de nutrición"
         className="md:col-span-5 lg:col-span-4 md:sticky md:top-[max(1.5rem,env(safe-area-inset-top))] bg-card border border-border/50 rounded-2xl p-4 sm:p-5 grid grid-cols-1 gap-4"
       >
         <div className="space-y-3">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <span className="text-xs text-muted-foreground font-medium">Daily Consumed</span>
+              <span className="text-xs text-muted-foreground font-medium">Consumo del día</span>
               <div className="text-2xl sm:text-3xl font-bold tabular-nums text-foreground mt-0.5">
                 {Math.round(totalCalories).toLocaleString()}{' '}
                 <span className="text-xs font-normal text-muted-foreground">/ {activeGoals.dailyCalories.toLocaleString()} kcal</span>
@@ -259,7 +259,7 @@ export function MealSlotsView() {
             className="macro-progress progress-calories w-full h-2 block"
             max={Math.max(1, activeGoals.dailyCalories)}
             value={Math.min(activeGoals.dailyCalories, Math.max(0, Math.round(totalCalories)))}
-            aria-label="Daily calorie progress"
+            aria-label="Progreso diario de calorías"
           />
         </div>
 
@@ -294,7 +294,7 @@ export function MealSlotsView() {
       <section aria-labelledby="food-log-entries-heading" className="md:col-span-7 lg:col-span-8 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
           <div className="flex items-baseline gap-2">
-            <h2 id="food-log-entries-heading" className="text-base font-bold tracking-tight text-foreground">Logged Entries</h2>
+            <h2 id="food-log-entries-heading" className="text-base font-bold tracking-tight text-foreground">Comidas registradas</h2>
             {sortedLogs.length > 0 && (
               <span className="text-xs font-medium text-muted-foreground tabular-nums">
                 {sortedLogs.length} {sortedLogs.length === 1 ? 'item' : 'items'}
@@ -312,7 +312,7 @@ export function MealSlotsView() {
             <DiaryViewToggle value={diaryViewMode} onChange={setDiaryViewMode} />
             {isSelectMode && sortedLogs.length > 0 && (
               <button type="button" onClick={handleToggleSelectAll} className="touch-target tactile-press flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-sub hover:bg-surface-elevated text-xs text-foreground font-medium">
-                <span>{activeSelectedEntries.length === sortedLogs.length ? 'Clear' : 'Select All'}</span>
+                <span>{activeSelectedEntries.length === sortedLogs.length ? "Limpiar" : "Seleccionar todo"}</span>
               </button>
             )}
             {(sortedLogs.length > 0 || isSelectMode) && (
@@ -325,9 +325,9 @@ export function MealSlotsView() {
                 }`}
               >
                 {isSelectMode ? (
-                  <><X className="w-3.5 h-3.5" aria-hidden="true" /><span>Cancel</span></>
+                  <><X className="w-3.5 h-3.5" aria-hidden="true" /><span>Cancelar</span></>
                 ) : (
-                  <><CheckSquare className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" /><span>Select</span></>
+                  <><CheckSquare className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" /><span>Seleccionar</span></>
                 )}
               </button>
             )}
@@ -336,32 +336,32 @@ export function MealSlotsView() {
                 <button
                   type="button"
                   onClick={() => { triggerHaptic(6); setIsCopyDrawerOpen(true); }}
-                  aria-label="Copy From Date"
+                  aria-label="Copiar desde otra fecha"
                   className="touch-target tactile-press flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-sub hover:bg-surface-elevated text-xs text-foreground font-medium"
                 >
                   <Calendar className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                  <span>Copy From Date</span>
+                  <span>Copiar desde otra fecha</span>
                 </button>
                 {yesterdayEntries.length > 0 && (
                   <button
                     type="button"
                     onClick={handleCopyYesterday}
-                    aria-label="Copy Yesterday"
+                    aria-label="Copiar ayer"
                     className="touch-target tactile-press flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-sub hover:bg-surface-elevated text-xs text-foreground font-medium"
                   >
                     <RotateCcw className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                    <span>Copy Yesterday</span>
+                    <span>Copiar ayer</span>
                     <span className="text-[11px] text-muted-foreground tabular-nums">({yesterdayEntries.length})</span>
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => openSheet('search')}
-                  aria-label="Add food"
+                  aria-label="Agregar alimento"
                   className="touch-target tactile-press flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-sub hover:bg-foreground hover:text-background text-xs font-semibold text-foreground"
                 >
                   <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Add</span>
+                  <span>Agregar</span>
                 </button>
               </>
             )}
@@ -407,9 +407,9 @@ export function MealSlotsView() {
             emptyState={
               <div className="rounded-2xl bg-card border border-border/50 p-6 sm:p-8 text-center">
                 <EmptyDiaryPlateIcon />
-                <p className="text-sm font-semibold text-foreground">No entries logged yet</p>
+                <p className="text-sm font-semibold text-foreground">Todavía no registraste comidas</p>
                 <p className="text-xs text-muted-foreground mt-1 max-w-[36ch] mx-auto">
-                  Search offline staples, scan a barcode, or copy yesterday&apos;s entries to build your log.
+                  Buscá un alimento, escaneá un código o copiá los registros de ayer.
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                   <button
@@ -418,17 +418,17 @@ export function MealSlotsView() {
                     className="touch-target tactile-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-sub hover:bg-surface-elevated text-xs font-semibold text-foreground"
                   >
                     <Calendar className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                    <span>Copy From Date</span>
+                    <span>Copiar desde otra fecha</span>
                   </button>
                   {yesterdayEntries.length > 0 && (
                     <button
                       type="button"
                       onClick={handleCopyYesterday}
-                      aria-label="Copy Yesterday"
+                      aria-label="Copiar ayer"
                       className="touch-target tactile-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-sub hover:bg-surface-elevated text-xs font-semibold text-foreground"
                     >
                       <RotateCcw className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                      <span>Copy Yesterday ({yesterdayEntries.length})</span>
+                      <span>Copiar ayer ({yesterdayEntries.length})</span>
                     </button>
                   )}
                   <button
@@ -437,7 +437,7 @@ export function MealSlotsView() {
                     className="touch-target tactile-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Log Food</span>
+                    <span>Registrar alimento</span>
                   </button>
                 </div>
               </div>
@@ -448,27 +448,27 @@ export function MealSlotsView() {
         {isSelectMode && activeSelectedEntries.length > 0 && (
           <div
             role="region"
-            aria-label="Multi-select actions"
+            aria-label="Acciones de selección múltiple"
             data-testid="multi-select-action-bar"
             className="sticky bottom-[calc(8.75rem+env(safe-area-inset-bottom))] sm:bottom-[calc(9.25rem+env(safe-area-inset-bottom))] z-30 surface-elevated-sheet rounded-2xl p-3 sm:p-3.5 space-y-2.5 animate-sheet-in"
           >
             <div className="flex items-center justify-between gap-2 text-xs">
               <span className="font-semibold text-foreground tabular-nums">
-                {activeSelectedEntries.length} selected ·{' '}
+                {activeSelectedEntries.length} seleccionados ·{' '}
                 <span className="text-[var(--macro-calories)]">{Math.round(selectedTotalCalories).toLocaleString()} kcal</span>
               </span>
               <button type="button" onClick={handleToggleSelectMode} className="tactile-press text-[11px] font-medium text-muted-foreground hover:text-foreground px-2 py-0.5 rounded-full">
-                Cancel
+                Cancelar
               </button>
             </div>
 
             {isCopyToDateOpen && (
               <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-surface-sub border border-border/60">
-                <label htmlFor="multi-copy-target-date" className="text-[11px] font-semibold text-foreground shrink-0">Target Date</label>
+                <label htmlFor="multi-copy-target-date" className="text-[11px] font-semibold text-foreground shrink-0">Fecha de destino</label>
                 <div className="flex items-center gap-2 flex-1 justify-end">
                   <input
                     id="multi-copy-target-date"
-                    aria-label="Target date"
+                    aria-label="Fecha de destino"
                     type="date"
                     value={copyTargetDate}
                     onChange={(e) => setCopyTargetDate(e.target.value)}
@@ -479,7 +479,7 @@ export function MealSlotsView() {
                     onClick={() => void handleCopySelectedToDate()}
                     className="touch-target tactile-press px-3 py-1.5 rounded-full bg-foreground text-background text-[11px] font-semibold hover:opacity-90 tabular-nums shrink-0"
                   >
-                    Confirm Copy ({activeSelectedEntries.length})
+                    Confirmar copia ({activeSelectedEntries.length})
                   </button>
                 </div>
               </div>
@@ -493,7 +493,7 @@ export function MealSlotsView() {
                 className="touch-target tactile-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90 disabled:opacity-50"
               >
                 <ChefHat className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Save as Recipe</span>
+                <span>Guardar como receta</span>
               </button>
 
               <button
@@ -508,7 +508,7 @@ export function MealSlotsView() {
                 className="touch-target tactile-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-sub border border-border/60 hover:bg-card text-foreground text-xs font-semibold"
               >
                 <CopyPlus className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                <span>Copy to Date...</span>
+                <span>Copiar a otra fecha…</span>
               </button>
 
               <button
@@ -517,7 +517,7 @@ export function MealSlotsView() {
                 className="touch-target tactile-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-sub border border-border/60 hover:bg-card text-foreground text-xs font-semibold ml-auto"
               >
                 <Trash2 className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
-                <span>Delete Selected</span>
+                <span>Eliminar selección</span>
               </button>
             </div>
           </div>
@@ -533,7 +533,7 @@ export function MealSlotsView() {
         onSaved={(saved: CustomRecipe) => {
           setSelectionState({ date: activeDate, active: false, ids: [] });
           setRecipeSeedIngredients(null);
-          showCopyFeedback(`Saved "${saved.name}"`);
+          showCopyFeedback(`Se guardó "${saved.name}"`);
         }}
       />
     </div>

@@ -19,7 +19,7 @@ import type { FoodItem } from "@/types/nutrition";
 
 interface CommandAction {
   id: string;
-  section: "Log & Actions" | "Navigate" | "Staple Foods";
+  section: "Registro y acciones" | "Navegación" | "Alimentos";
   label: string;
   hint: string;
   href?: string;
@@ -34,11 +34,11 @@ const PRIMARY_UNFILTERED_IDS = new Set([
 ]);
 
 const NAV_ITEMS = [
-  ["nav-dashboard", "Go to Dashboard", "/", LayoutGrid],
-  ["nav-log", "Go to Food Log", "/log", Apple],
-  ["nav-trends", "Go to Trends", "/trends", TrendingUp],
-  ["nav-recipes", "Go to Recipes", "/recipes", UtensilsCrossed],
-  ["nav-settings", "Go to Settings", "/settings", Settings],
+  ["nav-dashboard", "Ir a Inicio", "/", LayoutGrid],
+  ["nav-log", "Ir al Diario", "/log", Apple],
+  ["nav-trends", "Ir a Tendencias", "/trends", TrendingUp],
+  ["nav-recipes", "Ir a Recetas", "/recipes", UtensilsCrossed],
+  ["nav-settings", "Ir a Ajustes", "/settings", Settings],
 ] as const;
 
 export function CommandPalette() {
@@ -118,27 +118,27 @@ function CommandPaletteDialog() {
       (typeof document !== "undefined" && !document.documentElement.classList.contains("light"));
 
     const staticActions: CommandAction[] = [
-      { id: "action-search-food", section: "Log & Actions", label: "Search Food Database", hint: "2,500+ offline staples & USDA", icon: Search, onSelect: closeAnd(() => openSheet("search")) },
-      { id: "action-quick-add", section: "Log & Actions", label: "Quick Add Macros", hint: "Direct calories, protein, carbs, fat", icon: Zap, onSelect: closeAnd(() => openSheet("quick-add")) },
-      { id: "action-barcode", section: "Log & Actions", label: "Scan Barcode", hint: isLocalOnly ? "Packaged food lookup" : "Packaged food lookup & OCR", icon: ScanBarcode, onSelect: closeAnd(() => openSheet("barcode")) },
+      { id: "action-search-food", section: "Registro y acciones", label: "Buscar alimentos", hint: "Catálogo sin conexión y USDA", icon: Search, onSelect: closeAnd(() => openSheet("search")) },
+      { id: "action-quick-add", section: "Registro y acciones", label: "Agregar macros manualmente", hint: "Cargá calorías, proteínas, carbohidratos y grasas.", icon: Zap, onSelect: closeAnd(() => openSheet("quick-add")) },
+      { id: "action-barcode", section: "Registro y acciones", label: "Escanear código de barras", hint: isLocalOnly ? "Buscar alimentos envasados" : "Buscar alimentos envasados y leer etiquetas", icon: ScanBarcode, onSelect: closeAnd(() => openSheet("barcode")) },
       ...(isLocalOnly
         ? []
         : [
-            { id: "action-ai-scan", section: "Log & Actions" as const, label: "AI Meal Photo Scan", hint: "Estimate portions from meal photo", icon: Sparkles, onSelect: closeAnd(() => openSheet("ai-scan")) },
-            { id: "action-meal-ideas", section: "Log & Actions" as const, label: "AI Meal Ideas", hint: "Fill My Remaining Macros", icon: Sparkles, onSelect: closeAnd(() => openSheet("meal-ideas")) },
+            { id: "action-ai-scan", section: "Registro y acciones" as const, label: "Escanear comida con IA", hint: "Estimar porciones a partir de una foto", icon: Sparkles, onSelect: closeAnd(() => openSheet("ai-scan")) },
+            { id: "action-meal-ideas", section: "Registro y acciones" as const, label: "Ideas de comidas con IA", hint: "Completar mis macros", icon: Sparkles, onSelect: closeAnd(() => openSheet("meal-ideas")) },
           ]),
-      { id: "action-log-weight", section: "Log & Actions", label: "Log Weight", hint: "Record daily weigh-in", icon: Scale, onSelect: closeAnd(() => openSheet("weight")) },
+      { id: "action-log-weight", section: "Registro y acciones", label: "Registrar peso", hint: "Guardar el peso del día", icon: Scale, onSelect: closeAnd(() => openSheet("weight")) },
       {
         id: "action-copy-yesterday",
-        section: "Log & Actions",
-        label: "Copy Yesterday's Logs",
+        section: "Registro y acciones",
+        label: "Copiar los registros de ayer",
         hint: `Duplicate previous day into ${formatHumanDate(activeDate)}`,
         icon: RotateCcw,
         onSelect: closeAnd(async () => {
           try {
             const { count, insertedIds } = await copyLogsFromDate(offsetIsoDate(activeDate, -1), activeDate);
             showUndoToast({
-              message: count > 0 ? `Copied ${count} ${count === 1 ? "item" : "items"} from yesterday` : "No entries found for yesterday",
+              message: count > 0 ? `Copied ${count} ${count === 1 ? "item" : "items"} from yesterday` : "Ayer no registraste comidas",
               onUndo: async () => { if (insertedIds.length > 0) await db.foodLogs.bulkDelete(insertedIds); },
             });
           } catch (err) {
@@ -147,22 +147,22 @@ function CommandPaletteDialog() {
         }),
       },
       ...NAV_ITEMS.map(([id, label, href, icon]): CommandAction => ({
-        id, section: "Navigate", label, hint: href, href, icon, onSelect: closeAnd(() => {}),
+        id, section: "Navegación", label, hint: href, href, icon, onSelect: closeAnd(() => {}),
       })),
       {
-        id: "date-prev", section: "Navigate", label: "Previous Day", hint: offsetIsoDate(activeDate, -1), icon: ChevronLeft,
+        id: "date-prev", section: "Navegación", label: "Día anterior", hint: offsetIsoDate(activeDate, -1), icon: ChevronLeft,
         onSelect: closeAnd(() => runViewTransition(() => setActiveDate(offsetIsoDate(activeDate, -1)), { direction: "backward" })),
       },
       {
-        id: "date-next", section: "Navigate", label: "Next Day", hint: offsetIsoDate(activeDate, 1), icon: ChevronRight,
+        id: "date-next", section: "Navegación", label: "Día siguiente", hint: offsetIsoDate(activeDate, 1), icon: ChevronRight,
         onSelect: closeAnd(() => runViewTransition(() => setActiveDate(offsetIsoDate(activeDate, 1)), { direction: "forward" })),
       },
       {
-        id: "date-today", section: "Navigate", label: "Jump to Today", hint: getTodayIsoDate(), icon: Calendar,
+        id: "date-today", section: "Navegación", label: "Ir a hoy", hint: getTodayIsoDate(), icon: Calendar,
         onSelect: closeAnd(() => runViewTransition(() => setActiveDate(getTodayIsoDate()))),
       },
       {
-        id: "theme-toggle", section: "Navigate", label: isDark ? "Switch to Light Mode" : "Switch to Dark Mode", hint: "Appearance",
+        id: "theme-toggle", section: "Navegación", label: isDark ? "Activar tema claro" : "Activar tema oscuro", hint: "Appearance",
         icon: isDark ? Sun : Moon,
         onSelect: closeAnd(() => {
           const next = isDark ? "light" : "dark";
@@ -182,7 +182,7 @@ function CommandPaletteDialog() {
 
     const foodActions: CommandAction[] = foodMatches.map((food) => ({
       id: `food-${food.id}`,
-      section: "Staple Foods",
+      section: "Alimentos",
       label: food.name,
       hint: `${food.nutrientsPerBasis.calories} kcal · ${food.nutrientsPerBasis.protein}P ${food.nutrientsPerBasis.carbs}C ${food.nutrientsPerBasis.fat}F`,
       icon: Plus,
@@ -217,7 +217,7 @@ function CommandPaletteDialog() {
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Command Palette"
+      aria-label="Menú de acciones"
       data-testid="command-palette"
       initial={isTest ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -245,8 +245,8 @@ function CommandPaletteDialog() {
               aria-expanded="true"
               aria-controls="command-palette-list"
               aria-activedescendant={actions[safeActiveIndex] ? `cmd-opt-${actions[safeActiveIndex].id}` : undefined}
-              aria-label="Search commands or staple foods"
-              placeholder="Type a command, route, or food..."
+              aria-label="Buscar acciones o alimentos"
+              placeholder="Escribí una acción, sección o alimento"
               value={query}
               onChange={(e) => { setQuery(e.target.value); setActiveIndex(0); }}
               onKeyDown={handleInputKeyDown}
@@ -256,7 +256,7 @@ function CommandPaletteDialog() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close command palette"
+              aria-label="Cerrar menú de acciones"
               className="touch-target tactile-press p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
             >
               <X className="w-4 h-4" aria-hidden="true" />
@@ -266,7 +266,7 @@ function CommandPaletteDialog() {
 
         <div id="command-palette-list" role="listbox" className="max-h-[min(56dvh,420px)] overflow-y-auto overscroll-contain p-2 space-y-1">
           {actions.length === 0 ? (
-            <div className="py-10 text-center text-xs text-muted-foreground">No matching commands or staple foods.</div>
+            <div className="py-10 text-center text-xs text-muted-foreground">No encontramos acciones ni alimentos que coincidan.</div>
           ) : (
             actions.map((action, idx) => {
               const Icon = action.icon;
@@ -334,7 +334,7 @@ function CommandPaletteDialog() {
         </div>
 
         <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-border bg-surface-sub/40 text-[10px] text-muted-foreground">
-          <span>Use &uarr; &darr; to navigate, Enter to run</span>
+          <span>Usá &uarr; &darr; para navegar y Enter para elegir</span>
           <span>Cmd / Ctrl + K</span>
         </div>
       </motion.div>

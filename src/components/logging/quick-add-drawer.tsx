@@ -26,9 +26,9 @@ interface QuickAddDraft {
 }
 
 const MACRO_FIELDS = [
-  { key: 'protein', id: 'quick-add-protein', label: 'Protein (g)', ariaLabel: 'Protein', cls: 'text-[var(--macro-protein)]' },
-  { key: 'carbs', id: 'quick-add-carbs', label: 'Carbs (g)', ariaLabel: 'Carbs', cls: 'text-[var(--macro-carbs)]' },
-  { key: 'fat', id: 'quick-add-fat', label: 'Fat (g)', ariaLabel: 'Fat', cls: 'text-[var(--macro-fat)]' },
+  { key: 'protein', id: 'quick-add-protein', label: "Proteínas (g)", ariaLabel: "Proteínas", cls: 'text-[var(--macro-protein)]' },
+  { key: 'carbs', id: 'quick-add-carbs', label: "Carbohidratos (g)", ariaLabel: "Carbohidratos", cls: 'text-[var(--macro-carbs)]' },
+  { key: 'fat', id: 'quick-add-fat', label: "Grasas (g)", ariaLabel: "Grasas", cls: 'text-[var(--macro-fat)]' },
 ] as const;
 
 function readQuickAddDraft(): Partial<QuickAddDraft> {
@@ -59,7 +59,7 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
   const [selectedMealSlot, setSelectedMealSlot] = useState(() => mealSlot ?? storeMealSlot ?? 'log');
 
   const [initialDraft] = useState<Partial<QuickAddDraft>>(readQuickAddDraft);
-  const [name, setName] = useState(initialDraft.name ?? 'Quick Add');
+  const [name, setName] = useState(initialDraft.name ?? "Carga manual");
   const [macros, setMacros] = useState({
     protein: initialDraft.protein ?? '',
     carbs: initialDraft.carbs ?? '',
@@ -76,7 +76,7 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
   useFocusTrap(sheetRef, true);
 
   const isDirty =
-    name !== 'Quick Add' || macros.protein !== '' || macros.carbs !== '' || macros.fat !== '' ||
+    name !== "Carga manual" || macros.protein !== '' || macros.carbs !== '' || macros.fat !== '' ||
     fiber !== '' || calories !== '0' || isCalorieOverridden;
 
   useEffect(() => {
@@ -104,7 +104,7 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
   }, [onClose]);
 
   const handleResetDraft = () => {
-    setName('Quick Add');
+    setName("Carga manual");
     setMacros({ protein: '', carbs: '', fat: '' });
     setFiber('');
     setCalories('0');
@@ -129,7 +129,7 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
     const safeCal = parseSafe(calories);
     if (safeCal > 10000 && !confirmHighCalories) {
       setConfirmHighCalories(true);
-      setErrorMessage(`Double-check ${Math.round(safeCal).toLocaleString()} kcal — tap "Confirm & Log" if this entry is intentional.`);
+      setErrorMessage(`Revisá las ${Math.round(safeCal).toLocaleString('es-AR')} kcal. Si la cantidad es correcta, tocá «Confirmar y registrar».`);
       return;
     }
 
@@ -142,7 +142,7 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
         date: effectiveDate,
         mealSlot: resolveNewMealSlot(selectedMealSlot),
         foodId: `quick-add-${generateId()}`,
-        name: name.trim() || 'Quick Add',
+        name: name.trim() || "Carga manual",
         source: 'quick_add',
         amount: 1,
         unit: 'serving',
@@ -162,7 +162,7 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
       onClose();
     } catch (err) {
       console.error('Failed to log quick add entry:', err);
-      setErrorMessage('Unable to save log entry offline. Check browser storage permissions and try again.');
+      setErrorMessage("No se pudo guardar el registro. Revisá los permisos de almacenamiento del navegador.");
     } finally {
       setIsSaving(false);
     }
@@ -174,7 +174,7 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Quick Add Macros"
+      aria-label="Agregar macros manualmente"
       data-testid="quick-add-drawer"
       initial={isTest ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -199,8 +199,8 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
               <Zap className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-foreground">Quick Add Macros</h2>
-              <p className="text-[11px] text-muted-foreground">Logging for {formatHumanDate(effectiveDate)}</p>
+              <h2 className="text-sm font-semibold text-foreground">Agregar macros manualmente</h2>
+              <p className="text-[11px] text-muted-foreground">Fecha del registro: {formatHumanDate(effectiveDate)}</p>
             </div>
           </div>
           <div className="flex items-center gap-1.5">
@@ -211,13 +211,13 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
                 className="tactile-press inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded-full bg-surface-sub border border-border text-muted-foreground hover:text-foreground"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                <span>Reset draft</span>
+                <span>Borrar borrador</span>
               </button>
             )}
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close quick add"
+              aria-label="Cerrar carga manual"
               className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
             >
               <X className="w-5 h-5" aria-hidden="true" />
@@ -227,7 +227,7 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
 
         <form onSubmit={handleSubmit} className="pt-4 space-y-4 flex-1 min-h-0 overflow-y-auto overscroll-contain">
           <div>
-            <label htmlFor="quick-add-name" className="block text-[11px] font-medium text-muted-foreground mb-1">Description (Optional)</label>
+            <label htmlFor="quick-add-name" className="block text-[11px] font-medium text-muted-foreground mb-1">Descripción (opcional)</label>
             <input
               id="quick-add-name"
               aria-label="Description"
@@ -235,14 +235,14 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
               autoFocus
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Protein shake, Greek yogurt"
+              placeholder="Por ejemplo, batido de proteínas o yogur griego"
               className="w-full px-3 py-2 text-base sm:text-sm rounded-xl bg-surface-sub border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground/50 transition-shadow"
             />
           </div>
 
           <div className="bg-surface-sub border border-border rounded-xl p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <label htmlFor="quick-add-calories" className="text-xs font-semibold text-foreground">Calories (kcal)</label>
+              <label htmlFor="quick-add-calories" className="text-xs font-semibold text-foreground">Calorías (kcal)</label>
               <button
                 type="button"
                 onClick={() => {
@@ -250,11 +250,11 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
                   setIsCalorieOverridden(false);
                   setCalories(String(computeMacroCalories(parseSafe(macros.protein), parseSafe(macros.carbs), parseSafe(macros.fat))));
                 }}
-                aria-label="Sync to macros"
+                aria-label="Calcular a partir de macros"
                 className="tactile-press inline-flex items-center gap-1 text-[10px] text-muted-foreground hover:text-foreground px-2.5 py-1 rounded-full bg-card border border-border"
               >
                 <RefreshCw className={`w-2.5 h-2.5 ${isCalorieOverridden ? 'text-[var(--macro-calories)]' : ''}`} aria-hidden="true" />
-                <span>Sync to macros</span>
+                <span>Calcular a partir de macros</span>
               </button>
             </div>
             <input
@@ -271,7 +271,7 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
               <p className="text-[11px] text-[var(--neutral-over)]">Negative calories will clamp to 0 on save.</p>
             )}
             {isCalorieOverridden && (
-              <p className="text-[10px] text-[var(--macro-calories)] font-medium">Manual calorie override active (does not recalculate from macros)</p>
+              <p className="text-[10px] text-[var(--macro-calories)] font-medium">Las calorías se cargaron manualmente.</p>
             )}
           </div>
 
@@ -301,10 +301,10 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
 
           <div className="space-y-1">
             <div className="bg-surface-sub border border-border rounded-xl p-2.5 flex items-center justify-between">
-              <label htmlFor="quick-add-fiber" className="text-[11px] font-medium text-muted-foreground">Fiber (g, optional)</label>
+              <label htmlFor="quick-add-fiber" className="text-[11px] font-medium text-muted-foreground">Fibra (g, opcional)</label>
               <input
                 id="quick-add-fiber"
-                aria-label="Fiber"
+                aria-label="Fibra"
                 type="number"
                 step="any"
                 value={fiber}
@@ -336,7 +336,7 @@ function QuickAddContent({ date, mealSlot, onClose }: Omit<QuickAddDrawerProps, 
             className="tactile-press w-full py-2.5 px-4 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-xs"
           >
             <Zap className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{confirmHighCalories ? 'Confirm & Log' : 'Log Quick Add'}</span>
+            <span>{confirmHighCalories ? "Confirmar y registrar" : "Guardar registro"}</span>
           </button>
         </form>
       </motion.div>

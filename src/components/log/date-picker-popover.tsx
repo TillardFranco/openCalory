@@ -16,7 +16,7 @@ export interface DatePickerPopoverProps {
   className?: string;
 }
 
-const WEEKDAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] as const;
+const WEEKDAY_LABELS = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'] as const;
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
 function getTodayIsoDate(): string {
@@ -54,7 +54,7 @@ export function DatePickerPopover({
   }, [isOpen, align]);
 
   const daysInMonth = new Date(viewMonth.year, viewMonth.month + 1, 0).getDate();
-  const leadingEmptyDays = new Date(viewMonth.year, viewMonth.month, 1).getDay();
+  const leadingEmptyDays = (new Date(viewMonth.year, viewMonth.month, 1).getDay() + 6) % 7;
   const monthPrefix = `${viewMonth.year}-${pad2(viewMonth.month + 1)}`;
   const monthStart = `${monthPrefix}-01`;
   const monthEnd = `${monthPrefix}-${pad2(daysInMonth)}`;
@@ -100,7 +100,7 @@ export function DatePickerPopover({
 
   const handlePickDate = (iso: string) => { triggerHaptic(8); onSelectDate(iso); setIsOpen(false); };
   const todayIso = getTodayIsoDate();
-  const monthHeading = new Date(viewMonth.year, viewMonth.month, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const monthHeading = new Date(viewMonth.year, viewMonth.month, 1).toLocaleDateString('es-AR', { month: 'long', year: 'numeric' });
   const isTest = isTestEnvironment();
 
   const renderedTrigger =
@@ -147,7 +147,7 @@ export function DatePickerPopover({
               ref={popoverRef}
               role="dialog"
               aria-modal="true"
-              aria-label="Choose date"
+              aria-label="Elegir fecha"
               data-testid="date-picker-popover"
               initial={isTest ? false : { opacity: 0, y: -12, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -159,11 +159,11 @@ export function DatePickerPopover({
             >
               <div className="surface-elevated-sheet rounded-2xl p-3.5 sm:p-4">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-border/60">
-                  <button type="button" onClick={() => shiftMonth(-1)} aria-label="Previous month" className="touch-target tactile-press w-8 h-8 rounded-full flex items-center justify-center bg-surface-sub hover:bg-card text-muted-foreground hover:text-foreground">
+                  <button type="button" onClick={() => shiftMonth(-1)} aria-label="Mes anterior" className="touch-target tactile-press w-8 h-8 rounded-full flex items-center justify-center bg-surface-sub hover:bg-card text-muted-foreground hover:text-foreground">
                     <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                   </button>
                   <span className="text-xs font-bold tracking-tight text-foreground tabular-nums">{monthHeading}</span>
-                  <button type="button" onClick={() => shiftMonth(1)} aria-label="Next month" className="touch-target tactile-press w-8 h-8 rounded-full flex items-center justify-center bg-surface-sub hover:bg-card text-muted-foreground hover:text-foreground">
+                  <button type="button" onClick={() => shiftMonth(1)} aria-label="Mes siguiente" className="touch-target tactile-press w-8 h-8 rounded-full flex items-center justify-center bg-surface-sub hover:bg-card text-muted-foreground hover:text-foreground">
                     <ChevronRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -180,7 +180,7 @@ export function DatePickerPopover({
                     const isSelected = iso === activeDate;
                     const isToday = iso === todayIso;
                     const hasLogs = loggedDates.has(iso);
-                    const fullDate = new Date(viewMonth.year, viewMonth.month, day).toLocaleDateString('en-US', {
+                    const fullDate = new Date(viewMonth.year, viewMonth.month, day).toLocaleDateString('es-AR', {
                       weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
                     });
                     return (
@@ -189,7 +189,7 @@ export function DatePickerPopover({
                         type="button"
                         onClick={() => handlePickDate(iso)}
                         aria-current={isSelected ? 'date' : undefined}
-                        aria-label={`${iso} (${fullDate})${hasLogs ? ', has logged entries' : ''}`}
+                        aria-label={`${iso} (${fullDate})${hasLogs ? ', con registros' : ''}`}
                         className={`tactile-press min-h-[38px] rounded-xl flex flex-col items-center justify-center py-1 text-xs tabular-nums transition-colors ${
                           isSelected
                             ? 'bg-foreground text-background font-bold shadow-xs'
@@ -212,7 +212,7 @@ export function DatePickerPopover({
                 <div className="flex items-center justify-between gap-2 pt-3 mt-2.5 border-t border-border/60">
                   <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
                     <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: 'var(--macro-calories)' }} />
-                    <span>Logged day</span>
+                    <span>Día con registros</span>
                   </span>
                   <button
                     type="button"
@@ -220,7 +220,7 @@ export function DatePickerPopover({
                     className="tactile-press inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-sub hover:bg-foreground hover:text-background text-[11px] font-semibold text-foreground transition-colors"
                   >
                     <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                    <span>Today</span>
+                    <span>Hoy</span>
                   </button>
                 </div>
               </div>

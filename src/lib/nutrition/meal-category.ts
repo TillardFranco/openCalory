@@ -1,17 +1,17 @@
 export const MEAL_CATEGORIES = [
-  { id: 'breakfast', label: 'Breakfast' },
-  { id: 'lunch', label: 'Lunch' },
-  { id: 'dinner', label: 'Dinner' },
-  { id: 'snack', label: 'Snack' },
+  { id: 'breakfast', label: "Desayuno" },
+  { id: 'lunch', label: "Almuerzo" },
+  { id: 'dinner', label: "Cena" },
+  { id: 'snack', label: "Colación" },
 ] as const;
 
 export type MealCategory = (typeof MEAL_CATEGORIES)[number]['id'];
 
 const MEAL_CATEGORY_LABEL_MAP: Record<MealCategory, string> = {
-  breakfast: 'Breakfast',
-  lunch: 'Lunch',
-  dinner: 'Dinner',
-  snack: 'Snack',
+  breakfast: "Desayuno",
+  lunch: "Almuerzo",
+  dinner: "Cena",
+  snack: "Colación",
 };
 
 /**

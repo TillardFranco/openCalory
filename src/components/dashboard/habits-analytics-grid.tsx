@@ -27,7 +27,7 @@ function resolveDotIntensity(dot: LoggedDayDot, fallbackTarget: number): DotInte
   return target > 0 && dot.calories !== undefined && dot.calories < target * 0.5 ? 'partial' : 'logged';
 }
 
-const DOT_STATUS: Record<DotIntensity, string> = { logged: 'logged', partial: 'partially logged', none: 'not logged' };
+const DOT_STATUS: Record<DotIntensity, string> = { logged: 'logged', partial: "parcialmente registrado", none: "sin registros" };
 const DOT_TONE: Record<DotIntensity, string> = {
   logged: 'bg-[var(--macro-calories)]',
   partial: 'bg-[var(--macro-calories)]/45',
@@ -76,19 +76,19 @@ export function HabitsAnalyticsGrid({
 
   return (
     <div className={`@container/habits h-full flex flex-col justify-between gap-4 sm:gap-5 ${className}`}>
-      <section aria-label="Nutrition analytics" className="space-y-2.5 sm:space-y-3">
+      <section aria-label="Datos de nutrición" className="space-y-2.5 sm:space-y-3">
         <div className="flex items-center justify-between px-0.5">
-          <h2 className="text-base font-bold tracking-tight text-foreground">Nutrition</h2>
+          <h2 className="text-base font-bold tracking-tight text-foreground">Nutrición</h2>
           <Link href="/log" className="touch-target py-1 px-1.5 -mr-1.5 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground transition-colors">
-            See All
+            Ver todo
           </Link>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <Link href="/log" className="min-w-0 rounded-2xl bg-card border border-border/50 p-3.5 sm:p-4 flex flex-col justify-between gap-4 hover:bg-surface-sub/60 tactile-press macro-card-interactive group">
             <div>
-              <div className="text-sm font-semibold text-foreground">Calories</div>
-              <div className="text-xs text-muted-foreground">Today</div>
+              <div className="text-sm font-semibold text-foreground">Calorías</div>
+              <div className="text-xs text-muted-foreground">Hoy</div>
             </div>
             <div className="relative w-full h-3.5 rounded-sm bg-surface-sub overflow-hidden">
               <motion.div
@@ -111,7 +111,7 @@ export function HabitsAnalyticsGrid({
           <div className="min-w-0 rounded-2xl bg-card border border-border/50 p-3.5 sm:p-4 flex flex-col justify-between gap-3">
             <div>
               <div className="text-sm font-semibold text-foreground">Macros</div>
-              <div className="text-xs text-muted-foreground">Last 7 Days</div>
+              <div className="text-xs text-muted-foreground">Últimos 7 días</div>
             </div>
             <div className="h-11 grid grid-cols-7 items-end gap-1 sm:gap-1.5 pt-1">
               {weeklyDays.map((day, idx) => {
@@ -150,9 +150,9 @@ export function HabitsAnalyticsGrid({
             </div>
             <div className="flex items-center justify-between gap-1">
               <span className="text-sm sm:text-base font-bold tabular-nums text-foreground whitespace-nowrap">
-                {avg7dCalories.toLocaleString()} <span className="text-xs font-normal text-muted-foreground">kcal avg</span>
+                {avg7dCalories.toLocaleString()} <span className="text-xs font-normal text-muted-foreground">kcal en promedio</span>
               </span>
-              <Link href="/trends" aria-label="Open 7-day macro history" className="touch-target p-1 -mr-1 rounded-full text-muted-foreground hover:text-foreground transition-colors shrink-0">
+              <Link href="/trends" aria-label="Ver macros de los últimos 7 días" className="touch-target p-1 -mr-1 rounded-full text-muted-foreground hover:text-foreground transition-colors shrink-0">
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
@@ -160,25 +160,25 @@ export function HabitsAnalyticsGrid({
         </div>
       </section>
 
-      <section aria-label="Habits and daily balance" className="space-y-2.5 sm:space-y-3">
+      <section aria-label="Hábitos y balance diario" className="space-y-2.5 sm:space-y-3">
         <div className="flex items-center justify-between px-0.5">
-          <h2 className="text-base font-bold tracking-tight text-foreground">Habits</h2>
-          <span className="text-xs font-medium text-muted-foreground">Adherence Neutral</span>
+          <h2 className="text-base font-bold tracking-tight text-foreground">Hábitos</h2>
+          <span className="text-xs font-medium text-muted-foreground">Seguimiento diario</span>
         </div>
 
         <div className="grid grid-cols-1 @[420px]/habits:grid-cols-2 gap-3 sm:gap-4">
           <div className="min-w-0 rounded-2xl bg-card border border-border/50 p-3.5 sm:p-4 flex flex-col justify-between gap-3">
             <div className="flex items-start justify-between gap-1">
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-foreground truncate">Food Logging</div>
-                <div className="text-xs text-muted-foreground">Last 30 Days</div>
+                <div className="text-sm font-semibold text-foreground truncate">Registro de comidas</div>
+                <div className="text-xs text-muted-foreground">Últimos 30 días</div>
               </div>
-              <Link href="/trends" aria-label="Open logging trends" className="touch-target p-1 -mr-1 -mt-0.5 rounded-full text-muted-foreground hover:text-foreground transition-colors shrink-0">
+              <Link href="/trends" aria-label="Ver frecuencia de registros" className="touch-target p-1 -mr-1 -mt-0.5 rounded-full text-muted-foreground hover:text-foreground transition-colors shrink-0">
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <div role="group" className="grid grid-cols-10 gap-1.5 sm:gap-1" aria-label={`Food logging 30-day heatmap: ${loggedCount} of ${thirtyDayDots.length} days logged`}>
+            <div role="group" className="grid grid-cols-10 gap-1.5 sm:gap-1" aria-label={`Mapa de registros de los últimos 30 días: ${loggedCount} of ${thirtyDayDots.length} días registrados`}>
               {thirtyDayDots.map((dot, idx) => {
                 const intensity = resolveDotIntensity(dot, calTarget);
                 const label = `${dot.date}: ${DOT_STATUS[intensity]}${dot.calories !== undefined ? `, ${Math.round(dot.calories)} kcal` : ''}`;
@@ -199,7 +199,7 @@ export function HabitsAnalyticsGrid({
             </div>
 
             <div className="flex items-center justify-between gap-1.5 text-xs tabular-nums">
-              <span className="font-semibold text-foreground truncate">{currentStreak} day streak</span>
+              <span className="font-semibold text-foreground truncate">{currentStreak} días seguidos</span>
               <span className="font-medium text-muted-foreground shrink-0">{consistencyPct}%</span>
             </div>
           </div>
@@ -207,14 +207,14 @@ export function HabitsAnalyticsGrid({
           <Link href="/trends" className="min-w-0 rounded-2xl bg-card border border-border/50 p-3.5 sm:p-4 flex flex-col justify-between gap-3.5 hover:bg-surface-sub/60 tactile-press macro-card-interactive group">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-foreground truncate">7-Day Pace</div>
+                <div className="text-sm font-semibold text-foreground truncate">Últimos 7 días</div>
                 <div className="text-xs text-muted-foreground truncate tabular-nums">
-                  {loggedWeeklyCount > 0 ? `${loggedWeeklyCount}/7 days logged` : 'No days logged yet'}
+                  {loggedWeeklyCount > 0 ? `${loggedWeeklyCount}/7 days logged` : "Todavía no hay días registrados"}
                 </div>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
                 <div className="text-right tabular-nums">
-                  <div className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground leading-none">7D Bank</div>
+                  <div className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground leading-none">Balance semanal</div>
                   <div className="text-sm font-bold whitespace-nowrap mt-0.5 leading-tight" style={{ color: weeklyBankDelta > 0 ? 'var(--neutral-over)' : 'var(--macro-calories)' }}>
                     {weeklyBankDelta > 0 ? `+${weeklyBankDelta.toLocaleString()}` : weeklyBankDelta < 0 ? `-${Math.abs(weeklyBankDelta).toLocaleString()}` : '0'}
                     <span className="text-[10px] font-medium text-muted-foreground ml-0.5">kcal</span>
@@ -248,9 +248,9 @@ export function HabitsAnalyticsGrid({
 
             <div className="grid grid-cols-3 gap-2.5 tabular-nums pt-0.5">
               {[
-                { label: 'Protein', avg: avg7dProtein, target: Math.max(1, summary.protein.target), color: 'var(--macro-protein)' },
-                { label: 'Fat', avg: avg7dFat, target: Math.max(1, summary.fat.target), color: 'var(--macro-fat)' },
-                { label: 'Carbs', avg: avg7dCarbs, target: Math.max(1, summary.carbs.target), color: 'var(--macro-carbs)' },
+                { label: "Proteínas", avg: avg7dProtein, target: Math.max(1, summary.protein.target), color: 'var(--macro-protein)' },
+                { label: "Grasas", avg: avg7dFat, target: Math.max(1, summary.fat.target), color: 'var(--macro-fat)' },
+                { label: "Carbohidratos", avg: avg7dCarbs, target: Math.max(1, summary.carbs.target), color: 'var(--macro-carbs)' },
               ].map((m) => {
                 const pct = Math.min(100, Math.round((m.avg / m.target) * 100));
                 return (
@@ -263,7 +263,7 @@ export function HabitsAnalyticsGrid({
                       <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: m.color }} />
                     </div>
                     <div className="text-xs font-bold whitespace-nowrap truncate" style={{ color: m.color }}>
-                      {m.avg.toLocaleString()}<span className="text-[10px] font-medium text-muted-foreground ml-0.5">g avg</span>
+                      {m.avg.toLocaleString()}<span className="text-[10px] font-medium text-muted-foreground ml-0.5">g en promedio</span>
                     </div>
                   </div>
                 );
@@ -272,9 +272,9 @@ export function HabitsAnalyticsGrid({
 
             <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/50 text-xs tabular-nums">
               <span className="font-semibold text-foreground truncate">
-                {loggedWeeklyCount > 0 ? `${avg7dCalories.toLocaleString()} kcal/day avg` : 'Log meals to track pace'}
+                {loggedWeeklyCount > 0 ? `${avg7dCalories.toLocaleString()} kcal diarias en promedio` : "Registrá comidas para ver tu promedio"}
               </span>
-              <span className="text-[11px] text-muted-foreground shrink-0">Target {calTarget.toLocaleString()}</span>
+              <span className="text-[11px] text-muted-foreground shrink-0">Objetivo {calTarget.toLocaleString()}</span>
             </div>
           </Link>
         </div>

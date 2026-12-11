@@ -2220,12 +2220,12 @@ describe('Task 9: AiHealthStatusCard Component', () => {
 
     render(React.createElement(AiHealthStatusCard));
 
-    expect(screen.getByText(/ai meal & label scanning/i)).toBeInTheDocument();
+    expect(screen.getByText(/Escaneo de comidas y etiquetas con IA/i)).toBeInTheDocument();
     expect(screen.getByText(/\.env\.local/i)).toBeInTheDocument();
 
     // Wait for initial health check to complete
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: /test ai connection/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Probar conexión de IA/i })).toBeInTheDocument();
       expect(screen.getByText(/gpt-4o/i)).toBeInTheDocument();
       expect(screen.getByText(/reachable/i)).toBeInTheDocument();
     });
@@ -2234,7 +2234,7 @@ describe('Task 9: AiHealthStatusCard Component', () => {
     expect(screen.queryByPlaceholderText(/api key/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/api key/i)).not.toBeInTheDocument();
 
-    const testBtn = screen.getByRole('button', { name: /test ai connection/i });
+    const testBtn = screen.getByRole('button', { name: /Probar conexión de IA/i });
     fireEvent.click(testBtn);
 
     await waitFor(() => {

@@ -638,11 +638,11 @@ describe('Task 12: AI Meal Ideas ("Fill My Remaining Macros")', () => {
       expect(screen.getByTestId('meal-ideas-remaining-fiber')).toHaveTextContent('12g');
 
       // Enter preference prompt
-      const prefInput = screen.getByPlaceholderText(/high protein, 10 min prep/i);
+      const prefInput = screen.getByPlaceholderText(/rico en proteínas y listo en 10 minutos/i);
       fireEvent.change(prefInput, { target: { value: 'High protein lutong bahay' } });
 
       // Click Generate Meal Ideas
-      fireEvent.click(screen.getByRole('button', { name: /generate meal ideas/i }));
+      fireEvent.click(screen.getByRole('button', { name: /Generar ideas de comidas/i }));
 
       // Wait for ideas to render
       await waitFor(() => {
@@ -665,7 +665,7 @@ describe('Task 12: AI Meal Ideas ("Fill My Remaining Macros")', () => {
       expect(sentBody.preferencePrompt).toBe('High protein lutong bahay');
 
       // Click "Review & Log" on idea 1
-      const reviewButtons = screen.getAllByRole('button', { name: /review & log/i });
+      const reviewButtons = screen.getAllByRole('button', { name: /Revisar y registrar/i });
       expect(reviewButtons).toHaveLength(2);
       fireEvent.click(reviewButtons[0]);
 
@@ -691,11 +691,11 @@ describe('Task 12: AI Meal Ideas ("Fill My Remaining Macros")', () => {
         />
       );
 
-      expect(screen.getByRole('heading', { name: /review ai meal/i })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /Revisar comida analizada/i })).toBeInTheDocument();
       expect(screen.getByText('Chicken Breast, Cooked')).toBeInTheDocument();
       expect(screen.getByText('Jasmine Rice, Cooked')).toBeInTheDocument();
       expect(screen.getByText('Green Papaya, Cooked')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /confirm & log/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Confirmar y registrar/i })).toBeInTheDocument();
     });
 
     it('clamps remaining macros to 0 and displays adherence-neutral surplus without red (#ef4444) when over target', async () => {
@@ -734,7 +734,7 @@ describe('Task 12: AI Meal Ideas ("Fill My Remaining Macros")', () => {
       render(<AiMealIdeasDrawer open={true} date="2026-11-20" onClose={() => {}} />);
 
       await waitFor(() => {
-        expect(screen.getByText(/\+250 kcal surplus/i)).toBeInTheDocument();
+        expect(screen.getByText(/\+250 kcal por encima del objetivo/i)).toBeInTheDocument();
       });
 
       expect(screen.getByTestId('meal-ideas-remaining-calories')).toHaveTextContent('0');
@@ -755,7 +755,7 @@ describe('Task 12: AI Meal Ideas ("Fill My Remaining Macros")', () => {
 
       render(<AiMealIdeasDrawer open={true} date="2026-11-20" onClose={() => {}} />);
 
-      fireEvent.click(screen.getByRole('button', { name: /generate meal ideas/i }));
+      fireEvent.click(screen.getByRole('button', { name: /Generar ideas de comidas/i }));
 
       await waitFor(() => {
         expect(useLoggerStore.getState().syncAuthLocked).toBe(true);
@@ -775,9 +775,9 @@ describe('Task 12: AI Meal Ideas ("Fill My Remaining Macros")', () => {
       expect(screen.getByTestId('command-palette')).toBeInTheDocument();
 
       const mealIdeasOption = screen.getByRole('option', {
-        name: /ai meal ideas/i,
+        name: /Ideas de comidas con IA/i,
       });
-      expect(mealIdeasOption).toHaveTextContent(/fill my remaining macros/i);
+      expect(mealIdeasOption).toHaveTextContent(/Completar mis macros/i);
 
       fireEvent.click(mealIdeasOption);
 
@@ -834,7 +834,7 @@ describe('Task 12: AI Meal Ideas ("Fill My Remaining Macros")', () => {
         expect(screen.getByTestId('meal-ideas-remaining-calories')).toHaveTextContent('2000');
       });
 
-      const generateBtn = screen.getByRole('button', { name: /generate meal ideas/i });
+      const generateBtn = screen.getByRole('button', { name: /Generar ideas de comidas/i });
       fireEvent.click(generateBtn);
 
       await waitFor(() => {
@@ -938,7 +938,7 @@ describe('Task 12: AI Meal Ideas ("Fill My Remaining Macros")', () => {
 
       render(<AiMealIdeasDrawer open={true} date="2026-11-20" onClose={() => {}} />);
 
-      const generateBtn = screen.getByRole('button', { name: /generate meal ideas/i });
+      const generateBtn = screen.getByRole('button', { name: /Generar ideas de comidas/i });
       fireEvent.click(generateBtn);
 
       await waitFor(() => {
@@ -947,7 +947,7 @@ describe('Task 12: AI Meal Ideas ("Fill My Remaining Macros")', () => {
       });
 
       // Cancel first request and immediately re-submit before first request settles
-      fireEvent.click(screen.getByRole('button', { name: /^cancel$/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^Cancelar$/i }));
       expect(generateBtn).not.toBeDisabled();
 
       fireEvent.click(generateBtn);
@@ -1018,7 +1018,7 @@ describe('Task 12: AI Meal Ideas ("Fill My Remaining Macros")', () => {
 
       render(<AiMealIdeasDrawer open={true} date="2026-11-20" onClose={() => {}} />);
 
-      const generateBtn = screen.getByRole('button', { name: /generate meal ideas/i });
+      const generateBtn = screen.getByRole('button', { name: /Generar ideas de comidas/i });
       fireEvent.click(generateBtn);
 
       await waitFor(() => {

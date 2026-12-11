@@ -58,7 +58,7 @@ function SyncAuthModal() {
     <MotionModalOverlay
       open={!isDismissed}
       onClose={handleContinueLocal}
-      ariaLabel="Sign in to Cloud Sync & AI"
+      ariaLabel="Acceder a la sincronización y la IA"
       dataTestId="sync-auth-modal"
       align="center"
       panelRef={modalRef}
@@ -70,14 +70,14 @@ function SyncAuthModal() {
             <Lock className="w-4.5 h-4.5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-base font-bold tracking-tight text-foreground">Sign in to Cloud Sync</h2>
-            <p className="text-xs text-muted-foreground">Optional cross-device sync &amp; AI meal scanning</p>
+            <h2 className="text-base font-bold tracking-tight text-foreground">Acceder a la sincronización</h2>
+            <p className="text-xs text-muted-foreground">Sincronización entre dispositivos y escaneo de comidas con IA</p>
           </div>
         </div>
         <button
           type="button"
           onClick={handleContinueLocal}
-          aria-label="Close cloud sync sign in"
+          aria-label="Cerrar acceso a la sincronización"
           className="touch-target tactile-press w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-surface-sub shrink-0"
         >
           <X className="w-4 h-4" aria-hidden="true" />
@@ -96,10 +96,10 @@ function SyncAuthModal() {
           className="touch-target w-full py-2.5 px-4 rounded-full liquid-pill-glass text-xs font-semibold text-foreground flex items-center justify-center gap-1.5"
         >
           <ShieldCheck className="w-3.5 h-3.5 text-foreground/80" aria-hidden="true" />
-          <span>Continue in Local Mode</span>
+          <span>Continuar en modo local</span>
         </button>
         <p className="text-[11px] text-center text-muted-foreground">
-          Your meals, recipes, and weigh-ins stay 100% stored offline on this device. You can unlock anytime in Settings.
+          Tus comidas, recetas y registros de peso quedan en este dispositivo. Podés desbloquear la sincronización desde Ajustes.
         </p>
       </div>
     </MotionModalOverlay>

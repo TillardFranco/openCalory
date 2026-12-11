@@ -13,11 +13,11 @@ describe('SettingsPage', () => {
     );
 
     expect(screen.getByText('Ajustes y preferencias')).toBeInTheDocument();
-    expect(screen.getByText('Theme & Appearance')).toBeInTheDocument();
-    expect(screen.getByText('Goals & TDEE Calculator')).toBeInTheDocument();
-    expect(screen.getByText('Data Backup & Restore')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /export backup/i })).toBeInTheDocument();
-    expect(screen.getByText(/adherence-neutral analytics/i)).toBeInTheDocument();
+    expect(screen.getByText("Tema y apariencia")).toBeInTheDocument();
+    expect(screen.getByText("Objetivos y gasto energético")).toBeInTheDocument();
+    expect(screen.getByText("Copias de seguridad y restauración")).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Exportar copia de seguridad/i })).toBeInTheDocument();
+    expect(screen.getByText(/seguimiento de calorías/i)).toBeInTheDocument();
     expect(screen.getByText(/offline storage & privacy/i)).toBeInTheDocument();
   });
 });

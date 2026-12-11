@@ -51,28 +51,28 @@ interface FieldDef<K extends string> {
 }
 
 const PRIMARY_MACRO_FIELDS: FieldDef<MacroKey>[] = [
-  { key: 'calories', id: 'custom-food-calories', label: 'Calories (kcal) *', ariaLabel: 'Calories', required: true },
-  { key: 'protein', id: 'custom-food-protein', label: 'Protein (g) *', ariaLabel: 'Protein', required: true },
+  { key: 'calories', id: 'custom-food-calories', label: "Calorías (kcal) *", ariaLabel: "Calorías", required: true },
+  { key: 'protein', id: 'custom-food-protein', label: "Proteínas (g) *", ariaLabel: "Proteínas", required: true },
 ];
 const SECONDARY_MACRO_FIELDS: FieldDef<MacroKey>[] = [
-  { key: 'carbs', id: 'custom-food-carbs', label: 'Carbs (g)', ariaLabel: 'Carbs' },
-  { key: 'fat', id: 'custom-food-fat', label: 'Fat (g)', ariaLabel: 'Fat' },
-  { key: 'fiber', id: 'custom-food-fiber', label: 'Fiber (g)', ariaLabel: 'Fiber' },
+  { key: 'carbs', id: 'custom-food-carbs', label: "Carbohidratos (g)", ariaLabel: "Carbohidratos" },
+  { key: 'fat', id: 'custom-food-fat', label: "Grasas (g)", ariaLabel: "Grasas" },
+  { key: 'fiber', id: 'custom-food-fiber', label: "Fibra (g)", ariaLabel: "Fibra" },
 ];
 const CORE_MICRO_FIELDS: FieldDef<MicroKey>[] = [
-  { key: 'sodiumMg', id: 'custom-food-sodium', label: 'Sodium (mg)', ariaLabel: 'Sodium' },
-  { key: 'potassiumMg', id: 'custom-food-potassium', label: 'Potassium (mg)', ariaLabel: 'Potassium' },
-  { key: 'calciumMg', id: 'custom-food-calcium', label: 'Calcium (mg)', ariaLabel: 'Calcium' },
-  { key: 'ironMg', id: 'custom-food-iron', label: 'Iron (mg)', ariaLabel: 'Iron' },
-  { key: 'vitaminCMg', id: 'custom-food-vitamin-c', label: 'Vitamin C (mg)', ariaLabel: 'Vitamin C' },
+  { key: 'sodiumMg', id: 'custom-food-sodium', label: "Sodio (mg)", ariaLabel: "Sodio" },
+  { key: 'potassiumMg', id: 'custom-food-potassium', label: "Potasio (mg)", ariaLabel: "Potasio" },
+  { key: 'calciumMg', id: 'custom-food-calcium', label: "Calcio (mg)", ariaLabel: "Calcio" },
+  { key: 'ironMg', id: 'custom-food-iron', label: "Hierro (mg)", ariaLabel: "Hierro" },
+  { key: 'vitaminCMg', id: 'custom-food-vitamin-c', label: "Vitamina C (mg)", ariaLabel: "Vitamina C" },
 ];
 const EXTENDED_MICRO_FIELDS: FieldDef<MicroKey>[] = [
-  { key: 'sugarG', id: 'custom-food-sugar', label: 'Sugar (g)', ariaLabel: 'Sugar' },
-  { key: 'addedSugarG', id: 'custom-food-added-sugar', label: 'Added Sugar (g)', ariaLabel: 'Added Sugar' },
-  { key: 'saturatedFatG', id: 'custom-food-saturated-fat', label: 'Saturated Fat (g)', ariaLabel: 'Saturated Fat' },
-  { key: 'cholesterolMg', id: 'custom-food-cholesterol', label: 'Cholesterol (mg)', ariaLabel: 'Cholesterol' },
-  { key: 'caffeineMg', id: 'custom-food-caffeine', label: 'Caffeine (mg)', ariaLabel: 'Caffeine' },
-  { key: 'alcoholG', id: 'custom-food-alcohol', label: 'Alcohol (g)', ariaLabel: 'Alcohol' },
+  { key: 'sugarG', id: 'custom-food-sugar', label: "Azúcares (g)", ariaLabel: "Azúcares" },
+  { key: 'addedSugarG', id: 'custom-food-added-sugar', label: "Azúcares agregados (g)", ariaLabel: "Azúcares agregados" },
+  { key: 'saturatedFatG', id: 'custom-food-saturated-fat', label: "Grasas saturadas (g)", ariaLabel: "Grasas saturadas" },
+  { key: 'cholesterolMg', id: 'custom-food-cholesterol', label: "Colesterol (mg)", ariaLabel: "Colesterol" },
+  { key: 'caffeineMg', id: 'custom-food-caffeine', label: "Cafeína (mg)", ariaLabel: "Cafeína" },
+  { key: 'alcoholG', id: 'custom-food-alcohol', label: "Alcohol (g)", ariaLabel: 'Alcohol' },
 ];
 
 const ALL_MACRO_KEYS: MacroKey[] = ['calories', 'protein', 'carbs', 'fat', 'fiber'];
@@ -307,7 +307,7 @@ export function CustomFoodModal({
 
       if (res.status === 401) {
         useLoggerStore.getState().setSyncAuthLocked(true);
-        setOcrError('Sync & AI locked. Unlock below to scan nutrition labels.');
+        setOcrError("Ingresá tu contraseña para escanear etiquetas con IA.");
         return;
       }
       if (!res.ok) {
@@ -380,7 +380,7 @@ export function CustomFoodModal({
       });
       if (foundExtended) setShowExtended(true);
     } catch (err: unknown) {
-      setOcrError(err instanceof Error ? err.message : 'Failed to scan nutrition label.');
+      setOcrError(err instanceof Error ? err.message : "No se pudo escanear la etiqueta nutricional.");
     } finally {
       setIsOcrLoading(false);
       if (e.target) e.target.value = '';
@@ -393,7 +393,7 @@ export function CustomFoodModal({
 
     const rawServingSize = parseFloat(servingSize);
     if (!Number.isFinite(rawServingSize) || rawServingSize <= 0) {
-      setServingError('Serving size must be a positive number. Enter a value above 0 matching the package label.');
+      setServingError("Ingresá un tamaño de porción mayor que cero según la etiqueta.");
       return;
     }
 
@@ -545,7 +545,7 @@ export function CustomFoodModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={initialFood ? 'Edit Custom Food' : 'Create Custom Food'}
+      aria-label={initialFood ? "Editar alimento personalizado" : "Crear alimento personalizado"}
       className="modal-viewport-overlay z-50 flex flex-col justify-end sm:items-center sm:justify-center sm:p-6 bg-black/72 animate-backdrop-in"
       onClick={onClose}
     >
@@ -557,16 +557,16 @@ export function CustomFoodModal({
         <div className="flex items-center justify-between pb-3 border-b border-border">
           <div>
             <h2 className="text-sm font-semibold text-foreground">
-              {initialFood ? 'Edit Custom Food' : 'New Custom Food'}
+              {initialFood ? "Editar alimento personalizado" : "Nuevo alimento personalizado"}
             </h2>
             <p className="text-[11px] text-muted-foreground">
-              {barcode.trim() ? `Barcode: ${barcode.trim()}` : 'Standalone custom food or barcode product'}
+              {barcode.trim() ? `Barcode: ${barcode.trim()}` : "Cargá un alimento o un producto con código de barras."}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close custom food modal"
+            aria-label="Cerrar alimento personalizado"
             className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -580,7 +580,7 @@ export function CustomFoodModal({
               data-testid="ocr-file-input"
               type="file"
               accept="image/*"
-              aria-label="Upload nutrition label"
+              aria-label="Subir tabla nutricional"
               className="hidden"
               onChange={handleOcrFile}
             />
@@ -595,7 +595,7 @@ export function CustomFoodModal({
               ) : (
                 <Sparkles className="w-4 h-4 text-[var(--macro-calories)]" aria-hidden="true" />
               )}
-              <span>{isOcrLoading ? 'Scanning Label with AI...' : 'Scan Nutrition Label (AI OCR)'}</span>
+              <span>{isOcrLoading ? "Leyendo etiqueta con IA…" : "Escanear tabla nutricional con IA"}</span>
             </button>
 
             {syncAuthLocked && <SyncUnlockCard compact onUnlocked={() => setOcrError(null)} />}
@@ -606,7 +606,7 @@ export function CustomFoodModal({
                 <div className="space-y-0.5">
                   <p>{ocrError}</p>
                   <p className="text-[11px] text-muted-foreground">
-                    Check AI service setup in Settings or enter the label nutrition values manually below.
+                    Revisá la configuración de IA en Ajustes o cargá manualmente los valores de la etiqueta.
                   </p>
                 </div>
               </div>
@@ -617,43 +617,43 @@ export function CustomFoodModal({
         <form noValidate onSubmit={handleSave} className="flex-1 overflow-y-auto overscroll-contain space-y-3 pt-1 pr-0.5">
           <div className="space-y-1">
             <label htmlFor="custom-food-name" className="text-xs font-semibold text-foreground">
-              Food Name *
+              Nombre del alimento *
             </label>
             <input
               id="custom-food-name"
-              aria-label="Food Name"
+              aria-label="Nombre del alimento"
               type="text"
               required
               autoFocus
               value={name}
               onChange={(e) => setName(e.target.value)}
               onBlur={() => setTouchedName(true)}
-              placeholder="e.g. Homemade Granola, Whey Isolate"
+              placeholder="Por ejemplo, granola casera o proteína de suero"
               className={`${INPUT_CLS} placeholder:text-muted-foreground/50`}
             />
             {touchedName && !name.trim() && (
-              <p className="text-[11px] text-[var(--neutral-over)]">Enter a food name to enable saving.</p>
+              <p className="text-[11px] text-[var(--neutral-over)]">Ingresá el nombre para guardar.</p>
             )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div className="space-y-1">
               <label htmlFor="custom-food-brand" className="text-xs font-semibold text-foreground">
-                Brand
+                Marca
               </label>
               <input
                 id="custom-food-brand"
-                aria-label="Brand"
+                aria-label="Marca"
                 type="text"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
-                placeholder="e.g. Home Kitchen, Fage"
+                placeholder="Por ejemplo, casero o el nombre de la marca"
                 className={`${INPUT_CLS} placeholder:text-muted-foreground/50`}
               />
             </div>
             <div className="space-y-1">
               <label htmlFor="custom-food-barcode" className="text-xs font-semibold text-foreground">
-                Barcode (optional)
+                Código de barras (opcional)
               </label>
               <input
                 id="custom-food-barcode"
@@ -661,16 +661,16 @@ export function CustomFoodModal({
                 type="text"
                 value={barcode}
                 onChange={(e) => setBarcode(e.target.value)}
-                placeholder="Optional UPC / EAN..."
+                placeholder="UPC o EAN (opcional)"
                 className={`${INPUT_CLS} placeholder:text-muted-foreground/50 font-mono`}
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <span className="text-xs font-semibold text-foreground block">Nutrition Basis</span>
+            <span className="text-xs font-semibold text-foreground block">Base nutricional</span>
             <div className="grid grid-cols-2 gap-1.5 p-1 bg-surface-sub rounded-full border border-border/60">
-              {([['perServing', 'Per Serving'], ['per100g', 'Per 100g']] as const).map(([val, label]) => (
+              {([['perServing', "Por porción"], ['per100g', "Por 100 g"]] as const).map(([val, label]) => (
                 <button
                   key={val}
                   type="button"
@@ -689,22 +689,22 @@ export function CustomFoodModal({
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-1">
               <span className="text-xs font-semibold text-foreground">
-                {basis === 'perServing' ? 'Serving Definition' : `Optional Countable Serving (${effectiveMetricUnit})`}
+                {basis === 'perServing' ? "Definir porción" : `Porción opcional (${effectiveMetricUnit})`}
               </span>
               <span className="text-[11px] text-muted-foreground">
                 {basis === 'perServing'
-                  ? 'Nutrition values below are per this serving'
+                  ? "Los valores nutricionales corresponden a esta porción."
                   : `Optional shortcut e.g. 1 pack = 25${effectiveMetricUnit}`}
               </span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div className="space-y-1">
                 <label htmlFor="custom-food-serving-size" className="text-xs font-semibold text-foreground">
-                  Serving Size *
+                  Tamaño de la porción *
                 </label>
                 <input
                   id="custom-food-serving-size"
-                  aria-label="Serving Size"
+                  aria-label="Tamaño de la porción"
                   type="number"
                   step="any"
                   min="0.001"
@@ -720,7 +720,7 @@ export function CustomFoodModal({
                     if (isPer100MetricMode) return;
                     const parsed = parseFloat(servingSize);
                     if (!Number.isFinite(parsed) || parsed <= 0) {
-                      setServingError('Serving size must be a positive number. Enter a value above 0 matching the package label.');
+                      setServingError("Ingresá un tamaño de porción mayor que cero según la etiqueta.");
                     }
                   }}
                   className={`${INPUT_CLS} tabular-nums ${isPer100MetricMode ? 'opacity-70 cursor-not-allowed' : ''}`}
@@ -729,11 +729,11 @@ export function CustomFoodModal({
 
               <div className="space-y-1">
                 <label htmlFor="custom-food-serving-unit" className="text-xs font-semibold text-foreground">
-                  Serving Unit *
+                  Unidad de porción *
                 </label>
                 <input
                   id="custom-food-serving-unit"
-                  aria-label="Serving Unit"
+                  aria-label="Unidad de porción"
                   type="text"
                   list="custom-food-unit-options"
                   value={servingUnit}
@@ -751,7 +751,7 @@ export function CustomFoodModal({
                       }
                     }
                   }}
-                  placeholder="e.g. pack, scoop, g"
+                  placeholder="Por ejemplo, paquete, medida o g"
                   className={INPUT_CLS}
                 />
                 <datalist id="custom-food-unit-options">
@@ -763,11 +763,11 @@ export function CustomFoodModal({
 
               <div className="space-y-1">
                 <label htmlFor="custom-food-serving-weight" className="text-xs font-semibold text-foreground">
-                  Serving Weight ({basis === 'per100g' ? effectiveMetricUnit : 'g'})
+                  Peso de la porción ({basis === 'per100g' ? effectiveMetricUnit : 'g'})
                 </label>
                 <input
                   id="custom-food-serving-weight"
-                  aria-label="Serving Weight (g)"
+                  aria-label="Peso de la porción (g)"
                   type="number"
                   step="any"
                   min="0"
@@ -776,7 +776,7 @@ export function CustomFoodModal({
                     setServingWeightGrams(e.target.value);
                     setServingError(null);
                   }}
-                  placeholder="e.g. 25"
+                  placeholder="Por ejemplo, 25"
                   className={`${INPUT_CLS} tabular-nums placeholder:text-muted-foreground/50`}
                 />
               </div>
@@ -787,8 +787,8 @@ export function CustomFoodModal({
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="text-xs font-semibold text-foreground">
               {basis === 'perServing'
-                ? `Nutrition Values (per ${servingSize || '1'} ${servingUnit.trim() || 'serving'})`
-                : `Nutrition Values (per 100${effectiveMetricUnit})`}
+                ? `Valores nutricionales (por ${servingSize || '1'} ${servingUnit.trim() || 'serving'})`
+                : `Valores nutricionales (por 100${effectiveMetricUnit})`}
             </span>
             {countablePreview && <span className="text-[11px] text-muted-foreground tabular-nums">{countablePreview}</span>}
           </div>
@@ -797,7 +797,7 @@ export function CustomFoodModal({
           <div className="grid grid-cols-3 gap-2">{renderMacroFields(SECONDARY_MACRO_FIELDS)}</div>
 
           <div className="pt-1 space-y-2">
-            <span className="text-[11px] font-semibold text-muted-foreground block">Core Micronutrients (optional)</span>
+            <span className="text-[11px] font-semibold text-muted-foreground block">Micronutrientes principales (opcional)</span>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">{renderMicroFields(CORE_MICRO_FIELDS)}</div>
           </div>
 
@@ -808,7 +808,7 @@ export function CustomFoodModal({
               onClick={() => setShowExtended((prev) => !prev)}
               className="tactile-press w-full py-1.5 flex items-center justify-between text-xs font-semibold text-muted-foreground hover:text-foreground"
             >
-              <span>Extended Nutrients (Sugar, Sat Fat, Caffeine, Alcohol)</span>
+              <span>Otros nutrientes (azúcares, grasas saturadas, cafeína y alcohol)</span>
               {showExtended ? <ChevronUp className="w-4 h-4" aria-hidden="true" /> : <ChevronDown className="w-4 h-4" aria-hidden="true" />}
             </button>
             {showExtended && <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2">{renderMicroFields(EXTENDED_MICRO_FIELDS)}</div>}
@@ -825,7 +825,7 @@ export function CustomFoodModal({
               ) : (
                 <Save className="w-3.5 h-3.5" aria-hidden="true" />
               )}
-              <span>{logOnSave ? 'Save & Log' : 'Save Food'}</span>
+              <span>{logOnSave ? "Guardar y registrar" : "Guardar alimento"}</span>
             </button>
           </div>
         </form>

@@ -60,16 +60,16 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
       <div className="bg-surface-sub border border-border rounded-2xl p-4 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-semibold text-foreground">
-            Portion Amount
+            Cantidad
           </span>
           <span className="text-[10px] text-muted-foreground tabular-nums">
             {activeServingOption && !isMetricMode
-              ? `Basis: 1 ${activeServingOption.unit}${
+              ? `Base: 1 ${activeServingOption.unit}${
                   activeServingOption.grams > 0
                     ? ` (${activeServingOption.grams}g)`
                     : ''
                 }`
-              : `Basis: ${selectedFood.servingSize || 100} ${
+              : `Base: ${selectedFood.servingSize || 100} ${
                   selectedFood.servingUnit || 'g'
                 }`}
           </span>
@@ -79,7 +79,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
         {servingOptions.length > 1 && (
           <div
             role="group"
-            aria-label="Serving unit options"
+            aria-label="Unidades de porción"
             className="flex flex-wrap items-center gap-1.5"
           >
             {servingOptions.map((opt) => {
@@ -106,7 +106,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
         <div className="flex items-center gap-2">
           <div className="flex-1">
             <input
-              aria-label="Portion amount"
+              aria-label="Cantidad de la porción"
               type="number"
               step="any"
               min="0"
@@ -117,7 +117,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
           </div>
           <div className="w-24">
             <input
-              aria-label="Portion unit"
+              aria-label="Unidad de porción"
               type="text"
               value={unit}
               onChange={(e) => onUnitChange(e.target.value)}
@@ -179,7 +179,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
         <div className="space-y-2">
           <div className="flex items-center justify-between px-1">
             <span className="text-xs font-semibold text-foreground">
-              Scaled Nutrition
+              Aporte de la porción
             </span>
             <span className="text-xs font-bold text-[var(--macro-calories)] tabular-nums">
               {scaledNutrition.macros.calories} kcal
@@ -225,7 +225,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
             <div className="bg-surface-sub/50 border border-border rounded-xl p-2.5 text-[10px] text-muted-foreground flex flex-wrap gap-x-3 gap-y-1">
               {scaledNutrition.micros.potassiumMg !== undefined && (
                 <span>
-                  Potassium:{' '}
+                  Potasio:{' '}
                   <strong className="text-foreground tabular-nums">
                     {scaledNutrition.micros.potassiumMg}mg
                   </strong>
@@ -233,7 +233,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
               )}
               {scaledNutrition.micros.sodiumMg !== undefined && (
                 <span>
-                  Sodium:{' '}
+                  Sodio:{' '}
                   <strong className="text-foreground tabular-nums">
                     {scaledNutrition.micros.sodiumMg}mg
                   </strong>
@@ -241,7 +241,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
               )}
               {scaledNutrition.micros.calciumMg !== undefined && (
                 <span>
-                  Calcium:{' '}
+                  Calcio:{' '}
                   <strong className="text-foreground tabular-nums">
                     {scaledNutrition.micros.calciumMg}mg
                   </strong>
@@ -249,7 +249,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
               )}
               {scaledNutrition.micros.ironMg !== undefined && (
                 <span>
-                  Iron:{' '}
+                  Hierro:{' '}
                   <strong className="text-foreground tabular-nums">
                     {scaledNutrition.micros.ironMg}mg
                   </strong>
@@ -257,7 +257,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
               )}
               {scaledNutrition.micros.magnesiumMg !== undefined && (
                 <span>
-                  Magnesium:{' '}
+                  Magnesio:{' '}
                   <strong className="text-foreground tabular-nums">
                     {scaledNutrition.micros.magnesiumMg}mg
                   </strong>
@@ -277,7 +277,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
           className="tactile-press flex-1 py-2.5 px-4 rounded-full bg-surface-sub border border-border text-foreground font-semibold text-xs hover:bg-accent disabled:opacity-50 flex items-center justify-center gap-1.5"
         >
           <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Stage &amp; Add Another</span>
+          <span>Preparar y agregar otro</span>
         </button>
         <button
           type="button"
@@ -290,7 +290,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
           ) : (
             <Check className="w-3.5 h-3.5" aria-hidden="true" />
           )}
-          <span>Log Food</span>
+          <span>Registrar alimento</span>
         </button>
       </div>
     </div>

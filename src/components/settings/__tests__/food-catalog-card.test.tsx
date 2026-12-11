@@ -44,9 +44,9 @@ describe('FoodCatalogCard', () => {
     render(<FoodCatalogCard />);
 
     expect(mockInitClientCatalog).toHaveBeenCalledTimes(1);
-    expect(screen.getByText('Core')).toBeInTheDocument();
-    expect(screen.getByText('24,500')).toBeInTheDocument();
-    expect(screen.getByText(/Offline Ready \(OPFS\)/i)).toBeInTheDocument();
+    expect(screen.getByText("Básico")).toBeInTheDocument();
+    expect(screen.getByText('24.500')).toBeInTheDocument();
+    expect(screen.getByText(/Disponible sin conexión \(OPFS\)/i)).toBeInTheDocument();
 
     // ODbL-1.0 attribution checks
     expect(screen.getByText(/Data Sources & Licenses/i)).toBeInTheDocument();
@@ -71,12 +71,12 @@ describe('FoodCatalogCard', () => {
 
     render(<FoodCatalogCard />);
 
-    expect(screen.getByText('Expanded')).toBeInTheDocument();
-    expect(screen.getByText('185,000')).toBeInTheDocument();
-    expect(screen.getByText(/Server Fallback/i)).toBeInTheDocument();
+    expect(screen.getByText("Ampliado")).toBeInTheDocument();
+    expect(screen.getByText('185.000')).toBeInTheDocument();
+    expect(screen.getByText(/Disponible a través del servidor/i)).toBeInTheDocument();
     expect(screen.getByText(/OPFS is unavailable in private browsing\./i)).toBeInTheDocument();
 
-    const retryBtn = screen.getByRole('button', { name: /Retry Offline Sync/i });
+    const retryBtn = screen.getByRole('button', { name: /Reintentar descarga del catálogo/i });
     fireEvent.click(retryBtn);
     expect(mockRetryClientCatalog).toHaveBeenCalledTimes(1);
   });
@@ -88,7 +88,7 @@ describe('FoodCatalogCard', () => {
       foodCount: 130362,
     });
     const { rerender } = render(<FoodCatalogCard />);
-    expect(screen.queryByRole('button', { name: /Retry Offline Sync/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Reintentar descarga del catálogo/i })).not.toBeInTheDocument();
 
     mockGetCatalogSyncState.mockReturnValue({
       status: 'syncing',
@@ -97,7 +97,7 @@ describe('FoodCatalogCard', () => {
       progressPct: 30,
     });
     rerender(<FoodCatalogCard />);
-    expect(screen.queryByRole('button', { name: /Retry Offline Sync/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Reintentar descarga del catálogo/i })).not.toBeInTheDocument();
   });
 
   it('renders Syncing status when catalog is downloading', () => {
@@ -110,7 +110,7 @@ describe('FoodCatalogCard', () => {
 
     render(<FoodCatalogCard />);
 
-    expect(screen.getByText(/Syncing\.\.\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Sincronizando…/i)).toBeInTheDocument();
   });
 
   it('imports a valid .csv file into db.foodsCache with source custom_food and shows imported count', async () => {
@@ -216,7 +216,7 @@ describe('FoodCatalogCard', () => {
     fireEvent.change(input, { target: { files: [file] } });
 
     await waitFor(() => {
-      expect(screen.getByText(/No foods found in file\./i)).toBeInTheDocument();
+      expect(screen.getByText(/El archivo no contiene alimentos\./i)).toBeInTheDocument();
     });
   });
 });

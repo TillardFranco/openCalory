@@ -20,15 +20,15 @@ describe('GoalsCalculatorForm', () => {
     render(<GoalsCalculatorForm />);
 
     // Check presence of form inputs
-    expect(screen.getByLabelText(/biological sex/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/age/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/weight/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Sexo biológico/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/edad/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/peso/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/height/i)).toBeInTheDocument();
 
     // Fill in custom profile
-    fireEvent.change(screen.getByLabelText(/biological sex/i), { target: { value: 'female' } });
-    fireEvent.change(screen.getByLabelText(/age/i), { target: { value: '28' } });
-    fireEvent.change(screen.getByLabelText(/weight/i), { target: { value: '60' } });
+    fireEvent.change(screen.getByLabelText(/Sexo biológico/i), { target: { value: 'female' } });
+    fireEvent.change(screen.getByLabelText(/edad/i), { target: { value: '28' } });
+    fireEvent.change(screen.getByLabelText(/peso/i), { target: { value: '60' } });
     fireEvent.change(screen.getByLabelText(/height/i), { target: { value: '165' } });
 
     // Save button click
@@ -70,8 +70,8 @@ describe('GoalsCalculatorForm', () => {
     render(<GoalsCalculatorForm />);
 
     await waitFor(() => {
-      expect(screen.getByLabelText(/weight/i)).toHaveValue(85);
-      expect(screen.getByLabelText(/age/i)).toHaveValue(35);
+      expect(screen.getByLabelText(/peso/i)).toHaveValue(85);
+      expect(screen.getByLabelText(/edad/i)).toHaveValue(35);
       expect(screen.getByLabelText(/height/i)).toHaveValue(182);
     });
   });
@@ -107,7 +107,7 @@ describe('GoalsCalculatorForm', () => {
 
     await waitFor(() => {
       expect(screen.getByText(/coached/i)).toBeInTheDocument();
-      expect(screen.getByText(/2,350 kcal/i)).toBeInTheDocument();
+      expect(screen.getByText(/2[.,]350 kcal/i)).toBeInTheDocument();
     });
 
     // Toggle Unit System to Imperial (lb / ft·in)
@@ -169,11 +169,11 @@ describe('GoalsCalculatorForm', () => {
     render(<GoalsCalculatorForm />);
 
     await waitFor(() => {
-      expect(screen.getByLabelText(/weight/i)).toHaveValue(80);
+      expect(screen.getByLabelText(/peso/i)).toHaveValue(80);
     });
 
     fireEvent.click(
-      screen.getByRole('button', { name: /recalculate from mifflin-st jeor/i })
+      screen.getByRole('button', { name: /Recalcular con Mifflin-St Jeor/i })
     );
     fireEvent.click(screen.getByRole('button', { name: /save nutrition goals/i }));
 
@@ -191,21 +191,21 @@ describe('GoalsCalculatorForm', () => {
     render(<GoalsCalculatorForm />);
 
     // Switch to Custom Targets mode
-    fireEvent.click(screen.getByRole('tab', { name: /custom targets/i }));
+    fireEvent.click(screen.getByRole('tab', { name: /Objetivos personalizados/i }));
 
-    fireEvent.change(screen.getByLabelText(/daily calories/i), {
+    fireEvent.change(screen.getByLabelText(/calorías diarias/i), {
       target: { value: '2150' },
     });
-    fireEvent.change(screen.getByLabelText(/^protein \(g\)$/i), {
+    fireEvent.change(screen.getByLabelText(/^Proteínas \(g\)$/i), {
       target: { value: '165' },
     });
-    fireEvent.change(screen.getByLabelText(/^carbs \(g\)$/i), {
+    fireEvent.change(screen.getByLabelText(/^Carbohidratos \(g\)$/i), {
       target: { value: '220' },
     });
-    fireEvent.change(screen.getByLabelText(/^fat \(g\)$/i), {
+    fireEvent.change(screen.getByLabelText(/^Grasas \(g\)$/i), {
       target: { value: '65' },
     });
-    fireEvent.change(screen.getByLabelText(/^fiber \(g\)$/i), {
+    fireEvent.change(screen.getByLabelText(/^Fibra \(g\)$/i), {
       target: { value: '32' },
     });
 
@@ -215,19 +215,19 @@ describe('GoalsCalculatorForm', () => {
     });
 
     // Open Weekly Calorie Cycling editor and enable cycling
-    fireEvent.click(screen.getByRole('button', { name: /weekly calorie cycling/i }));
-    fireEvent.click(screen.getByLabelText(/enable weekly calorie cycling/i));
+    fireEvent.click(screen.getByRole('button', { name: /Objetivos de calorías por día/i }));
+    fireEvent.click(screen.getByLabelText(/Activar objetivos distintos por día/i));
     fireEvent.click(screen.getByRole('button', { name: /higher weekend/i }));
     fireEvent.change(screen.getByLabelText(/fri calories/i), {
       target: { value: '2450' },
     });
 
     // Open Custom Micronutrient Targets editor and customize Sodium + Caffeine
-    fireEvent.click(screen.getByRole('button', { name: /custom micronutrient targets/i }));
-    fireEvent.change(screen.getByLabelText(/sodium \(mg\)/i), {
+    fireEvent.click(screen.getByRole('button', { name: /Objetivos personalizados de micronutrientes/i }));
+    fireEvent.change(screen.getByLabelText(/Sodio \(mg\)/i), {
       target: { value: '2000' },
     });
-    fireEvent.change(screen.getByLabelText(/caffeine \(mg\)/i), {
+    fireEvent.change(screen.getByLabelText(/Cafeína \(mg\)/i), {
       target: { value: '300' },
     });
 
@@ -271,17 +271,17 @@ describe('GoalsCalculatorForm', () => {
 
     render(<GoalsCalculatorForm />);
 
-    fireEvent.click(screen.getByRole('button', { name: /custom micronutrient targets/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Objetivos personalizados de micronutrientes/i }));
 
     await waitFor(() => {
-      expect(screen.getByLabelText(/sodium \(mg\)/i)).toHaveValue(1500);
-      expect(screen.getByLabelText(/caffeine \(mg\)/i)).toHaveValue(150);
+      expect(screen.getByLabelText(/Sodio \(mg\)/i)).toHaveValue(1500);
+      expect(screen.getByLabelText(/Cafeína \(mg\)/i)).toHaveValue(150);
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /reset to adult rda defaults/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Restaurar los valores diarios para adultos/i }));
 
-    expect(screen.getByLabelText(/sodium \(mg\)/i)).toHaveValue(2300);
-    expect(screen.getByLabelText(/caffeine \(mg\)/i)).toHaveValue(400);
+    expect(screen.getByLabelText(/Sodio \(mg\)/i)).toHaveValue(2300);
+    expect(screen.getByLabelText(/Cafeína \(mg\)/i)).toHaveValue(400);
   });
 
   it('does not lock onto 2000 kcal seed from ensureDefaultUserGoals and saves computed Mifflin-St Jeor targets', async () => {
@@ -318,9 +318,9 @@ describe('GoalsCalculatorForm', () => {
       );
     });
 
-    fireEvent.change(screen.getByLabelText(/biological sex/i), { target: { value: 'female' } });
-    fireEvent.change(screen.getByLabelText(/age/i), { target: { value: '28' } });
-    fireEvent.change(screen.getByLabelText(/weight/i), { target: { value: '60' } });
+    fireEvent.change(screen.getByLabelText(/Sexo biológico/i), { target: { value: 'female' } });
+    fireEvent.change(screen.getByLabelText(/edad/i), { target: { value: '28' } });
+    fireEvent.change(screen.getByLabelText(/peso/i), { target: { value: '60' } });
     fireEvent.change(screen.getByLabelText(/height/i), { target: { value: '165' } });
     fireEvent.change(screen.getByLabelText(/goal rate/i), { target: { value: '-250' } });
 
@@ -363,11 +363,11 @@ describe('GoalsCalculatorForm', () => {
     render(<GoalsCalculatorForm />);
 
     await waitFor(() => {
-      expect(screen.getByTestId('active-targets-calories')).toHaveTextContent(/2,350 kcal/i);
+      expect(screen.getByTestId('active-targets-calories')).toHaveTextContent(/2[.,]350 kcal/i);
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /weekly calorie cycling/i }));
-    fireEvent.click(screen.getByLabelText(/enable weekly calorie cycling/i));
+    fireEvent.click(screen.getByRole('button', { name: /Objetivos de calorías por día/i }));
+    fireEvent.click(screen.getByLabelText(/Activar objetivos distintos por día/i));
 
     // Initializes from active 2350 kcal (not 2000 kcal placeholder) even when hasSavedGoals is true
     expect(screen.getByLabelText(/mon calories/i)).toHaveValue(2350);
@@ -397,20 +397,20 @@ describe('GoalsCalculatorForm', () => {
     render(<GoalsCalculatorForm />);
 
     // Default Metric mode: Weight (kg) = 75, Height (cm) = 175
-    expect(screen.getByLabelText(/weight \(kg\)/i)).toHaveValue(75);
-    expect(screen.getByLabelText(/height \(cm\)/i)).toHaveValue(175);
+    expect(screen.getByLabelText(/peso \(kg\)/i)).toHaveValue(75);
+    expect(screen.getByLabelText(/Altura \(cm\)/i)).toHaveValue(175);
 
     // Switch to Imperial
     fireEvent.click(screen.getByRole('button', { name: /imperial/i }));
 
     // Weight switches to lb with converted value (75 kg ≈ 165.3 lb)
-    const weightLbInput = screen.getByLabelText(/weight \(lb\)/i);
+    const weightLbInput = screen.getByLabelText(/peso \(lb\)/i);
     expect(weightLbInput).toHaveValue(165.3);
 
     // Height switches from single cm input to dual ft + in inputs (175 cm -> 5 ft 9 in)
-    expect(screen.queryByLabelText(/height \(cm\)/i)).not.toBeInTheDocument();
-    const heightFtInput = screen.getByLabelText(/height \(ft\)/i);
-    const heightInInput = screen.getByLabelText(/height \(in\)/i);
+    expect(screen.queryByLabelText(/Altura \(cm\)/i)).not.toBeInTheDocument();
+    const heightFtInput = screen.getByLabelText(/Altura \(pies\)/i);
+    const heightInInput = screen.getByLabelText(/Altura \(pulgadas\)/i);
     expect(heightFtInput).toHaveValue(5);
     expect(heightInInput).toHaveValue(9);
 
@@ -449,9 +449,9 @@ describe('GoalsCalculatorForm', () => {
     });
 
     // Switch back to Metric and verify single cm input returns with canonical values
-    fireEvent.click(screen.getByRole('button', { name: /metric/i }));
-    expect(screen.getByLabelText(/weight \(kg\)/i)).toHaveValue(70);
-    expect(screen.getByLabelText(/height \(cm\)/i)).toHaveValue(177.8);
+    fireEvent.click(screen.getByRole('button', { name: /Métrico/i }));
+    expect(screen.getByLabelText(/peso \(kg\)/i)).toHaveValue(70);
+    expect(screen.getByLabelText(/Altura \(cm\)/i)).toHaveValue(177.8);
   });
 
   it('loads legacy v0.2.x weightUnit="lb" goals into Imperial mode automatically', async () => {
@@ -480,9 +480,9 @@ describe('GoalsCalculatorForm', () => {
     render(<GoalsCalculatorForm />);
 
     await waitFor(() => {
-      expect(screen.getByLabelText(/weight \(lb\)/i)).toHaveValue(154.3);
-      expect(screen.getByLabelText(/height \(ft\)/i)).toHaveValue(5);
-      expect(screen.getByLabelText(/height \(in\)/i)).toHaveValue(10);
+      expect(screen.getByLabelText(/peso \(lb\)/i)).toHaveValue(154.3);
+      expect(screen.getByLabelText(/Altura \(pies\)/i)).toHaveValue(5);
+      expect(screen.getByLabelText(/Altura \(pulgadas\)/i)).toHaveValue(10);
     });
   });
 });

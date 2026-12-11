@@ -108,14 +108,14 @@ describe('DiaryEntriesView, DiaryViewToggle, MealCategoryPill & MealCategorySele
 
     render(<Harness entries={entries} />);
 
-    expect(screen.getByRole('button', { name: /^timeline$/i })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: /^meals$/i })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: /^Cronología$/i })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /^Comidas$/i })).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByTestId('diary-timeline-list')).toBeInTheDocument();
     expect(screen.queryByTestId('diary-meals-view')).not.toBeInTheDocument();
 
-    expect(within(screen.getByTestId('entry-row-e-1')).getByText('Breakfast')).toBeInTheDocument();
-    expect(within(screen.getByTestId('entry-row-e-2')).getByText('Lunch')).toBeInTheDocument();
-    expect(within(screen.getByTestId('entry-row-e-3')).getByText('Snack')).toBeInTheDocument();
+    expect(within(screen.getByTestId('entry-row-e-1')).getByText("Desayuno")).toBeInTheDocument();
+    expect(within(screen.getByTestId('entry-row-e-2')).getByText("Almuerzo")).toBeInTheDocument();
+    expect(within(screen.getByTestId('entry-row-e-3')).getByText("Colación")).toBeInTheDocument();
     // Legacy 'log' row renders no meal pill
     expect(within(screen.getByTestId('entry-row-e-4')).queryByText(/log|unassigned/i)).not.toBeInTheDocument();
   });
@@ -132,19 +132,19 @@ describe('DiaryEntriesView, DiaryViewToggle, MealCategoryPill & MealCategorySele
 
     const { unmount } = render(<Harness entries={entries} onAddForMeal={onAddForMeal} />);
 
-    fireEvent.click(screen.getByRole('button', { name: /^meals$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Comidas$/i }));
 
     expect(window.localStorage.getItem(DIARY_VIEW_MODE_STORAGE_KEY)).toBe('meals');
     expect(screen.getByTestId('diary-meals-view')).toBeInTheDocument();
 
     // Breakfast group subtotal: 320 + 150 = 470 kcal
     const breakfastGroup = screen.getByTestId('meal-group-breakfast');
-    expect(within(breakfastGroup).getByRole('heading', { name: 'Breakfast' })).toBeInTheDocument();
+    expect(within(breakfastGroup).getByRole('heading', { name: "Desayuno" })).toBeInTheDocument();
     expect(within(breakfastGroup).getByText('470 kcal')).toBeInTheDocument();
     expect(within(breakfastGroup).getByText('Oatmeal')).toBeInTheDocument();
     expect(within(breakfastGroup).getByText('Boiled Eggs')).toBeInTheDocument();
     // Redundant pill hidden inside its own meal group
-    expect(within(screen.getByTestId('entry-row-e-1')).queryByText('Breakfast')).not.toBeInTheDocument();
+    expect(within(screen.getByTestId('entry-row-e-1')).queryByText("Desayuno")).not.toBeInTheDocument();
 
     // Lunch group subtotal: 520 kcal
     const lunchGroup = screen.getByTestId('meal-group-lunch');
@@ -153,7 +153,7 @@ describe('DiaryEntriesView, DiaryViewToggle, MealCategoryPill & MealCategorySele
 
     // Dinner group is empty -> 0 kcal + quick-add trigger
     const dinnerGroup = screen.getByTestId('meal-group-dinner');
-    expect(within(dinnerGroup).getByRole('heading', { name: 'Dinner' })).toBeInTheDocument();
+    expect(within(dinnerGroup).getByRole('heading', { name: "Cena" })).toBeInTheDocument();
     expect(within(dinnerGroup).getByText('0 kcal')).toBeInTheDocument();
 
     // Snack group includes normalized 'snacks'
@@ -163,18 +163,18 @@ describe('DiaryEntriesView, DiaryViewToggle, MealCategoryPill & MealCategorySele
 
     // Unassigned group renders legacy 'log' row
     const unassignedGroup = screen.getByTestId('meal-group-unassigned');
-    expect(within(unassignedGroup).getByRole('heading', { name: 'Unassigned' })).toBeInTheDocument();
+    expect(within(unassignedGroup).getByRole('heading', { name: "Sin categoría" })).toBeInTheDocument();
     expect(within(unassignedGroup).getByText('95 kcal')).toBeInTheDocument();
     expect(within(unassignedGroup).getByText('Legacy Apple')).toBeInTheDocument();
 
     // Clicking + on Dinner calls onAddForMeal('dinner')
-    fireEvent.click(within(dinnerGroup).getByRole('button', { name: /add food to dinner/i }));
+    fireEvent.click(within(dinnerGroup).getByRole('button', { name: /agregar alimento a Cena/i }));
     expect(onAddForMeal).toHaveBeenCalledWith('dinner');
 
     // Persists across remount
     unmount();
     render(<Harness entries={entries.slice(0, 3)} onAddForMeal={onAddForMeal} />);
-    expect(screen.getByRole('button', { name: /^meals$/i })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /^Comidas$/i })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('diary-meals-view')).toBeInTheDocument();
     // No legacy 'log' rows -> Unassigned section omitted
     expect(screen.queryByTestId('meal-group-unassigned')).not.toBeInTheDocument();
@@ -202,7 +202,7 @@ describe('DiaryEntriesView, DiaryViewToggle, MealCategoryPill & MealCategorySele
     expect(screen.getByTestId('mode-a')).toHaveTextContent('timeline');
     expect(screen.getByTestId('mode-b')).toHaveTextContent('timeline');
 
-    fireEvent.click(within(screen.getByTestId('pane-a')).getByRole('button', { name: /^meals$/i }));
+    fireEvent.click(within(screen.getByTestId('pane-a')).getByRole('button', { name: /^Comidas$/i }));
 
     expect(screen.getByTestId('mode-a')).toHaveTextContent('meals');
     expect(screen.getByTestId('mode-b')).toHaveTextContent('meals');
@@ -214,16 +214,16 @@ describe('DiaryEntriesView, DiaryViewToggle, MealCategoryPill & MealCategorySele
       <MealCategorySelect value="log" onChange={onChange} auto />
     );
 
-    const select = screen.getByLabelText(/meal/i) as HTMLSelectElement;
+    const select = screen.getByLabelText(/Comida/i) as HTMLSelectElement;
     expect(select.value).toBe('log');
-    expect(within(select).getByRole('option', { name: /auto \(by time\)/i })).toBeInTheDocument();
+    expect(within(select).getByRole('option', { name: /Automática según la hora/i })).toBeInTheDocument();
 
     fireEvent.change(select, { target: { value: 'dinner' } });
     expect(onChange).toHaveBeenCalledWith('dinner');
 
     rerender(<MealCategorySelect value="log" onChange={onChange} />);
-    const editSelect = screen.getByLabelText(/meal/i) as HTMLSelectElement;
-    expect(within(editSelect).getByRole('option', { name: /unassigned/i })).toBeInTheDocument();
+    const editSelect = screen.getByLabelText(/Comida/i) as HTMLSelectElement;
+    expect(within(editSelect).getByRole('option', { name: /Sin categoría/i })).toBeInTheDocument();
   });
 
   it('integrates Timeline | Meals toggle on both Home (/) and /log with shared persistence and multi-select support', async () => {
@@ -238,22 +238,22 @@ describe('DiaryEntriesView, DiaryViewToggle, MealCategoryPill & MealCategorySele
 
     // Home defaults to Timeline with compact meal pills
     expect(within(homeSection).getByTestId('diary-timeline-list')).toBeInTheDocument();
-    expect(within(homeSection).getByText('Breakfast')).toBeInTheDocument();
+    expect(within(homeSection).getByText("Desayuno")).toBeInTheDocument();
 
     // Toggle Home to Meals
-    fireEvent.click(within(homeSection).getByRole('button', { name: /^meals$/i }));
+    fireEvent.click(within(homeSection).getByRole('button', { name: /^Comidas$/i }));
     const homeDinner = within(homeSection).getByTestId('meal-group-dinner');
     expect(within(homeDinner).getByTestId('meal-group-calories-dinner')).toHaveTextContent(
       '560 kcal'
     );
-    fireEvent.click(within(homeDinner).getByRole('button', { name: /add food to dinner/i }));
+    fireEvent.click(within(homeDinner).getByRole('button', { name: /agregar alimento a Cena/i }));
     expect(useLoggerStore.getState().activeSheet).toBe('search');
     expect(useLoggerStore.getState().activeMealSlot).toBe('dinner');
     unmount();
 
     // /log opens already synced to Meals mode from localStorage and supports multi-select
     render(<MealSlotsView />);
-    const logSection = screen.getByRole('region', { name: 'Logged Entries' });
+    const logSection = screen.getByRole('region', { name: "Comidas registradas" });
     await within(logSection).findByText('Eggs Benedict');
     expect(within(logSection).getByTestId('diary-meals-view')).toBeInTheDocument();
 
@@ -269,12 +269,12 @@ describe('DiaryEntriesView, DiaryViewToggle, MealCategoryPill & MealCategorySele
       <QuickAddDrawer open date="2026-11-20" mealSlot="log" onClose={onCloseQuickAdd} />
     );
 
-    const mealSelect = screen.getByLabelText(/^meal$/i) as HTMLSelectElement;
+    const mealSelect = screen.getByLabelText(/^Comida$/i) as HTMLSelectElement;
     expect(mealSelect.value).toBe('log');
 
     fireEvent.change(screen.getByLabelText(/description/i), { target: { value: 'Auto Slot Whey' } });
-    fireEvent.change(screen.getByLabelText(/protein/i), { target: { value: '25' } });
-    fireEvent.click(screen.getByRole('button', { name: /log quick add/i }));
+    fireEvent.change(screen.getByLabelText(/Proteínas/i), { target: { value: '25' } });
+    fireEvent.click(screen.getByRole('button', { name: /Guardar registro/i }));
 
     await waitFor(async () => {
       const all = await db.foodLogs.toArray();
@@ -288,8 +288,8 @@ describe('DiaryEntriesView, DiaryViewToggle, MealCategoryPill & MealCategorySele
     const onCloseEdit = vi.fn();
     render(<EditLogEntryDrawer entry={logged} onClose={onCloseEdit} />);
 
-    fireEvent.change(screen.getByLabelText(/^meal$/i), { target: { value: targetCategory } });
-    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    fireEvent.change(screen.getByLabelText(/^Comida$/i), { target: { value: targetCategory } });
+    fireEvent.click(screen.getByRole('button', { name: /Guardar cambios/i }));
 
     await waitFor(async () => {
       const updated = await db.foodLogs.get(logged.id);

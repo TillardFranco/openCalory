@@ -202,7 +202,7 @@ describe('Task 13: Manifest, Service Worker & PwaRegister', () => {
       render(React.createElement(PwaRegister));
       const banner = screen.getByRole('status');
       expect(banner).toBeInTheDocument();
-      expect(banner.textContent?.toLowerCase()).toMatch(/offline/i);
+      expect(banner.textContent?.toLowerCase()).toMatch(/sin conexión/i);
       expect(banner.textContent?.toLowerCase()).toMatch(/staples/i);
     });
 

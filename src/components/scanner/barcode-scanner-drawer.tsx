@@ -23,10 +23,10 @@ export interface BarcodeScannerDrawerProps {
 }
 
 const MACRO_CARDS = [
-  { key: 'protein', label: 'Protein', cls: 'text-[var(--macro-protein)]' },
-  { key: 'carbs', label: 'Carbs', cls: 'text-[var(--macro-carbs)]' },
-  { key: 'fat', label: 'Fat', cls: 'text-[var(--macro-fat)]' },
-  { key: 'fiber', label: 'Fiber', cls: 'text-[var(--macro-fiber)]' },
+  { key: 'protein', label: "Proteínas", cls: 'text-[var(--macro-protein)]' },
+  { key: 'carbs', label: "Carbohidratos", cls: 'text-[var(--macro-carbs)]' },
+  { key: 'fat', label: "Grasas", cls: 'text-[var(--macro-fat)]' },
+  { key: 'fiber', label: "Fibra", cls: 'text-[var(--macro-fiber)]' },
 ] as const;
 
 const METRIC_PRESETS = [50, 100, 150, 200, 250];
@@ -195,7 +195,7 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Barcode Scanner"
+        aria-label="Escanear código de barras"
         data-testid="barcode-scanner-drawer"
         className="fixed inset-0 z-50 flex flex-col justify-end sm:items-center sm:justify-center sm:p-6 bg-black/72 animate-backdrop-in"
         onClick={onClose}
@@ -211,7 +211,7 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                 <button
                   type="button"
                   onClick={handleResetScanner}
-                  aria-label="Back to camera scanner"
+                  aria-label="Volver a la cámara"
                   className="touch-target macro-spring active:scale-90 p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub mr-0.5"
                 >
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -223,15 +223,15 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
               )}
               <div>
                 <h2 className="text-sm font-semibold text-foreground">
-                  {lookupResult?.status === 'hit' ? lookupResult.item.name : 'Scan Food Barcode'}
+                  {lookupResult?.status === 'hit' ? lookupResult.item.name : "Escanear código de barras"}
                 </h2>
-                <p className="text-[11px] text-muted-foreground">Logging for {formatHumanDate(effectiveDate)}</p>
+                <p className="text-[11px] text-muted-foreground">Fecha del registro: {formatHumanDate(effectiveDate)}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close barcode scanner"
+              aria-label="Cerrar escáner de códigos"
               className="touch-target macro-spring active:scale-90 p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
             >
               <X className="w-5 h-5" aria-hidden="true" />
@@ -243,7 +243,7 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
               <div className="flex items-center justify-between gap-2">
                 {lookupResult.item.brand ? (
                   <p className="text-xs text-muted-foreground">
-                    Brand: <span className="text-foreground font-medium">{lookupResult.item.brand}</span>
+                    Marca: <span className="text-foreground font-medium">{lookupResult.item.brand}</span>
                   </p>
                 ) : (
                   <span />
@@ -255,23 +255,23 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                     className="tactile-press inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-sub border border-border text-xs font-semibold text-foreground hover:bg-card"
                   >
                     <Edit className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Edit Product</span>
+                    <span>Editar producto</span>
                   </button>
                 )}
               </div>
 
               <div className="bg-surface-sub border border-border rounded-2xl p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-foreground">Portion Amount</span>
+                  <span className="text-xs font-semibold text-foreground">Cantidad</span>
                   <span className="text-[10px] text-muted-foreground font-mono tabular-nums">
                     {activeServingOption && activeServingOption.unit !== 'g' && activeServingOption.unit !== 'ml' && activeServingOption.grams > 0
-                      ? `Basis: 1 ${activeServingOption.unit} (${activeServingOption.grams}g)`
-                      : `Basis: ${lookupResult.item.servingSize} ${lookupResult.item.servingUnit}`}
+                      ? `Base: 1 ${activeServingOption.unit} (${activeServingOption.grams}g)`
+                      : `Base: ${lookupResult.item.servingSize} ${lookupResult.item.servingUnit}`}
                   </span>
                 </div>
 
                 {servingOptions.length > 1 && (
-                  <div role="group" aria-label="Serving unit options" className="flex flex-wrap items-center gap-1.5">
+                  <div role="group" aria-label="Unidades de porción" className="flex flex-wrap items-center gap-1.5">
                     {servingOptions.map((opt) => {
                       const isActive = activeServingOption?.id === opt.id;
                       return (
@@ -294,7 +294,7 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                 <div className="flex items-center gap-2">
                   <div className="flex-1">
                     <input
-                      aria-label="Portion amount"
+                      aria-label="Cantidad de la porción"
                       type="number"
                       step="any"
                       min="0"
@@ -305,7 +305,7 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                   </div>
                   <div className="w-24">
                     <input
-                      aria-label="Portion unit"
+                      aria-label="Unidad de porción"
                       type="text"
                       value={unit}
                       onChange={(e) => setUnit(e.target.value)}
@@ -356,7 +356,7 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
               {scaledNutrition && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between px-1">
-                    <span className="text-xs font-semibold text-foreground">Scaled Nutrition</span>
+                    <span className="text-xs font-semibold text-foreground">Aporte de la porción</span>
                     <span className="text-xs font-bold text-[var(--macro-calories)] tabular-nums">{scaledNutrition.macros.calories} kcal</span>
                   </div>
                   <div className="grid grid-cols-4 gap-2 text-center">
@@ -369,7 +369,7 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                   </div>
                   {scaledNutrition.micros.sodiumMg !== undefined && (
                     <div className="bg-surface-sub/50 border border-border rounded-xl p-2 text-[10px] text-muted-foreground">
-                      Sodium: <strong className="text-foreground tabular-nums">{scaledNutrition.micros.sodiumMg}mg</strong>
+                      Sodio: <strong className="text-foreground tabular-nums">{scaledNutrition.micros.sodiumMg}mg</strong>
                     </div>
                   )}
                 </div>
@@ -383,7 +383,7 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                   className="macro-spring active:scale-95 w-full py-2.5 px-4 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-xs"
                 >
                   {isLogging ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Check className="w-3.5 h-3.5" aria-hidden="true" />}
-                  <span>Log Food</span>
+                  <span>Registrar alimento</span>
                 </button>
               </div>
             </div>
@@ -401,16 +401,16 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
               <div className="space-y-1">
                 <h3 className="text-sm font-semibold text-foreground">
                   {lookupResult.status === 'offline-miss'
-                    ? onlineLookupPaused ? 'Not in Offline Catalog' : 'Network Offline'
-                    : 'Product Not Found'}
+                    ? onlineLookupPaused ? "El producto no está en el catálogo local" : "Sin conexión"
+                    : "Producto no encontrado"}
                 </h3>
                 <p className="text-xs text-muted-foreground max-w-xs">
                   Barcode <span className="font-mono text-foreground">{missingBarcode}</span>{' '}
                   {lookupResult.status === 'offline-miss'
                     ? onlineLookupPaused
-                      ? 'was not found in your offline catalog. Online barcode lookup is paused in Local-Only Mode (you can enable it anytime in Settings).'
-                      : 'was not found in your local cache, and you appear to be offline.'
-                    : 'is not registered in Open Food Facts.'}
+                      ? "no figura en el catálogo local. Podés habilitar la búsqueda en línea desde Ajustes."
+                      : "no figura entre tus productos guardados y el dispositivo está sin conexión."
+                    : "no figura en Open Food Facts."}
                 </p>
               </div>
               <div className="pt-2 w-full space-y-2">
@@ -420,14 +420,14 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                   className="macro-spring active:scale-95 w-full py-2.5 px-4 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 flex items-center justify-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{lookupResult.status === 'offline-miss' ? 'Add Product Offline' : 'Add Product Details'}</span>
+                  <span>{lookupResult.status === 'offline-miss' ? "Agregar producto sin conexión" : "Agregar datos del producto"}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleResetScanner}
                   className="macro-spring active:scale-95 w-full py-2 px-4 rounded-full bg-surface-sub hover:bg-card text-foreground font-medium text-xs"
                 >
-                  {lookupResult.status === 'offline-miss' ? 'Try Another Barcode' : 'Scan Another'}
+                  {lookupResult.status === 'offline-miss' ? "Probar otro código" : "Escanear otro"}
                 </button>
               </div>
             </div>
@@ -454,13 +454,13 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                       <div className="absolute inset-0 bg-black/70 backdrop-blur-xs flex flex-col items-center justify-center gap-2 z-10">
                         <Loader2 className="w-6 h-6 animate-spin text-[var(--macro-calories)]" aria-hidden="true" />
                         <span className="text-xs font-medium text-foreground">
-                          Looking up <span className="font-mono">{detectedBarcode}</span>...
+                          Buscando <span className="font-mono">{detectedBarcode}</span>...
                         </span>
                       </div>
                     )}
                     <div className="absolute bottom-2 inset-x-0 text-center pointer-events-none">
                       <span className="text-[10px] bg-black/60 backdrop-blur-sm text-foreground/80 px-2.5 py-1 rounded-full border border-white/10 font-medium">
-                        Point camera at a barcode
+                        Apuntá la cámara al código de barras
                       </span>
                     </div>
                   </>
@@ -468,7 +468,7 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
               </div>
 
               <div className="space-y-1.5 pt-1">
-                <span className="text-[11px] font-semibold text-muted-foreground block">Or enter barcode manually:</span>
+                <span className="text-[11px] font-semibold text-muted-foreground block">También podés ingresar el código manualmente.</span>
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -482,7 +482,7 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                       id="manual-barcode-input"
                       aria-label="Barcode"
                       type="text"
-                      placeholder="Enter barcode digits..."
+                      placeholder="Ingresá el código de barras"
                       value={manualBarcode}
                       onChange={(e) => setManualBarcode(e.target.value)}
                       className="w-full px-3 py-2 text-base sm:text-xs rounded-xl bg-surface-sub border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground/50 font-mono"
@@ -494,7 +494,7 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                     className="macro-spring active:scale-95 py-2 px-4 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 disabled:opacity-50 flex items-center gap-1.5 shrink-0"
                   >
                     {isLookingUp ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
-                    <span>Look Up</span>
+                    <span>Buscar</span>
                   </button>
                 </form>
               </div>

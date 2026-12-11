@@ -268,8 +268,8 @@ describe('FoodSearchDrawer component', () => {
     fireEvent.click(screen.getByText('Chicken breast, raw'));
 
     // Should now show portion editor
-    expect(screen.getByText(/portion amount/i)).toBeInTheDocument();
-    const amountInput = screen.getByLabelText(/portion amount/i);
+    expect(screen.getByText(/^Cantidad$/i)).toBeInTheDocument();
+    const amountInput = screen.getByLabelText(/cantidad de la porción/i);
     expect(amountInput).toHaveValue(100);
 
     // Change amount to 200g
@@ -281,7 +281,7 @@ describe('FoodSearchDrawer component', () => {
     expect(screen.getByText('45g')).toBeInTheDocument();
 
     // Log food
-    const logButton = screen.getByRole('button', { name: /log food/i });
+    const logButton = screen.getByRole('button', { name: /registrar alimento/i });
     fireEvent.click(logButton);
 
     await waitFor(async () => {
@@ -364,7 +364,7 @@ describe('FoodSearchDrawer component', () => {
 
     // Select and log the online result
     fireEvent.click(screen.getByText('Wild Alaskan Salmon'));
-    fireEvent.click(screen.getByRole('button', { name: /log food/i }));
+    fireEvent.click(screen.getByRole('button', { name: /registrar alimento/i }));
 
     await waitFor(async () => {
       expect(await db.foodLogs.count()).toBe(1);
@@ -466,12 +466,12 @@ describe('FoodSearchDrawer component', () => {
       expect.any(Object)
     );
     expect(screen.getAllByText('Whole Egg (Raw)')).toHaveLength(1);
-    expect(screen.getByText('Branded')).toBeInTheDocument();
+    expect(screen.getByText("De marca")).toBeInTheDocument();
 
     // Selecting "Whole Egg (Raw)" defaults to natural household unit (1 large) with g & oz selectable
     fireEvent.click(screen.getByText('Whole Egg (Raw)'));
-    expect(screen.getByLabelText(/portion amount/i)).toHaveValue(1);
-    expect(screen.getByLabelText(/portion unit/i)).toHaveValue('large');
+    expect(screen.getByLabelText(/cantidad de la porción/i)).toHaveValue(1);
+    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('large');
     expect(screen.getByRole('button', { name: 'g' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /oz/i })).toBeInTheDocument();
   });
@@ -588,7 +588,7 @@ describe('FoodSearchDrawer component', () => {
       expect(screen.queryByText('Egg, whole, raw, fresh')).not.toBeInTheDocument();
     });
     expect(screen.getAllByText('Whole Egg (Raw)')).toHaveLength(1);
-    expect(screen.getByText(/last: 3 large/i)).toBeInTheDocument();
+    expect(screen.getByText(/última vez: 3 large/i)).toBeInTheDocument();
 
     // Frequent tab also has single deduplicated Whole Egg (Raw)
     fireEvent.click(screen.getByRole('tab', { name: /frecuentes/i }));
@@ -597,12 +597,12 @@ describe('FoodSearchDrawer component', () => {
     // Pinned tab also has single deduplicated Whole Egg (Raw) with Last: 3 large
     fireEvent.click(screen.getByRole('tab', { name: /favoritos/i }));
     expect(screen.getAllByText('Whole Egg (Raw)')).toHaveLength(1);
-    expect(screen.getByText(/last: 3 large/i)).toBeInTheDocument();
+    expect(screen.getByText(/última vez: 3 large/i)).toBeInTheDocument();
 
     // Clicking the resolved item opens portion editor with preserved 3 large and servingOptions
     fireEvent.click(screen.getByText('Whole Egg (Raw)'));
-    expect(screen.getByLabelText(/portion amount/i)).toHaveValue(3);
-    expect(screen.getByLabelText(/portion unit/i)).toHaveValue('large');
+    expect(screen.getByLabelText(/cantidad de la porción/i)).toHaveValue(3);
+    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('large');
     expect(screen.getByRole('button', { name: 'g' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /oz/i })).toBeInTheDocument();
 
@@ -692,14 +692,14 @@ describe('FoodSearchDrawer component', () => {
 
     fireEvent.click(screen.getByText('Egg McMuffin'));
 
-    const amountInput = screen.getByLabelText(/portion amount/i);
-    const unitInput = screen.getByLabelText(/portion unit/i);
+    const amountInput = screen.getByLabelText(/cantidad de la porción/i);
+    const unitInput = screen.getByLabelText(/Unidad de porción/i);
     expect(amountInput).toHaveValue(1);
     expect(unitInput).toHaveValue('pc');
     expect(screen.getByText('310 kcal')).toBeInTheDocument();
 
     // Toggle and piece presets are rendered because countable options apply
-    expect(screen.getByRole('group', { name: /serving unit options/i })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: /Unidades de porción/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '0.5 pc' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '1 pc' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '1.5 pcs' })).toBeInTheDocument();
@@ -719,7 +719,7 @@ describe('FoodSearchDrawer component', () => {
     expect(unitInput).toHaveValue('pcs');
     expect(screen.getByText('620 kcal')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /log food/i }));
+    fireEvent.click(screen.getByRole('button', { name: /registrar alimento/i }));
 
     await waitFor(async () => {
       expect(await db.foodLogs.count()).toBe(1);
@@ -742,7 +742,7 @@ describe('FoodSearchDrawer component', () => {
 
     fireEvent.click(screen.getByText('Chicken breast, raw'));
 
-    expect(screen.queryByRole('group', { name: /serving unit options/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: /Unidades de porción/i })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: '100g' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '1 pc' })).not.toBeInTheDocument();
   });
@@ -784,7 +784,7 @@ describe('FoodSearchDrawer component', () => {
     resultsEl.scrollTop = 180;
 
     fireEvent.click(screen.getByText('Chicken breast, raw'));
-    expect(screen.getByRole('button', { name: /log food/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /registrar alimento/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /volver a los resultados/i }));
     await waitFor(() => {
@@ -806,7 +806,7 @@ describe('FoodSearchDrawer component', () => {
     expect(highlighted).toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: 'Enter' });
-    expect(screen.getByRole('button', { name: /log food/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /registrar alimento/i })).toBeInTheDocument();
 
     // First Escape returns to results instead of closing the drawer
     fireEvent.keyDown(window, { key: 'Escape' });
@@ -976,11 +976,11 @@ describe('FoodSearchDrawer component', () => {
 
     // Open portion screen for the recipe and log 2 servings
     fireEvent.click(screen.getByText('Protein Overnight Oats'));
-    const amountInput = screen.getByLabelText(/portion amount/i);
+    const amountInput = screen.getByLabelText(/cantidad de la porción/i);
     fireEvent.change(amountInput, { target: { value: '2' } });
     expect(screen.getByText('600 kcal')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /log food/i }));
+    fireEvent.click(screen.getByRole('button', { name: /registrar alimento/i }));
 
     await waitFor(async () => {
       expect(await db.foodLogs.count()).toBe(1);
@@ -1023,8 +1023,8 @@ describe('FoodSearchDrawer component', () => {
 
     // Stage item 1: Chicken breast 150g (180 kcal)
     fireEvent.click(screen.getByText('Chicken breast, raw'));
-    fireEvent.change(screen.getByLabelText(/portion amount/i), { target: { value: '150' } });
-    fireEvent.click(screen.getByRole('button', { name: /stage & add another/i }));
+    fireEvent.change(screen.getByLabelText(/cantidad de la porción/i), { target: { value: '150' } });
+    fireEvent.click(screen.getByRole('button', { name: /Preparar y agregar otro/i }));
 
     // Returns to search list and shows sticky multi-add tray with 1 item · 180 kcal
     await waitFor(() => {
@@ -1035,8 +1035,8 @@ describe('FoodSearchDrawer component', () => {
 
     // Stage item 2: Brown rice 200g (224 kcal)
     fireEvent.click(screen.getByText('Brown rice, medium-grain, cooked'));
-    fireEvent.change(screen.getByLabelText(/portion amount/i), { target: { value: '200' } });
-    fireEvent.click(screen.getByRole('button', { name: /stage & add another/i }));
+    fireEvent.change(screen.getByLabelText(/cantidad de la porción/i), { target: { value: '200' } });
+    fireEvent.click(screen.getByRole('button', { name: /Preparar y agregar otro/i }));
 
     await waitFor(() => {
       expect(screen.getByTestId('multi-add-tray')).toHaveTextContent(/2 items/i);
@@ -1044,7 +1044,7 @@ describe('FoodSearchDrawer component', () => {
     expect(screen.getByTestId('multi-add-tray')).toHaveTextContent(/404 kcal/i);
 
     // Commit staged tray atomically via Log All
-    fireEvent.click(screen.getByRole('button', { name: /log all/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Registrar todo/i }));
 
     await waitFor(async () => {
       expect(await db.foodLogs.count()).toBe(2);

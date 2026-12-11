@@ -350,5 +350,546 @@
       "sodiumMg": 276
     },
     "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7798371080013",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7798371080013",
+    "name": "Alfajor de chocolate",
+    "brand": "Brizna Factory",
+    "category": "Alfajores",
+    "aliases": [
+      "alfajor",
+      "Alfajor Chocolate"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 40,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 40,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 455,
+      "protein": 14,
+      "carbs": 55,
+      "fat": 20,
+      "fiber": 0
+    },
+    "micronutrientsPerBasis": {},
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:77909923",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "77909923",
+    "name": "Alfajor",
+    "brand": "Turimar",
+    "category": "Alfajores",
+    "aliases": [],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 40,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 40,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 160,
+      "protein": 4.5,
+      "carbs": 23,
+      "fat": 6,
+      "fiber": 0
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 6,
+      "sodiumMg": 5600
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7798160200752",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7798160200752",
+    "name": "Alfajor super chocolate",
+    "brand": "Bocana",
+    "category": "Alfajores",
+    "aliases": [
+      "Alfajor Super Chocolate"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 37,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 37,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 294.59,
+      "protein": 4.32,
+      "carbs": 45.95,
+      "fat": 10,
+      "fiber": 0
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 37.84,
+      "saturatedFatG": 6.22,
+      "sodiumMg": 81.08
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7791875000440",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7791875000440",
+    "name": "Alfajor de chocolate clásico",
+    "brand": "Havanna",
+    "category": "Alfajores",
+    "aliases": [
+      "alfajor havanna negro",
+      "alfajor havanna de chocolate",
+      "Alfajores Chocolate Clásico"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 55,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 55,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 375,
+      "protein": 6.4,
+      "carbs": 58,
+      "fat": 13,
+      "fiber": 0
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 31,
+      "saturatedFatG": 7.1,
+      "sodiumMg": 61
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7791875003465",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7791875003465",
+    "name": "Alfajor de chocolate blanco",
+    "brand": "Havanna",
+    "category": "Alfajores",
+    "aliases": [
+      "alfajor havanna blanco",
+      "Alfajores Chocolate Blanco"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 55,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 55,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 381.82,
+      "protein": 6.18,
+      "carbs": 60,
+      "fat": 12.73,
+      "fiber": 0.18
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 38.18,
+      "saturatedFatG": 6.18,
+      "sodiumMg": 81.82
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7795786000643",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7795786000643",
+    "name": "Alfajor de chocolate",
+    "brand": "Luz Azul",
+    "category": "Alfajores",
+    "aliases": [],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 50,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 50,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 362,
+      "protein": 6.66,
+      "carbs": 60,
+      "fat": 10.4,
+      "fiber": 0
+    },
+    "micronutrientsPerBasis": {},
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7790070562074",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7790070562074",
+    "name": "Premezcla para chipá",
+    "brand": "Lucchetti",
+    "category": "Masas",
+    "aliases": [
+      "chipa",
+      "pan de queso",
+      "Premezcla para Chipá",
+      "Chipa"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 35,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 35,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 425.71,
+      "protein": 4.57,
+      "carbs": 68.57,
+      "fat": 14.86,
+      "fiber": 0
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 6.57,
+      "saturatedFatG": 7.71,
+      "sodiumMg": 1094.29
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7791113004780",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7791113004780",
+    "name": "Premezcla para chipá",
+    "brand": "Emeth",
+    "category": "Masas",
+    "aliases": [
+      "chipa",
+      "pan de queso",
+      "Chipa"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 50,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 50,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 314,
+      "protein": 8.6,
+      "carbs": 38,
+      "fat": 14.6,
+      "fiber": 0
+    },
+    "micronutrientsPerBasis": {},
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7798370550296",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7798370550296",
+    "name": "Chipá vegano",
+    "brand": "Natural Pop",
+    "category": "Masas",
+    "aliases": [
+      "chipa veg",
+      "pan de queso vegano",
+      "Chipa Veg"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 35,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 35,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 197.14,
+      "protein": 0.57,
+      "carbs": 37.14,
+      "fat": 4.57,
+      "fiber": 0.86
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 0,
+      "saturatedFatG": 0.29,
+      "sodiumMg": 165.71
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7798372240096",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7798372240096",
+    "name": "Milanesa de pollo",
+    "brand": "Pimpollo",
+    "category": "Platos preparados",
+    "aliases": [
+      "milanesa",
+      "milanesa pollo",
+      "Milanesa"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 130,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 130,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 143.08,
+      "protein": 14.62,
+      "carbs": 16.15,
+      "fat": 2.23,
+      "fiber": 0
+    },
+    "micronutrientsPerBasis": {},
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7794058700885",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7794058700885",
+    "name": "Milanesa de merluza crocante",
+    "brand": "Ártico",
+    "category": "Platos preparados",
+    "aliases": [
+      "milanesa de pescado",
+      "milanesa merluza",
+      "Milanesa de Merluza crocante"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 130,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 130,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 210,
+      "protein": 11.54,
+      "carbs": 18.46,
+      "fat": 10,
+      "fiber": 1.23
+    },
+    "micronutrientsPerBasis": {
+      "saturatedFatG": 2
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7790580120092",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7790580120092",
+    "name": "Chocolate 50 % cacao",
+    "brand": "Arcor",
+    "category": "Chocolates",
+    "aliases": [
+      "chocolate amargo",
+      "50% cocao"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 25,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 25,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 528,
+      "protein": 5.4,
+      "carbs": 49,
+      "fat": 32,
+      "fiber": 0
+    },
+    "micronutrientsPerBasis": {},
+    "updatedAt": 1796947200000
   }
 ]

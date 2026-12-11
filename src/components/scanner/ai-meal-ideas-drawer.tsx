@@ -16,10 +16,10 @@ import type { AiMealIdea } from '@/lib/ai/schemas';
 import type { UserGoals } from '@/types/nutrition';
 
 const PREFERENCE_SUGGESTION_CHIPS = [
-  'High protein, 10 min prep, use eggs and rice',
-  'Filipino-friendly lutong bahay',
-  'Quick no-cook / minimal prep',
-  'High volume & fiber, low fat',
+  "Rico en proteínas, listo en 10 minutos, con huevos y arroz",
+  "Comida casera argentina, con legumbres y zapallo",
+  "Rápido, sin cocción y con poca preparación",
+  "Abundante, rico en fibra y bajo en grasas",
 ] as const;
 
 const FALLBACK_GOALS: UserGoals = {
@@ -176,7 +176,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
         },
       });
       if (abortControllerRef.current !== controller || controller.signal.aborted) return;
-      if (!Array.isArray(data?.ideas) || data.ideas.length === 0) throw new Error('No meal ideas returned. Please try again.');
+      if (!Array.isArray(data?.ideas) || data.ideas.length === 0) throw new Error("No se generaron ideas de comidas. Volvé a intentar.");
       setIdeas(data.ideas);
     } catch (err: unknown) {
       const isAbort =
@@ -191,11 +191,11 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
         setErrorMsg(
           err instanceof Error && err.message
             ? err.message
-            : 'Sync & AI locked. Enter your passphrase below to unlock and retry.'
+            : "La sincronización y la IA están bloqueadas. Ingresá tu contraseña para volver a intentar."
         );
         return;
       }
-      setErrorMsg(err instanceof Error ? err.message : 'Failed to generate meal ideas');
+      setErrorMsg(err instanceof Error ? err.message : "No se pudieron generar ideas de comidas.");
     } finally {
       if (abortControllerRef.current === controller) {
         abortControllerRef.current = null;
@@ -210,7 +210,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
     triggerHaptic(10);
     const items: AiDraftItem[] = idea.items.map((it) => ({
       id: generateId(),
-      name: it.name || 'Ingredient',
+      name: it.name || "Ingrediente",
       grams: typeof it.grams === 'number' && it.grams > 0 ? it.grams : 100,
       per100g: {
         calories: it.per100g?.calories ?? 0,
@@ -232,7 +232,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
     { testId: 'meal-ideas-remaining-calories', val: String(calories.remaining), label: 'kcal', cls: 'text-[var(--macro-calories)]' },
     { testId: 'meal-ideas-remaining-protein', val: `${protein.remaining}g`, label: 'Prot', cls: 'text-[var(--macro-protein)]' },
     { testId: 'meal-ideas-remaining-carbs', val: `${carbs.remaining}g`, label: 'Carb', cls: 'text-[var(--macro-carbs)]' },
-    { testId: 'meal-ideas-remaining-fat', val: `${fat.remaining}g`, label: 'Fat', cls: 'text-[var(--macro-fat)]' },
+    { testId: 'meal-ideas-remaining-fat', val: `${fat.remaining}g`, label: "Grasas", cls: 'text-[var(--macro-fat)]' },
     { testId: 'meal-ideas-remaining-fiber', val: `${fiber.remaining}g`, label: 'Fib', cls: 'text-[var(--macro-fiber)]' },
   ];
 
@@ -240,7 +240,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="AI Meal Ideas"
+      aria-label="Ideas de comidas con IA"
       data-testid="ai-meal-ideas-drawer"
       className="modal-viewport-overlay z-50 flex flex-col justify-end sm:items-center sm:justify-center sm:p-6 bg-black/72 animate-backdrop-in"
       onClick={onClose}
@@ -256,14 +256,14 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
               <Sparkles className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-foreground">AI Meal Ideas</h2>
-              <p className="text-[11px] text-muted-foreground">Fill remaining macros for {formatHumanDate(effectiveDate)}</p>
+              <h2 className="text-sm font-semibold text-foreground">Ideas de comidas con IA</h2>
+              <p className="text-[11px] text-muted-foreground">Completá tus macros del {formatHumanDate(effectiveDate)}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close AI meal ideas"
+            aria-label="Cerrar ideas de comidas"
             className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -273,11 +273,11 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
         <div className="pt-3.5 flex-1 overflow-y-auto overscroll-contain space-y-4 pr-0.5">
           <div data-testid="meal-ideas-remaining-banner" className="bg-surface-sub rounded-2xl p-3 border border-border space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Remaining Budget</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Disponible para hoy</span>
               {calories.overTarget ? (
-                <span className="text-[11px] font-medium text-[var(--neutral-over)] tabular-nums">+{calories.delta} kcal surplus</span>
+                <span className="text-[11px] font-medium text-[var(--neutral-over)] tabular-nums">+{calories.delta} kcal por encima del objetivo</span>
               ) : (
-                <span className="text-[11px] text-muted-foreground tabular-nums">{calories.consumed} / {calories.target} kcal logged</span>
+                <span className="text-[11px] text-muted-foreground tabular-nums">{calories.consumed} / {calories.target} kcal registradas</span>
               )}
             </div>
             <div className="grid grid-cols-5 gap-2 text-center tabular-nums">
@@ -293,7 +293,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
           <form onSubmit={handleGenerateIdeas} className="space-y-2.5">
             <div className="space-y-1.5">
               <label htmlFor="meal-ideas-preference" className="text-xs font-semibold text-foreground flex items-center justify-between">
-                <span>Preferences or pantry ingredients</span>
+                <span>Preferencias o ingredientes que tenés disponibles</span>
                 <span className="text-[10px] font-medium text-muted-foreground">Optional</span>
               </label>
               <input
@@ -301,7 +301,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                 type="text"
                 value={preferencePrompt}
                 onChange={(e) => setPreferencePrompt(e.target.value)}
-                placeholder="High protein, 10 min prep, use eggs and rice"
+                placeholder="Por ejemplo, rico en proteínas y listo en 10 minutos, con huevos y arroz"
                 disabled={isGenerating}
                 className="w-full px-3 py-2.5 text-base sm:text-xs rounded-xl bg-surface-sub border border-border focus:outline-none focus:border-border-focus text-foreground placeholder:text-muted-foreground/60"
               />
@@ -326,9 +326,9 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
               className="tactile-press w-full py-3 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2 shadow-xs"
             >
               {isGenerating ? (
-                <><Loader2 className="w-4 h-4 motion-safe:animate-spin" aria-hidden="true" /><span>Generating meal ideas...</span></>
+                <><Loader2 className="w-4 h-4 motion-safe:animate-spin" aria-hidden="true" /><span>Generando ideas de comidas…</span></>
               ) : (
-                <><Sparkles className="w-4 h-4" aria-hidden="true" /><span>Generate Meal Ideas</span></>
+                <><Sparkles className="w-4 h-4" aria-hidden="true" /><span>Generar ideas de comidas</span></>
               )}
             </button>
 
@@ -351,7 +351,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                   onClick={handleCancelGenerate}
                   className="tactile-press shrink-0 px-2.5 py-1 rounded-full bg-card border border-border text-[11px] font-medium text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  Cancel
+                  Cancelar
                 </button>
               </div>
             ) : null}
@@ -365,7 +365,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
               <div className="flex-1 space-y-1">
                 <p>{errorMsg}</p>
                 <p className="text-[11px] text-muted-foreground">
-                  Check your AI configuration in Settings or try again with a different preference prompt.
+                  Revisá la configuración de IA en Ajustes o probá con otras preferencias.
                 </p>
               </div>
             </div>
@@ -423,7 +423,7 @@ export function AiMealIdeasDrawer({ open, date, onClose }: AiMealIdeasDrawerProp
                       onClick={() => handleReviewAndLog(idea)}
                       className="tactile-press w-full py-2.5 px-3.5 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 flex items-center justify-center gap-1.5 shadow-xs"
                     >
-                      <span>Review &amp; Log</span>
+                      <span>Revisar y registrar</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>

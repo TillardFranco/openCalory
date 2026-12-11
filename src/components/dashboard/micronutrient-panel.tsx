@@ -110,28 +110,28 @@ export function MicronutrientPanel({
     : 'divide-y divide-border/60';
 
   return (
-    <section aria-label="Micronutrient Targets" className={`bg-card border border-border/50 rounded-2xl p-4 sm:p-5 space-y-3.5 ${className}`}>
+    <section aria-label="Objetivos de micronutrientes" className={`bg-card border border-border/50 rounded-2xl p-4 sm:p-5 space-y-3.5 ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-bold tracking-tight text-foreground">Micronutrient Targets</h2>
-          <p className="text-xs text-muted-foreground tabular-nums">{metCount}/{microList.length} targets on track</p>
+          <h2 className="text-base font-bold tracking-tight text-foreground">Objetivos de micronutrientes</h2>
+          <p className="text-xs text-muted-foreground tabular-nums">{metCount}/{microList.length} objetivos alcanzados</p>
         </div>
         {hasWeekly && (
           <SegmentedControl
             role="group"
-            ariaLabel="Micronutrient time window"
+            ariaLabel="Período de micronutrientes"
             value={effectiveWindow}
             onChange={(next) => { triggerHaptic(6); setActiveWindow(next); }}
             className="bg-surface-sub p-0.5"
             buttonClassName="text-[11px] px-2.5 py-1"
-            options={[{ value: 'today', label: 'Today' }, { value: '7d', label: '7D Avg' }]}
+            options={[{ value: 'today', label: "Hoy" }, { value: '7d', label: "Promedio de 7 días" }]}
           />
         )}
       </div>
 
       <SegmentedControl
         role="group"
-        ariaLabel="Micronutrient category filter"
+        ariaLabel="Categoría de micronutrientes"
         value={activeTab}
         onChange={(next) => { triggerHaptic(6); setActiveTab(next); }}
         className="w-full flex bg-surface-sub p-0.5"
@@ -146,7 +146,7 @@ export function MicronutrientPanel({
 
       <div key={`${activeTab}-${effectiveWindow}`} className="animate-panel-switch">
         {filteredList.length === 0 ? (
-          <div className="text-center py-4 text-xs text-muted-foreground">No micronutrients tracked for this category.</div>
+          <div className="text-center py-4 text-xs text-muted-foreground">Todavía no hay micronutrientes registrados en esta categoría.</div>
         ) : (
           <>
             <div className={gridClass}>
@@ -170,7 +170,7 @@ export function MicronutrientPanel({
           aria-expanded={isExpanded}
           className="touch-target tactile-press w-full py-2 text-xs text-muted-foreground hover:text-foreground font-medium flex items-center justify-center gap-1 rounded-xl hover:bg-surface-sub"
         >
-          <span>{isExpanded ? 'Show Less' : `Show All ${filteredList.length} Micronutrients`}</span>
+          <span>{isExpanded ? "Ver menos" : `Ver todos los ${filteredList.length} Micronutrients`}</span>
           <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
         </button>
       )}
@@ -180,7 +180,7 @@ export function MicronutrientPanel({
         nutrientKey={selectedMetric?.key ?? ''}
         nutrientLabel={selectedMetric?.name ?? ''}
         unit={selectedMetric?.unit ?? ''}
-        windowLabel={effectiveWindow === '7d' ? 'Last 7 Days' : 'Today'}
+        windowLabel={effectiveWindow === '7d' ? "Últimos 7 días" : "Hoy"}
         logs={effectiveWindow === '7d' ? (weeklyLogs ?? todayLogs) : todayLogs}
         onClose={() => setSelectedMetric(null)}
       />

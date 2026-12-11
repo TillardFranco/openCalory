@@ -45,7 +45,7 @@ export default function SettingsPage() {
             <Link
               href="/"
               onClick={handleBack}
-              aria-label="Back to previous page"
+              aria-label="Volver a la página anterior"
               className="touch-target lg:hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full liquid-pill-glass text-xs font-semibold text-foreground"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -58,8 +58,8 @@ export default function SettingsPage() {
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
               {isLocalOnly
-                ? "Targets, appearance, Local-Only mode & local database backups"
-                : "Targets, appearance, AI vision health & local database backups"}
+                ? "Objetivos, apariencia, modo solo local y copias de seguridad"
+                : "Objetivos, apariencia, IA y copias de seguridad"}
             </p>
           </div>
         </header>
@@ -69,7 +69,7 @@ export default function SettingsPage() {
         <StaggerItem className="lg:hidden">
           <SegmentedControl<SettingsSectionTab>
             role="tablist"
-            ariaLabel="Settings sections"
+            ariaLabel="Secciones de ajustes"
             value={activeTab}
             onChange={(next) => {
               triggerHaptic(6);
@@ -78,9 +78,9 @@ export default function SettingsPage() {
             className="w-full bg-card border border-border/50 p-1"
             buttonClassName="flex-1 text-xs py-2"
             options={[
-              { value: "targets", label: "Targets" },
-              { value: "integrations", label: isLocalOnly ? "Local Mode" : "Sync & AI" },
-              { value: "data", label: "Data & Theme" },
+              { value: "targets", label: "Objetivos" },
+              { value: "integrations", label: isLocalOnly ? "Modo local" : "Sincronización e IA" },
+              { value: "data", label: "Datos y apariencia" },
             ]}
           />
         </StaggerItem>
@@ -104,9 +104,9 @@ export default function SettingsPage() {
                 />
                 <span>
                   <strong className="text-foreground font-semibold">
-                    Adherence-Neutral Analytics:
+                    Seguimiento de calorías
                   </strong>{" "}
-                  Surplus intake stays neutral scientific telemetry—never red alerts.
+                  Podés ver cuánto te acercaste a tu objetivo diario.
                 </span>
               </div>
               <div className="flex items-start gap-2 flex-1 min-w-0 sm:border-l sm:border-border/50 sm:pl-3">
@@ -116,9 +116,9 @@ export default function SettingsPage() {
                 />
                 <span>
                   <strong className="text-foreground font-semibold">
-                    Offline Storage &amp; Privacy:
+                    Almacenamiento sin conexión y privacidad
                   </strong>{" "}
-                  100% stored on-device in IndexedDB with optional cloud sync.
+                  Tus datos se guardan en este dispositivo. Podés activar la sincronización en la nube.
                 </span>
               </div>
             </div>
@@ -143,10 +143,10 @@ export default function SettingsPage() {
                   </div>
                   <div className="min-w-0">
                     <h2 className="text-base font-bold text-foreground tracking-tight">
-                      Theme &amp; Appearance
+                      Tema y apariencia
                     </h2>
                     <p className="text-xs text-muted-foreground">
-                      Dark, light, or match system
+                      Oscuro, claro o según el sistema
                     </p>
                   </div>
                 </div>

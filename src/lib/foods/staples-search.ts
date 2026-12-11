@@ -1,5 +1,6 @@
 import type { FoodItem, Micronutrients } from '@/types/nutrition';
 import { searchClientCatalog } from '@/lib/foods/client-catalog';
+import { getArgentineIngredientFallback, hasArgentineFoodMatch } from '@/lib/foods/argentina-search';
 import { damerauLevenshtein as osaDistance, PREP_MODIFIERS as BASE_PREP } from '@/lib/foods/fts-query';
 
 let cachedStaples: FoodItem[] | null = null;
@@ -356,7 +357,7 @@ export async function searchStaples(query: string, limit = 25): Promise<FoodItem
   const trimmed = query.trim();
   if (!trimmed) return [];
   try {
-    const { items } = await searchClientCatalog(trimmed, { limit });
+    const { items } = await searchClientCatalog(trimmed, { limit, region: 'AR' });
     return hydrateStapleList(items);
   } catch {
     return [];
@@ -449,8 +450,15 @@ export async function enrichMealItemsWithStaples<
       if (hasAllTrackedMicros(item.microsPer100g) || !item.name?.trim()) return item;
       if (!searchServerCatalogFn) return applyDeterministicExtendedFallback(item);
       try {
-        const candidates = await searchServerCatalogFn(item.name, { limit: 8 });
-        return applyDeterministicExtendedFallback(applyStapleMicrosToItem(item, selectCleanStapleCandidate(candidates, item.name)));
+        const candidates = await searchServerCatalogFn(item.name, { limit: 8, region: 'AR' });
+        const alternate = getArgentineIngredientFallback(item.name);
+        if (alternate && !hasArgentineFoodMatch(candidates, item.name)) {
+          const equivalent = await searchServerCatalogFn(alternate, { limit: 8, region: 'AR' });
+          const best = selectCleanStapleCandidate(equivalent, alternate);
+          return applyDeterministicExtendedFallback(applyStapleMicrosToItem(item, best));
+        }
+        const best = selectCleanStapleCandidate(candidates, item.name);
+        return applyDeterministicExtendedFallback(applyStapleMicrosToItem(item, best));
       } catch {
         return applyDeterministicExtendedFallback(item);
       }

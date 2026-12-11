@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { deduplicateSearchResults } from '@/lib/foods/dedup';
+import { getArgentineIngredientFallback, hasArgentineFoodMatch, prioritizeArgentineFoods } from '@/lib/foods/argentina-search';
 import { searchLiveProviders } from '@/lib/foods/live-providers';
 import { searchServerCatalog } from '@/lib/foods/server-catalog';
 import { runDiagnosedRoute } from '@/lib/server-diagnostics';
@@ -23,6 +24,7 @@ async function handleGet(request: NextRequest): Promise<NextResponse> {
     : 30;
 
   const region = (searchParams.get('region') ?? '').trim() || undefined;
+  const argentina = region?.toUpperCase() === 'AR';
   const onlineParam = (searchParams.get('online') ?? '0').trim().toLowerCase();
   const includeOnline = onlineParam === '1' || onlineParam === 'true';
 
@@ -41,13 +43,19 @@ async function handleGet(request: NextRequest): Promise<NextResponse> {
   let catalogError: string | undefined;
   try {
     catalogItems = await searchServerCatalog(q, { limit, region });
+    const alternate = argentina && getArgentineIngredientFallback(q);
+    if (alternate && !hasArgentineFoodMatch(catalogItems, q)) {
+      const fallback = await searchServerCatalog(alternate, { limit, region });
+      catalogItems = [...fallback, ...catalogItems];
+    }
   } catch (err) {
     console.error('Server catalog search failed:', err);
     catalogError = 'Server catalog temporarily unavailable.';
   }
 
   if (!includeOnline) {
-    const items = deduplicateSearchResults(catalogItems).slice(0, limit);
+    const unique = deduplicateSearchResults(catalogItems);
+    const items = (argentina ? prioritizeArgentineFoods(unique, q) : unique).slice(0, limit);
     return NextResponse.json(
       {
         items,
@@ -69,10 +77,8 @@ async function handleGet(request: NextRequest): Promise<NextResponse> {
     signal: request.signal,
   });
 
-  const merged = deduplicateSearchResults([...catalogItems, ...liveResult.items]);
-  if (region?.toUpperCase() === 'AR') {
-    merged.sort((a, b) => Number(b.region === 'AR') - Number(a.region === 'AR'));
-  }
+  const unique = deduplicateSearchResults([...catalogItems, ...liveResult.items]);
+  const merged = argentina ? prioritizeArgentineFoods(unique, q) : unique;
   const providersUsed = ['catalog', ...liveResult.providersUsed];
   const combinedPartialError = [catalogError, liveResult.partialError].filter(Boolean).join(' ');
 

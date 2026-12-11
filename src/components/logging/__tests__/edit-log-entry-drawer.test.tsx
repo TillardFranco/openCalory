@@ -116,10 +116,10 @@ describe('EditLogEntryDrawer & Notes Display', () => {
 
     const { container } = render(<EditLogEntryDrawer entry={entry} onClose={onClose} />);
 
-    fireEvent.change(screen.getByLabelText(/portion amount/i), { target: { value: '150' } });
-    fireEvent.change(screen.getByLabelText(/log date/i), { target: { value: '2026-11-19' } });
-    fireEvent.change(screen.getByLabelText(/note/i), { target: { value: 'Post-workout' } });
-    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    fireEvent.change(screen.getByLabelText(/cantidad de la porción/i), { target: { value: '150' } });
+    fireEvent.change(screen.getByLabelText(/Fecha del registro/i), { target: { value: '2026-11-19' } });
+    fireEvent.change(screen.getByLabelText(/Nota/i), { target: { value: 'Post-workout' } });
+    fireEvent.click(screen.getByRole('button', { name: /Guardar cambios/i }));
 
     await waitFor(async () => {
       const saved = await db.foodLogs.get('e-1');
@@ -183,18 +183,18 @@ describe('EditLogEntryDrawer & Notes Display', () => {
 
     render(<EditLogEntryDrawer entry={entry} onClose={vi.fn()} />);
 
-    const group = await screen.findByRole('group', { name: /serving unit options/i });
+    const group = await screen.findByRole('group', { name: /Unidades de porción/i });
     expect(within(group).getByRole('button', { name: 'pc (136g)' })).toHaveAttribute('aria-pressed', 'true');
     const gramsPill = within(group).getByRole('button', { name: 'g' });
 
     fireEvent.click(gramsPill);
-    expect(screen.getByLabelText(/portion unit/i)).toHaveValue('g');
-    expect(screen.getByLabelText(/portion amount/i)).toHaveValue(136);
+    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('g');
+    expect(screen.getByLabelText(/cantidad de la porción/i)).toHaveValue(136);
 
-    fireEvent.change(screen.getByLabelText(/portion amount/i), { target: { value: '68' } });
+    fireEvent.change(screen.getByLabelText(/cantidad de la porción/i), { target: { value: '68' } });
     expect(screen.getByText('155 kcal')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Guardar cambios/i }));
 
     await waitFor(async () => {
       const saved = await db.foodLogs.get('e-cache');
@@ -243,12 +243,12 @@ describe('EditLogEntryDrawer & Notes Display', () => {
 
     render(<EditLogEntryDrawer entry={entry} onClose={vi.fn()} />);
 
-    await screen.findByRole('group', { name: /serving unit options/i });
-    fireEvent.change(screen.getByLabelText(/portion amount/i), { target: { value: '2' } });
-    expect(screen.getByLabelText(/portion unit/i)).toHaveValue('pcs');
+    await screen.findByRole('group', { name: /Unidades de porción/i });
+    fireEvent.change(screen.getByLabelText(/cantidad de la porción/i), { target: { value: '2' } });
+    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('pcs');
     expect(screen.getByText('210 kcal')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Guardar cambios/i }));
     await waitFor(async () => {
       const saved = await db.foodLogs.get('e-staple');
       expect(saved?.amount).toBe(2);
@@ -290,13 +290,13 @@ describe('EditLogEntryDrawer & Notes Display', () => {
 
     render(<EditLogEntryDrawer entry={entry} onClose={vi.fn()} />);
 
-    const group = await screen.findByRole('group', { name: /serving unit options/i });
+    const group = await screen.findByRole('group', { name: /Unidades de porción/i });
     expect(within(group).getByRole('button', { name: /serving \(300g\)/i })).toBeInTheDocument();
     fireEvent.click(within(group).getByRole('button', { name: 'g' }));
-    expect(screen.getByLabelText(/portion amount/i)).toHaveValue(300);
+    expect(screen.getByLabelText(/cantidad de la porción/i)).toHaveValue(300);
 
-    fireEvent.change(screen.getByLabelText(/portion amount/i), { target: { value: '150' } });
-    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    fireEvent.change(screen.getByLabelText(/cantidad de la porción/i), { target: { value: '150' } });
+    fireEvent.click(screen.getByRole('button', { name: /Guardar cambios/i }));
 
     await waitFor(async () => {
       const saved = await db.foodLogs.get('e-recipe');
@@ -323,8 +323,8 @@ describe('EditLogEntryDrawer & Notes Display', () => {
 
     render(<EditLogEntryDrawer entry={entry} onClose={vi.fn()} />);
 
-    fireEvent.change(screen.getByLabelText(/portion amount/i), { target: { value: '100' } });
-    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    fireEvent.change(screen.getByLabelText(/cantidad de la porción/i), { target: { value: '100' } });
+    fireEvent.click(screen.getByRole('button', { name: /Guardar cambios/i }));
 
     await waitFor(async () => {
       const saved = await db.foodLogs.get('e-zero');
@@ -354,19 +354,19 @@ describe('EditLogEntryDrawer & Notes Display', () => {
 
     render(<EditLogEntryDrawer entry={entry} onClose={vi.fn()} />);
 
-    const toggle = screen.getByRole('switch', { name: /edit macros directly/i });
+    const toggle = screen.getByRole('switch', { name: /Editar macros manualmente/i });
     expect(toggle).toBeChecked();
 
     fireEvent.change(screen.getByLabelText(/name/i), { target: { value: 'Double Scoop Whey' } });
-    fireEvent.change(screen.getByLabelText(/protein/i), { target: { value: '50' } });
-    fireEvent.change(screen.getByLabelText(/carbs/i), { target: { value: '4' } });
-    fireEvent.change(screen.getByLabelText(/fat/i), { target: { value: '2' } });
-    fireEvent.change(screen.getByLabelText(/fiber/i), { target: { value: '1' } });
+    fireEvent.change(screen.getByLabelText(/Proteínas/i), { target: { value: '50' } });
+    fireEvent.change(screen.getByLabelText(/Carbohidratos/i), { target: { value: '4' } });
+    fireEvent.change(screen.getByLabelText(/Grasas/i), { target: { value: '2' } });
+    fireEvent.change(screen.getByLabelText(/Fibra/i), { target: { value: '1' } });
     // 50*4 + 4*4 + 2*9 = 234 kcal auto-recalculated from macros
-    expect(screen.getByLabelText(/calories/i)).toHaveValue(234);
-    fireEvent.change(screen.getByLabelText(/note/i), { target: { value: '   ' } });
+    expect(screen.getByLabelText(/Calorías/i)).toHaveValue(234);
+    fireEvent.change(screen.getByLabelText(/Nota/i), { target: { value: '   ' } });
 
-    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Guardar cambios/i }));
 
     await waitFor(async () => {
       const saved = await db.foodLogs.get('e-qa');
@@ -397,29 +397,29 @@ describe('EditLogEntryDrawer & Notes Display', () => {
 
     render(<EditLogEntryDrawer entry={entry} onClose={vi.fn()} />);
 
-    fireEvent.click(screen.getByRole('switch', { name: /edit macros directly/i }));
+    fireEvent.click(screen.getByRole('switch', { name: /Editar macros manualmente/i }));
 
     // 1) Editing calories -> proportionally scales macros from anchor (200 -> 400 doubles macros)
-    fireEvent.change(screen.getByLabelText(/calories/i), { target: { value: '' } });
-    expect(screen.getByLabelText(/protein/i)).toHaveValue(0);
-    fireEvent.change(screen.getByLabelText(/calories/i), { target: { value: '400' } });
-    expect(screen.getByLabelText(/protein/i)).toHaveValue(40);
-    expect(screen.getByLabelText(/carbs/i)).toHaveValue(30);
-    expect(screen.getByLabelText(/fat/i)).toHaveValue(12);
-    expect(screen.getByLabelText(/fiber/i)).toHaveValue(4);
+    fireEvent.change(screen.getByLabelText(/Calorías/i), { target: { value: '' } });
+    expect(screen.getByLabelText(/Proteínas/i)).toHaveValue(0);
+    fireEvent.change(screen.getByLabelText(/Calorías/i), { target: { value: '400' } });
+    expect(screen.getByLabelText(/Proteínas/i)).toHaveValue(40);
+    expect(screen.getByLabelText(/Carbohidratos/i)).toHaveValue(30);
+    expect(screen.getByLabelText(/Grasas/i)).toHaveValue(12);
+    expect(screen.getByLabelText(/Fibra/i)).toHaveValue(4);
 
     // 2) Editing a macro -> recalculates calories using 4-4-9 (30*4 + 30*4 + 12*9 = 348)
-    fireEvent.change(screen.getByLabelText(/protein/i), { target: { value: '30' } });
-    expect(screen.getByLabelText(/calories/i)).toHaveValue(348);
+    fireEvent.change(screen.getByLabelText(/Proteínas/i), { target: { value: '30' } });
+    expect(screen.getByLabelText(/Calorías/i)).toHaveValue(348);
 
     // 3) Subsequent calorie edit scales from the updated macro anchor (348 -> 174 halves macros)
-    fireEvent.change(screen.getByLabelText(/calories/i), { target: { value: '174' } });
-    expect(screen.getByLabelText(/protein/i)).toHaveValue(15);
-    expect(screen.getByLabelText(/carbs/i)).toHaveValue(15);
-    expect(screen.getByLabelText(/fat/i)).toHaveValue(6);
-    expect(screen.getByLabelText(/fiber/i)).toHaveValue(2);
+    fireEvent.change(screen.getByLabelText(/Calorías/i), { target: { value: '174' } });
+    expect(screen.getByLabelText(/Proteínas/i)).toHaveValue(15);
+    expect(screen.getByLabelText(/Carbohidratos/i)).toHaveValue(15);
+    expect(screen.getByLabelText(/Grasas/i)).toHaveValue(6);
+    expect(screen.getByLabelText(/Fibra/i)).toHaveValue(2);
 
-    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Guardar cambios/i }));
 
     await waitFor(async () => {
       const saved = await db.foodLogs.get('e-bidir');
@@ -451,14 +451,14 @@ describe('EditLogEntryDrawer & Notes Display', () => {
 
     render(<EditLogEntryDrawer entry={entry} onClose={vi.fn()} />);
 
-    const toggle = screen.getByRole('switch', { name: /edit macros directly/i });
+    const toggle = screen.getByRole('switch', { name: /Editar macros manualmente/i });
     expect(toggle).not.toBeChecked();
     fireEvent.click(toggle);
     expect(toggle).toBeChecked();
 
-    fireEvent.change(screen.getByLabelText(/calories/i), { target: { value: '245' } });
-    fireEvent.change(screen.getByLabelText(/note/i), { target: { value: 'With olive oil' } });
-    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    fireEvent.change(screen.getByLabelText(/Calorías/i), { target: { value: '245' } });
+    fireEvent.change(screen.getByLabelText(/Nota/i), { target: { value: 'With olive oil' } });
+    fireEvent.click(screen.getByRole('button', { name: /Guardar cambios/i }));
 
     await waitFor(async () => {
       const saved = await db.foodLogs.get('e-undo');
@@ -486,14 +486,14 @@ describe('EditLogEntryDrawer & Notes Display', () => {
     const entryB = makeEntry({ id: 'b', name: 'Entry B', amount: 250, note: 'Note B' });
 
     const { rerender } = render(<EditLogEntryDrawer entry={entryA} onClose={onClose} />);
-    expect(screen.getByLabelText(/portion amount/i)).toHaveValue(100);
-    expect(screen.getByLabelText(/note/i)).toHaveValue('Note A');
+    expect(screen.getByLabelText(/cantidad de la porción/i)).toHaveValue(100);
+    expect(screen.getByLabelText(/Nota/i)).toHaveValue('Note A');
 
-    fireEvent.change(screen.getByLabelText(/portion amount/i), { target: { value: '999' } });
+    fireEvent.change(screen.getByLabelText(/cantidad de la porción/i), { target: { value: '999' } });
     rerender(<EditLogEntryDrawer entry={entryB} onClose={onClose} />);
 
-    expect(screen.getByLabelText(/portion amount/i)).toHaveValue(250);
-    expect(screen.getByLabelText(/note/i)).toHaveValue('Note B');
+    expect(screen.getByLabelText(/cantidad de la porción/i)).toHaveValue(250);
+    expect(screen.getByLabelText(/Nota/i)).toHaveValue('Note B');
 
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(1);
@@ -524,16 +524,16 @@ describe('EditLogEntryDrawer & Notes Display', () => {
     expect(screen.getByText('Pre-lift meal')).toBeInTheDocument();
     const editBtn = screen.getByRole('button', { name: /^edit$/i });
     expect(editBtn).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /log again/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Registrar de nuevo/i })).toBeInTheDocument();
 
     fireEvent.click(editBtn);
 
     const dialog = await screen.findByTestId('edit-log-entry-drawer');
     expect(dialog).toBeInTheDocument();
 
-    fireEvent.change(within(dialog).getByLabelText(/portion amount/i), { target: { value: '300' } });
-    fireEvent.change(within(dialog).getByLabelText(/note/i), { target: { value: 'Updated home note' } });
-    fireEvent.click(within(dialog).getByRole('button', { name: /save changes/i }));
+    fireEvent.change(within(dialog).getByLabelText(/cantidad de la porción/i), { target: { value: '300' } });
+    fireEvent.change(within(dialog).getByLabelText(/Nota/i), { target: { value: 'Updated home note' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: /Guardar cambios/i }));
 
     await waitFor(async () => {
       const saved = await db.foodLogs.get('home-e1');
@@ -548,7 +548,7 @@ describe('EditLogEntryDrawer & Notes Display', () => {
     });
 
     // Undo toast in AppShell restores original entry
-    const undoBtn = await screen.findByRole('button', { name: 'Undo' });
+    const undoBtn = await screen.findByRole('button', { name: "Deshacer" });
     fireEvent.click(undoBtn);
 
     await waitFor(async () => {
@@ -588,14 +588,14 @@ describe('EditLogEntryDrawer & Notes Display', () => {
     expect(screen.getByText('With berries')).toBeInTheDocument();
     const editBtn = screen.getByRole('button', { name: /^edit$/i });
     expect(editBtn).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /log again/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Registrar de nuevo/i })).toBeInTheDocument();
 
     fireEvent.click(editBtn);
 
     const dialog = await screen.findByTestId('edit-log-entry-drawer');
-    fireEvent.change(within(dialog).getByLabelText(/portion amount/i), { target: { value: '100' } });
-    fireEvent.change(within(dialog).getByLabelText(/note/i), { target: { value: 'Plain bowl' } });
-    fireEvent.click(within(dialog).getByRole('button', { name: /save changes/i }));
+    fireEvent.change(within(dialog).getByLabelText(/cantidad de la porción/i), { target: { value: '100' } });
+    fireEvent.change(within(dialog).getByLabelText(/Nota/i), { target: { value: 'Plain bowl' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: /Guardar cambios/i }));
 
     await waitFor(async () => {
       const saved = await db.foodLogs.get('log-e1');
@@ -642,16 +642,16 @@ describe('EditLogEntryDrawer & Notes Display', () => {
 
     render(<EditLogEntryDrawer entry={entry} onClose={vi.fn()} />);
 
-    const group = await screen.findByRole('group', { name: /serving unit options/i });
+    const group = await screen.findByRole('group', { name: /Unidades de porción/i });
     const servingPill = within(group).getByRole('button', { name: /serving \(200g\)/i });
     fireEvent.click(servingPill);
-    expect(screen.getByLabelText(/portion amount/i)).toHaveValue(1);
-    expect(screen.getByLabelText(/portion unit/i)).toHaveValue('serving');
+    expect(screen.getByLabelText(/cantidad de la porción/i)).toHaveValue(1);
+    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('serving');
 
-    fireEvent.change(screen.getByLabelText(/portion amount/i), { target: { value: '1.5' } });
+    fireEvent.change(screen.getByLabelText(/cantidad de la porción/i), { target: { value: '1.5' } });
     expect(screen.getByText('450 kcal')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Guardar cambios/i }));
     await waitFor(async () => {
       const saved = await db.foodLogs.get('e-chili');
       expect(saved?.amount).toBe(1.5);
@@ -691,14 +691,14 @@ describe('EditLogEntryDrawer & Notes Display', () => {
 
     render(<EditLogEntryDrawer entry={entry} onClose={vi.fn()} />);
 
-    fireEvent.change(screen.getByLabelText(/protein/i), { target: { value: '40' } });
-    fireEvent.change(screen.getByLabelText(/carbs/i), { target: { value: '25' } });
-    fireEvent.change(screen.getByLabelText(/fat/i), { target: { value: '5' } });
-    fireEvent.click(screen.getByRole('button', { name: /sync to macros/i }));
+    fireEvent.change(screen.getByLabelText(/Proteínas/i), { target: { value: '40' } });
+    fireEvent.change(screen.getByLabelText(/Carbohidratos/i), { target: { value: '25' } });
+    fireEvent.change(screen.getByLabelText(/Grasas/i), { target: { value: '5' } });
+    fireEvent.click(screen.getByRole('button', { name: /Calcular a partir de macros/i }));
     // 40*4 + 25*4 + 5*9 = 160 + 100 + 45 = 305
-    expect(screen.getByLabelText(/calories/i)).toHaveValue(305);
+    expect(screen.getByLabelText(/Calorías/i)).toHaveValue(305);
 
-    fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Guardar cambios/i }));
 
     await waitFor(async () => {
       const saved = await db.foodLogs.get('e-sync');

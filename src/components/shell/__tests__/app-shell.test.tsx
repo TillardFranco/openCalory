@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { render, screen, within, fireEvent, waitFor, act } from '@testing-library/react';
 import { AppShell } from '../app-shell';
 import { useLoggerStore, type LogSheetType } from '@/stores/logger-store';
 import { db } from '@/lib/db/opencalory-db';
@@ -58,10 +58,10 @@ describe('AppShell', () => {
     expect(screen.getByText('Body')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
-    expect(screen.getByRole('button', { name: /ai meal scan/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /barcode scan/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /quick search/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /quick add macros/i })).toBeInTheDocument();
+    expect(within(screen.getByTestId('quick-action-dock')).getByRole('button', { name: /Escanear comida con IA/i })).toBeInTheDocument();
+    expect(within(screen.getByTestId('quick-action-dock')).getByRole('button', { name: /Escanear código de barras/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Buscar alimentos/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Agregar macros manualmente/i })).toBeInTheDocument();
   });
 
   it('triggers onQuickAction callback and closes dock when an action is clicked', () => {
@@ -73,12 +73,12 @@ describe('AppShell', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
-    const aiScanButton = screen.getByRole('button', { name: /ai meal scan/i });
+    const aiScanButton = within(screen.getByTestId('quick-action-dock')).getByRole('button', { name: /Escanear comida con IA/i });
     fireEvent.click(aiScanButton);
 
     expect(handleQuickAction).toHaveBeenCalledWith('ai-scan');
     // Dock should close
-    expect(screen.queryByRole('button', { name: /ai meal scan/i })).not.toBeInTheDocument();
+    expect(screen.queryByTestId('quick-action-dock')).not.toBeInTheDocument();
   });
 
   it('closes quick-action dock when close button or backdrop is clicked', () => {
@@ -89,11 +89,11 @@ describe('AppShell', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
-    expect(screen.getByRole('button', { name: /ai meal scan/i })).toBeInTheDocument();
+    expect(within(screen.getByTestId('quick-action-dock')).getByRole('button', { name: /Escanear comida con IA/i })).toBeInTheDocument();
 
-    const closeButton = screen.getByRole('button', { name: /close quick actions/i });
+    const closeButton = screen.getByRole('button', { name: /Cerrar acciones rápidas/i });
     fireEvent.click(closeButton);
-    expect(screen.queryByRole('button', { name: /ai meal scan/i })).not.toBeInTheDocument();
+    expect(screen.queryByTestId('quick-action-dock')).not.toBeInTheDocument();
   });
 
   it('opens QuickAddDrawer when quick-add is clicked in QuickActionDock', () => {
@@ -104,11 +104,11 @@ describe('AppShell', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
-    const quickAddButton = screen.getByRole('button', { name: /quick add macros/i });
+    const quickAddButton = screen.getByRole('button', { name: /Agregar macros manualmente/i });
     fireEvent.click(quickAddButton);
 
     expect(screen.getByTestId('quick-add-drawer')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /log quick add/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Guardar registro/i })).toBeInTheDocument();
   });
 
   it('opens Command Palette with Ctrl/Cmd + K, filters commands, and closes on Escape', () => {
@@ -121,10 +121,10 @@ describe('AppShell', () => {
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
     expect(screen.getByTestId('command-palette')).toBeInTheDocument();
 
-    const searchInput = screen.getByLabelText(/search commands or staple foods/i);
-    fireEvent.change(searchInput, { target: { value: 'quick add' } });
-    expect(screen.getByText('Quick Add Macros')).toBeInTheDocument();
-    expect(screen.queryByText('Scan Barcode')).not.toBeInTheDocument();
+    const searchInput = screen.getByLabelText(/Buscar acciones o alimentos/i);
+    fireEvent.change(searchInput, { target: { value: 'agregar macros' } });
+    expect(screen.getByText("Agregar macros manualmente")).toBeInTheDocument();
+    expect(screen.queryByText("Escanear código de barras")).not.toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByTestId('command-palette')).not.toBeInTheDocument();
@@ -159,7 +159,7 @@ describe('AppShell', () => {
       expect(region.className).toContain('justify-center');
     });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    fireEvent.click(screen.getByRole('button', { name: "Deshacer" }));
     await waitFor(() => {
       expect(onUndoClick).toHaveBeenCalledTimes(1);
       expect(screen.queryByTestId('undo-toast')).not.toBeInTheDocument();
@@ -202,7 +202,7 @@ describe('AppShell', () => {
     expect(screen.getByRole('link', { name: /recetas/i })).toHaveAttribute('href', '/recipes');
 
     fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
-    const weighInBtn = screen.getByRole('button', { name: /log weigh-in/i });
+    const weighInBtn = screen.getByRole('button', { name: /Registrar peso/i });
     expect(weighInBtn).toBeInTheDocument();
 
     fireEvent.click(weighInBtn);
@@ -299,7 +299,7 @@ describe('AppShell', () => {
     expect(screen.getByTestId('sync-unlock-card')).toBeInTheDocument();
 
     // Continuing in Local Mode dismisses modal while keeping workspace accessible
-    fireEvent.click(screen.getByRole('button', { name: /continue in local mode/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Continuar en modo local/i }));
     expect(screen.queryByTestId('sync-auth-modal')).not.toBeInTheDocument();
     expect(screen.getByText('Offline Workspace Content')).toBeInTheDocument();
 
@@ -314,10 +314,10 @@ describe('AppShell', () => {
     expect(await screen.findByTestId('sync-auth-modal')).toBeInTheDocument();
 
     // Entering valid passphrase unlocks Cloud Sync and closes modal
-    fireEvent.change(screen.getByLabelText(/sync access passphrase/i), {
+    fireEvent.change(screen.getByLabelText(/Contraseña de sincronización/i), {
       target: { value: 'secret-key' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /^unlock$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Desbloquear$/i }));
 
     await waitFor(() => {
       expect(useLoggerStore.getState().syncAuthLocked).toBe(false);

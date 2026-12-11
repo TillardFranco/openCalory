@@ -56,10 +56,10 @@ export function LocalOnlyCard() {
           </div>
           <div className="min-w-0">
             <h2 className="text-base font-bold text-foreground tracking-tight">
-              Local-Only Mode
+              Modo solo local
             </h2>
             <p className="text-xs text-muted-foreground">
-              Keep logs strictly on this device
+              Guardá los registros en este dispositivo.
             </p>
           </div>
         </div>
@@ -73,14 +73,14 @@ export function LocalOnlyCard() {
               className="w-3 h-3 text-[var(--macro-calories)] shrink-0"
               aria-hidden="true"
             />
-            <span>Locked by Server</span>
+            <span>Definido por el servidor</span>
           </span>
         ) : (
           <button
             type="button"
             role="switch"
             aria-checked={isLocalOnly}
-            aria-label="Local-Only Mode"
+            aria-label="Modo solo local"
             disabled={isCheckingSession}
             onClick={() => void handleToggleLocalOnly()}
             className={`touch-target relative inline-flex items-center justify-center px-1.5 py-2 -my-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60 shrink-0`}
@@ -112,7 +112,7 @@ export function LocalOnlyCard() {
       {/* Mode Explanation */}
       <p className="text-xs leading-relaxed text-muted-foreground">
         {isLockedByServer
-          ? "Your server deployment enforces LOCAL_ONLY=true. Cloud Sync, AI vision scanning, and Apple Health endpoints are disabled while all food logs, recipes, and weigh-ins stay locally in IndexedDB."
+          ? "El servidor está configurado en modo solo local. Tus comidas, recetas y registros de peso quedan en este dispositivo."
           : "Stores all food logs, custom recipes, and weigh-ins strictly in your browser with Cloud Sync, AI scanning, and Apple Health shortcuts hidden."}
       </p>
 
@@ -126,10 +126,10 @@ export function LocalOnlyCard() {
             />
             <div className="min-w-0 space-y-0.5">
               <div className="text-xs font-semibold text-foreground">
-                Allow online food &amp; barcode search
+                Permitir la búsqueda de alimentos y códigos en línea
               </div>
               <p className="text-[11px] leading-snug text-muted-foreground">
-                Query Open Food Facts &amp; USDA online when a food or barcode isn&apos;t in your offline catalog.
+                Consultá Open Food Facts y USDA si un alimento o código no está en el catálogo local.
               </p>
             </div>
           </div>
@@ -138,7 +138,7 @@ export function LocalOnlyCard() {
             type="button"
             role="switch"
             aria-checked={allowOnlineFoodSearch}
-            aria-label="Allow online food & barcode search"
+            aria-label="Permitir la búsqueda de alimentos y códigos en línea"
             onClick={handleToggleOnlineFoodSearch}
             className="touch-target relative inline-flex items-center justify-center px-1.5 py-2 -my-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background shrink-0"
           >
@@ -162,8 +162,8 @@ export function LocalOnlyCard() {
       {/* Reversibility Note */}
       <p className="text-[11px] text-muted-foreground">
         {isLockedByServer
-          ? "You can change your online food search preference at any time. Local-Only Mode is controlled by your server environment."
-          : "You can change these settings at any time."}
+          ? "Podés cambiar tu preferencia de búsqueda en línea. El modo solo local se define en el servidor."
+          : "Podés cambiar estas opciones cuando quieras."}
       </p>
     </section>
   );

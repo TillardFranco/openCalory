@@ -117,18 +117,18 @@ function WeighInContent({ initialEntry, defaultDate, onClose, onSaved }: Omit<We
 
     const rawWeight = parseFloat(weightStr);
     if (!Number.isFinite(rawWeight) || rawWeight <= 0) {
-      setErrorMessage('Enter a valid body weight greater than 0.');
+      setErrorMessage("Ingresá un peso mayor que cero.");
       return;
     }
     const weightKg = Math.round((unit === 'lb' ? lbToKg(rawWeight) : rawWeight) * 100) / 100;
     if (weightKg > 500) {
-      setErrorMessage(unit === 'lb' ? 'Enter a realistic body weight under 1,100 lb.' : 'Enter a realistic body weight under 500 kg.');
+      setErrorMessage(unit === 'lb' ? "Ingresá un peso menor a 1100 lb." : "Ingresá un peso menor a 500 kg.");
       return;
     }
     const trimmedBf = bodyFatStr.trim();
     const parsedBf = parseFloat(trimmedBf);
     if (trimmedBf !== '' && (!Number.isFinite(parsedBf) || parsedBf <= 0 || parsedBf >= 100)) {
-      setErrorMessage('Body fat % must be between 0.1 and 99.9.');
+      setErrorMessage("El porcentaje de grasa corporal debe estar entre 0,1 y 99,9.");
       return;
     }
 
@@ -158,7 +158,7 @@ function WeighInContent({ initialEntry, defaultDate, onClose, onSaved }: Omit<We
       await db.weightLogs.put(entry);
       const displayLabel = `${formatWeightForUnit(weightKg, unit)} ${unit}`;
       showUndoToast({
-        message: previousSnapshot ? `Updated weigh-in (${displayLabel})` : `Logged weigh-in (${displayLabel})`,
+        message: previousSnapshot ? `Se actualizó el peso (${displayLabel})` : `Se registró el peso (${displayLabel})`,
         onUndo: async () => {
           if (previousSnapshot) await db.weightLogs.put(previousSnapshot);
           else await db.weightLogs.delete(entry.id);
@@ -169,7 +169,7 @@ function WeighInContent({ initialEntry, defaultDate, onClose, onSaved }: Omit<We
       onClose();
     } catch (err) {
       console.error('Failed to save weigh-in:', err);
-      setErrorMessage('Unable to save weigh-in entry. Please try again.');
+      setErrorMessage("No se pudo guardar el registro de peso. Volvé a intentar.");
     } finally {
       setIsSaving(false);
     }
@@ -188,7 +188,7 @@ function WeighInContent({ initialEntry, defaultDate, onClose, onSaved }: Omit<We
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label={initialEntry ? 'Edit Weigh-In' : 'Log Weigh-In'}
+      aria-label={initialEntry ? "Editar registro de peso" : "Registrar peso"}
       data-testid="weigh-in-drawer"
       initial={isTest ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -213,14 +213,14 @@ function WeighInContent({ initialEntry, defaultDate, onClose, onSaved }: Omit<We
               <Scale className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-foreground">{initialEntry ? 'Edit Weigh-In' : 'Log Weigh-In'}</h2>
-              <p className="text-[11px] text-muted-foreground">Scale telemetry &amp; EMA trend calibration</p>
+              <h2 className="text-sm font-semibold text-foreground">{initialEntry ? "Editar registro de peso" : "Registrar peso"}</h2>
+              <p className="text-[11px] text-muted-foreground">Registrá tu peso para ver cómo evoluciona.</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close weigh-in drawer"
+            aria-label="Cerrar registro de peso"
             className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -230,8 +230,8 @@ function WeighInContent({ initialEntry, defaultDate, onClose, onSaved }: Omit<We
         <form onSubmit={handleSubmit} className="pt-4 space-y-4 flex-1 min-h-0 overflow-y-auto overscroll-contain">
           <div className="bg-surface-sub border border-border rounded-2xl p-3.5 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <label htmlFor="weigh-in-weight-input" className="text-xs font-semibold text-foreground">Body Weight ({unit})</label>
-              <div role="group" aria-label="Unit selector" className="inline-flex items-center p-0.5 rounded-full bg-card border border-border">
+              <label htmlFor="weigh-in-weight-input" className="text-xs font-semibold text-foreground">Peso corporal ({unit})</label>
+              <div role="group" aria-label="Selector de unidad" className="inline-flex items-center p-0.5 rounded-full bg-card border border-border">
                 {(['kg', 'lb'] as const).map((u) => (
                   <button
                     key={u}
@@ -251,7 +251,7 @@ function WeighInContent({ initialEntry, defaultDate, onClose, onSaved }: Omit<We
             <div className="relative flex items-center">
               <input
                 id="weigh-in-weight-input"
-                aria-label="Weight"
+                aria-label="Peso"
                 type="number"
                 step="0.01"
                 inputMode="decimal"
@@ -295,30 +295,30 @@ function WeighInContent({ initialEntry, defaultDate, onClose, onSaved }: Omit<We
               />
             </div>
             <div>
-              <label htmlFor="weigh-in-bf-input" className="block text-[11px] font-medium text-muted-foreground mb-1">Body Fat % (Optional)</label>
+              <label htmlFor="weigh-in-bf-input" className="block text-[11px] font-medium text-muted-foreground mb-1">Grasa corporal % (opcional)</label>
               <input
                 id="weigh-in-bf-input"
-                aria-label="Body Fat % (Optional)"
+                aria-label="Grasa corporal % (opcional)"
                 type="number"
                 step="0.1"
                 inputMode="decimal"
                 value={bodyFatStr}
                 onChange={(e) => setBodyFatStr(e.target.value)}
-                placeholder="e.g. 15.0"
+                placeholder="Por ejemplo, 15"
                 className="w-full px-3 py-2 text-base sm:text-sm tabular-nums rounded-xl bg-surface-sub border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground/50"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="weigh-in-note-input" className="block text-[11px] font-medium text-muted-foreground mb-1">Note (Optional)</label>
+            <label htmlFor="weigh-in-note-input" className="block text-[11px] font-medium text-muted-foreground mb-1">Nota (opcional)</label>
             <input
               id="weigh-in-note-input"
               aria-label="Note"
               type="text"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="e.g. Fasted morning weigh-in, post-travel"
+              placeholder="Por ejemplo, en ayunas o después de un viaje"
               className="w-full px-3 py-2 text-base sm:text-sm rounded-xl bg-surface-sub border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground/50"
             />
           </div>
@@ -336,7 +336,7 @@ function WeighInContent({ initialEntry, defaultDate, onClose, onSaved }: Omit<We
             className="tactile-press w-full py-2.5 px-4 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-xs"
           >
             <Check className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{initialEntry ? 'Update Weigh-In' : 'Save Weigh-In'}</span>
+            <span>{initialEntry ? "Actualizar registro de peso" : "Guardar registro de peso"}</span>
           </button>
         </form>
       </motion.div>

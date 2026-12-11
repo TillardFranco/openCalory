@@ -23,7 +23,7 @@ const GRAM_PRESETS = [50, 100, 150, 200] as const;
 const MACRO_READOUT = [
   { key: 'protein', label: 'Pro', cls: 'text-[var(--macro-protein)]' },
   { key: 'carbs', label: 'Carb', cls: 'text-[var(--macro-carbs)]' },
-  { key: 'fat', label: 'Fat', cls: 'text-[var(--macro-fat)]' },
+  { key: 'fat', label: "Grasas", cls: 'text-[var(--macro-fat)]' },
   { key: 'fiber', label: 'Fib', cls: 'text-[var(--macro-fiber)]' },
 ] as const;
 const round2 = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -114,7 +114,7 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
       );
       triggerHaptic(10);
       showUndoToast({
-        message: `Logged ${recipe.name}`,
+        message: `Se registró ${recipe.name}`,
         onUndo: async () => { await db.foodLogs.delete(entry.id); },
       });
       onLogged?.(entry);
@@ -133,7 +133,7 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Log ${recipe.name}`}
+      aria-label={`Registrar ${recipe.name}`}
       className="fixed inset-0 z-50 flex flex-col justify-end sm:items-center sm:justify-center sm:p-4 pt-[max(1rem,env(safe-area-inset-top))] bg-black/72 animate-backdrop-in"
       onClick={onClose}
     >
@@ -144,19 +144,19 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
         <div className="w-9 h-1 rounded-full bg-border mx-auto mt-3 mb-1 shrink-0 sm:hidden" aria-hidden="true" />
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
           <div className="min-w-0 pr-2">
-            <h2 className="text-sm font-bold text-foreground truncate">Log {recipe.name}</h2>
+            <h2 className="text-sm font-bold text-foreground truncate">Registrar {recipe.name}</h2>
             <p className="text-[11px] text-muted-foreground tabular-nums">
-              {recipe.basis === 'perServing' ? 'Per serving' : 'Per 100g'} ·{' '}
+              {recipe.basis === 'perServing' ? "Por porción" : "Por 100 g"} ·{' '}
               {recipe.cookedWeightGrams && recipe.cookedWeightGrams > 0
-                ? `${recipe.cookedWeightGrams}g cooked (${recipe.totalGrams}g raw)`
+                ? `${recipe.cookedWeightGrams} g cocidos (${recipe.totalGrams} g en crudo)`
                 : `${recipe.totalGrams}g batch`}{' '}
-              · {defaultServings} serving{defaultServings > 1 ? 's' : ''}
+              · {defaultServings} porción{defaultServings > 1 ? 's' : ''}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close portion picker"
+            aria-label="Cerrar selector de porción"
             className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -165,9 +165,9 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
 
         <form onSubmit={handleLog} className="p-5 space-y-4 text-xs">
           <div className="space-y-1.5">
-            <span className="font-semibold text-foreground block">Portion Mode</span>
+            <span className="font-semibold text-foreground block">Medida de porción</span>
             <div className="grid grid-cols-2 gap-1.5 p-1 bg-surface-sub rounded-full">
-              {([['servings', 'Servings'], ['grams', 'Grams (g)']] as const).map(([val, label]) => (
+              {([['servings', "Porciones"], ['grams', "Gramos (g)"]] as const).map(([val, label]) => (
                 <button
                   key={val}
                   type="button"
@@ -185,7 +185,7 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
 
           <div className="space-y-2">
             <div className="space-y-1">
-              <span className="text-[11px] text-muted-foreground font-medium block">Servings Presets</span>
+              <span className="text-[11px] text-muted-foreground font-medium block">Porciones rápidas</span>
               <div className="flex flex-wrap gap-1.5">
                 {SERVING_PRESETS.map((mult) => (
                   <button
@@ -200,7 +200,7 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
               </div>
             </div>
             <div className="space-y-1">
-              <span className="text-[11px] text-muted-foreground font-medium block">Gram Presets</span>
+              <span className="text-[11px] text-muted-foreground font-medium block">Cantidades en gramos</span>
               <div className="flex flex-wrap gap-1.5">
                 {GRAM_PRESETS.map((g) => (
                   <button
@@ -217,7 +217,7 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
                   onClick={() => { setMode('grams'); setAmountInput(String(roundedPerServingGrams)); }}
                   className={`tactile-press px-2.5 py-1.5 rounded-full text-xs font-semibold tabular-nums transition-colors ${pillCls(mode === 'grams' && safeAmount === roundedPerServingGrams)}`}
                 >
-                  1 serving ({roundedPerServingGrams}g)
+                  1 porción ({roundedPerServingGrams}g)
                 </button>
               </div>
             </div>
@@ -225,14 +225,14 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
 
           <div className="space-y-1">
             <label htmlFor="recipe-portion-amount" className="font-semibold text-foreground flex items-center justify-between">
-              <span>Custom {mode === 'servings' ? 'Servings' : 'Weight (g)'}</span>
-              <span className="text-[11px] font-normal text-muted-foreground tabular-nums">1 serving &asymp; {roundedPerServingGrams}g</span>
+              <span>Custom {mode === 'servings' ? "Porciones" : "Peso (g)"}</span>
+              <span className="text-[11px] font-normal text-muted-foreground tabular-nums">1 porción &asymp; {roundedPerServingGrams}g</span>
             </label>
             <div className="relative">
               <Scale className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
               <input
                 id="recipe-portion-amount"
-                aria-label="Portion amount"
+                aria-label="Cantidad de la porción"
                 type="number"
                 min="0.01"
                 step="any"
@@ -249,7 +249,7 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
           <div className="bg-surface-sub rounded-2xl p-3.5 flex items-center justify-between">
             <div>
               <span className="text-[11px] text-muted-foreground font-medium tabular-nums">
-                Scaled Portion ({mode === 'servings' ? `${safeAmount} ${safeAmount === 1 ? 'serving' : 'servings'}` : `${safeAmount}g`})
+                Aporte de la porción ({mode === 'servings' ? `${safeAmount} ${safeAmount === 1 ? 'serving' : 'servings'}` : `${safeAmount}g`})
               </span>
               <div className="text-base font-bold text-[var(--macro-calories)] tabular-nums mt-0.5">
                 {Math.round(liveScaled.calories)} <span className="text-xs font-normal text-muted-foreground">kcal</span>
@@ -266,12 +266,12 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="recipe-portion-note" className="font-semibold text-foreground">Note (optional)</label>
+            <label htmlFor="recipe-portion-note" className="font-semibold text-foreground">Nota (opcional)</label>
             <input
               id="recipe-portion-note"
               aria-label="Note"
               type="text"
-              placeholder="Add a note (optional)..."
+              placeholder="Escribí una nota (opcional)"
               value={note}
               onChange={(e) => setNote(e.target.value)}
               className="w-full bg-surface-sub rounded-xl px-3 py-2 text-base sm:text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
@@ -280,7 +280,7 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
 
           <div className="flex items-center justify-end gap-2 pt-2 border-t border-border/60">
             <button type="button" onClick={onClose} className="tactile-press px-4 py-2 rounded-full text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-surface-sub">
-              Cancel
+              Cancelar
             </button>
             <button
               type="submit"
@@ -288,7 +288,7 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
               className="tactile-press flex items-center gap-1.5 px-5 py-2 rounded-full bg-foreground hover:opacity-90 disabled:opacity-45 text-background text-xs font-semibold shadow-xs"
             >
               <Utensils className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Log Recipe</span>
+              <span>Registrar receta</span>
               <Check className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>

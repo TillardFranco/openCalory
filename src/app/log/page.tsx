@@ -6,41 +6,13 @@ import { SettingsHeaderLink } from '@/components/shell/settings-header-link';
 import { MealSlotsView } from '@/components/log/meal-slots-view';
 import { DatePickerPopover } from '@/components/log/date-picker-popover';
 import { PageStagger, StaggerItem } from '@/components/motion/motion-primitives';
-import { useLoggerStore } from '@/stores/logger-store';
+import { formatHumanDate, getTodayIsoDate, useLoggerStore } from '@/stores/logger-store';
 import { offsetIsoDate } from '@/lib/recipes/recipe-builder';
 import { runViewTransition, triggerHaptic } from '@/lib/motion';
 import { ChevronLeft, ChevronRight, Calendar, RotateCcw } from 'lucide-react';
 
-function getTodayIsoDate(): string {
-  const d = new Date();
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
 function formatDisplayDate(iso: string): { label: string; isToday: boolean } {
-  const d = new Date();
-  const todayY = d.getFullYear();
-  const todayM = String(d.getMonth() + 1).padStart(2, '0');
-  const todayD = String(d.getDate()).padStart(2, '0');
-  const todayIso = `${todayY}-${todayM}-${todayD}`;
-
-  const isToday = iso === todayIso;
-  const parts = (iso || '').split('-').map(Number);
-  if (parts.length !== 3 || parts.some(isNaN)) {
-    return { label: iso, isToday };
-  }
-
-  const [y, m, day] = parts;
-  const dateObj = new Date(y, m - 1, day);
-  const dayName = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
-  const monthName = dateObj.toLocaleDateString('en-US', { month: 'short' });
-
-  return {
-    label: isToday ? `Today, ${monthName} ${day}` : `${dayName}, ${monthName} ${day}`,
-    isToday,
-  };
+  return { label: formatHumanDate(iso), isToday: iso === getTodayIsoDate() };
 }
 
 export default function LogPage() {
@@ -116,7 +88,7 @@ export default function LogPage() {
               trigger={
                 <button
                   type="button"
-                  title="Choose date"
+                  title="Elegir fecha"
                   className="tactile-press inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors tabular-nums"
                 >
                   <Calendar className="w-3 h-3 text-muted-foreground shrink-0" aria-hidden="true" />
@@ -137,13 +109,13 @@ export default function LogPage() {
                 className="touch-target px-3 min-h-[36px] py-1.5 rounded-full text-[11px] font-semibold liquid-pill-glass text-foreground flex items-center gap-1"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                <span>Today</span>
+                <span>Hoy</span>
               </button>
             )}
             <button
               type="button"
               onClick={handlePrevDay}
-              aria-label="Previous day"
+              aria-label="Día anterior"
               className="touch-target w-10 h-10 sm:w-9 sm:h-9 rounded-full flex items-center justify-center liquid-pill-glass text-muted-foreground hover:text-foreground shrink-0"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -151,7 +123,7 @@ export default function LogPage() {
             <button
               type="button"
               onClick={handleNextDay}
-              aria-label="Next day"
+              aria-label="Día siguiente"
               className="touch-target w-10 h-10 sm:w-9 sm:h-9 rounded-full flex items-center justify-center liquid-pill-glass text-muted-foreground hover:text-foreground shrink-0"
             >
               <ChevronRight className="w-4 h-4" />

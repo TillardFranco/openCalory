@@ -1,6 +1,7 @@
 import type { FoodItem } from '@/types/nutrition';
 import type { CatalogManifest } from '@/lib/foods/catalog-schema';
-import { normalizeBarcode } from '@/lib/foods/dedup';
+import { getArgentineIngredientFallback, hasArgentineFoodMatch, prioritizeArgentineFoods } from '@/lib/foods/argentina-search';
+import { deduplicateSearchResults, normalizeBarcode } from '@/lib/foods/dedup';
 import { sanitizeFtsQuery } from '@/lib/foods/fts-query';
 import type { CatalogSyncState, WorkerRequestMessage, WorkerResponseMessage } from '@/lib/foods/catalog-worker';
 
@@ -404,6 +405,16 @@ export const retryClientCatalog = () => defaultController.retry();
 export const getCatalogSyncState = () => defaultController.getState();
 export const subscribeCatalogSync = (cb: (state: CatalogSyncState) => void) => defaultController.subscribe(cb);
 export const resetClientCatalogForTests = () => { defaultController.dispose(); defaultController = createClientCatalogController(); };
-export const searchClientCatalog = (query: string, options?: { limit?: number; region?: string; signal?: AbortSignal }) => defaultController.search(query, options);
+export async function searchClientCatalog(query: string, options?: { limit?: number; region?: string; signal?: AbortSignal }) {
+  const result = await defaultController.search(query, options);
+  if (result.source !== 'opfs' || options?.region?.toUpperCase() !== 'AR') return result;
+
+  const alternate = getArgentineIngredientFallback(query);
+  const fallback = alternate && !hasArgentineFoodMatch(result.items, query)
+    ? await defaultController.search(alternate, options).catch(() => null)
+    : null;
+  const items = fallback ? deduplicateSearchResults([...fallback.items, ...result.items]) : result.items;
+  return { ...result, items: prioritizeArgentineFoods(items, query).slice(0, options.limit ?? 30) };
+}
 export const lookupClientCatalogBarcode = (barcode: string) => defaultController.lookupBarcode(barcode);
 export const resolveClientLegacyIds = (legacyIds: string[]) => defaultController.resolveLegacyIds(legacyIds);

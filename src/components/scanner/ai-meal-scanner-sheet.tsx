@@ -42,11 +42,11 @@ import type {
 } from '@/types/nutrition';
 
 const STAGE3_EXTENDED_NUTRIENTS = [
-  { key: 'sugarG', name: 'Sugar', unit: 'g' },
-  { key: 'addedSugarG', name: 'Added Sugar', unit: 'g' },
-  { key: 'saturatedFatG', name: 'Sat. Fat', unit: 'g' },
-  { key: 'cholesterolMg', name: 'Cholesterol', unit: 'mg' },
-  { key: 'caffeineMg', name: 'Caffeine', unit: 'mg' },
+  { key: 'sugarG', name: "Azúcares", unit: 'g' },
+  { key: 'addedSugarG', name: "Azúcares agregados", unit: 'g' },
+  { key: 'saturatedFatG', name: "Grasas saturadas", unit: 'g' },
+  { key: 'cholesterolMg', name: "Colesterol", unit: 'mg' },
+  { key: 'caffeineMg', name: "Cafeína", unit: 'mg' },
   { key: 'alcoholG', name: 'Alcohol', unit: 'g' },
 ] as const;
 
@@ -56,9 +56,9 @@ const ALL_STAGE3_MICROS = [
 ];
 
 const TEXT_MEAL_EXAMPLES = [
-  '2 boiled eggs, 150g white rice, and 1 cup black coffee',
-  '200g chicken adobo with 150g garlic rice',
-  '60g rolled oats, 1 banana, and 1 scoop whey protein',
+  "Dos empanadas de carne al horno y una ensalada de tomate",
+  "Una milanesa napolitana con puré de papa",
+  "Un plato de locro con maíz blanco, zapallo y porotos",
 ] as const;
 
 const MEAL_SCAN_MAX_DIMENSION = 640;
@@ -226,7 +226,7 @@ function MealScanProgressPill({
         onClick={onCancel}
         className="tactile-press shrink-0 px-2.5 py-1 rounded-full bg-card border border-border text-[11px] font-medium text-muted-foreground hover:text-foreground transition-colors"
       >
-        Cancel
+        Cancelar
       </button>
     </div>
   );
@@ -438,17 +438,19 @@ export function AiMealScannerSheet({
               throw new Error(
                 err instanceof Error && err.message
                   ? err.message
-                  : 'Sync & AI locked. Enter your passphrase below to unlock and retry.'
+                  : "La sincronización y la IA están bloqueadas. Ingresá tu contraseña para volver a intentar."
               );
             }
 
             if (errStatus !== undefined) {
-              const errMsg = err instanceof Error && err.message ? err.message : `Meal scan failed with status ${errStatus}`;
+              const errMsg = err instanceof Error && err.message ? err.message : `Falló el análisis. Estado ${errStatus}`;
+              if (errStatus === 503 && /not configured/i.test(errMsg)) {
+                throw new Error('El análisis con IA todavía no está configurado en este entorno.');
+              }
               const canRetry =
                 attempt < maxRetries &&
                 !controller.signal.aborted &&
-                RETRYABLE_SCAN_STATUSES.has(errStatus) &&
-                !(errStatus === 503 && /not configured/i.test(errMsg));
+                RETRYABLE_SCAN_STATUSES.has(errStatus);
               if (canRetry) {
                 const delayMs = parseClientRetryDelayMs(res?.headers, attempt);
                 attempt += 1;
@@ -458,14 +460,14 @@ export function AiMealScannerSheet({
               throw new Error(errMsg);
             }
 
-            if (timedOut) throw new Error('AI meal scan timed out. Please try again.');
+            if (timedOut) throw new Error("El análisis tardó demasiado. Volvé a intentar.");
             if (attempt < maxRetries) {
               const delayMs = parseClientRetryDelayMs(undefined, attempt);
               attempt += 1;
               await waitWithAbort(delayMs, controller.signal);
               continue;
             }
-            throw err instanceof Error ? err : new Error('Network error while scanning meal. Please try again.');
+            throw err instanceof Error ? err : new Error("Se interrumpió la conexión durante el análisis. Volvé a intentar.");
           } finally {
             clearTimeout(timeoutId);
             controller.signal.removeEventListener('abort', onOuterAbort);
@@ -478,10 +480,10 @@ export function AiMealScannerSheet({
               await waitWithAbort(delayMs, controller.signal);
               continue;
             }
-            throw new Error('No food items detected. Please try again or add items manually.');
+            throw new Error("No se detectaron alimentos. Volvé a intentar o agregalos manualmente.");
           }
 
-          const itemsWithIds = data.items.map((it) => normalizeDraftItem(it, 'Unknown food', false));
+          const itemsWithIds = data.items.map((it) => normalizeDraftItem(it, "Alimento sin identificar", false));
           if (scanCacheRef.current.has(cacheKey)) {
             scanCacheRef.current.delete(cacheKey);
           } else if (scanCacheRef.current.size >= CLIENT_SCAN_CACHE_LIMIT) {
@@ -623,7 +625,7 @@ export function AiMealScannerSheet({
       setImageDataUrl(await compressImageToJpeg(file, MEAL_SCAN_MAX_DIMENSION, MEAL_SCAN_JPEG_QUALITY));
     } catch (err) {
       console.error('Failed to compress image:', err);
-      setScanError('Failed to process image. Please try again with another photo.');
+      setScanError("No se pudo procesar la imagen. Probá con otra foto.");
     }
   };
 
@@ -660,7 +662,7 @@ export function AiMealScannerSheet({
         analyzeRequestIdRef.current !== requestId ||
         (err instanceof Error && err.name === 'AbortError') ||
         (typeof err === 'object' && err !== null && (err as { name?: unknown }).name === 'AbortError');
-      if (!isAbortError) setScanError(err instanceof Error ? err.message : 'Failed to analyze meal');
+      if (!isAbortError) setScanError(err instanceof Error ? err.message : "No se pudo analizar la comida.");
     } finally {
       if (analyzeRequestIdRef.current === requestId) {
         setIsAnalyzing(false);
@@ -707,17 +709,17 @@ export function AiMealScannerSheet({
       const data = await res.json().catch(() => ({}));
       if (res.status === 401) {
         useLoggerStore.getState().setSyncAuthLocked(true);
-        throw new Error(data.error || 'Sync & AI locked. Enter your passphrase below to unlock and retry.');
+        throw new Error(data.error || "La sincronización y la IA están bloqueadas. Ingresá tu contraseña para volver a intentar.");
       }
-      if (!res.ok) throw new Error(data.error || `Refinement failed with status ${res.status}`);
-      if (!Array.isArray(data.items)) throw new Error('Invalid response received from refinement service');
+      if (!res.ok) throw new Error(data.error || `No se pudo ajustar la comida. Estado ${res.status}`);
+      if (!Array.isArray(data.items)) throw new Error("La IA devolvió una respuesta inválida al ajustar la comida.");
 
-      const refinedItems = data.items.map((it: Partial<AiDraftItem>) => normalizeDraftItem(it, 'Refined item', true));
+      const refinedItems = data.items.map((it: Partial<AiDraftItem>) => normalizeDraftItem(it, "Ingrediente ajustado", true));
       setAiDraft({ ...aiDraft, items: refinedItems });
       setDraftRevision((r) => r + 1);
       setRefineInstruction('');
     } catch (err: unknown) {
-      setRefineError(err instanceof Error ? err.message : 'Failed to refine meal');
+      setRefineError(err instanceof Error ? err.message : "No se pudo ajustar la comida.");
     } finally {
       setIsRefining(false);
     }
@@ -806,14 +808,14 @@ export function AiMealScannerSheet({
             <Loader2 className="w-4 h-4 motion-safe:animate-spin" aria-hidden="true" />
             <span>
               {retryAttempt > 0
-                ? `Retrying scan (${retryAttempt + 1}/${MAX_SCAN_RETRY_ATTEMPTS + 1})...`
-                : 'Analyzing meal...'}
+                ? `Reintentando el análisis (${retryAttempt + 1}/${MAX_SCAN_RETRY_ATTEMPTS + 1})...`
+                : "Analizando la comida…"}
             </span>
           </>
         ) : (
           <>
             <Sparkles className="w-4 h-4" aria-hidden="true" />
-            <span>Analyze Meal</span>
+            <span>Analizar comida</span>
           </>
         )}
       </button>
@@ -845,7 +847,7 @@ export function AiMealScannerSheet({
         onClick={handleStartManualDraft}
         className="text-xs text-muted-foreground hover:text-foreground font-medium underline-offset-4 hover:underline"
       >
-        Skip photo &amp; log ingredients manually
+        Omitir foto y cargar ingredientes manualmente
       </button>
     </div>
   );
@@ -853,7 +855,7 @@ export function AiMealScannerSheet({
   const summaryMacroColumns = [
     { val: totalProtein, label: 'Prot', cls: 'text-[var(--macro-protein)]' },
     { val: totalCarbs, label: 'Carb', cls: 'text-[var(--macro-carbs)]' },
-    { val: totalFat, label: 'Fat', cls: 'text-[var(--macro-fat)]' },
+    { val: totalFat, label: "Grasas", cls: 'text-[var(--macro-fat)]' },
     { val: totalFiber, label: 'Fib', cls: 'text-[var(--macro-fiber)]', testId: 'hitl-total-fiber' },
   ];
 
@@ -862,7 +864,7 @@ export function AiMealScannerSheet({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="AI Meal Scanner"
+        aria-label="Escanear comida con IA"
         data-testid="ai-meal-scanner-sheet"
         className="modal-viewport-overlay z-50 flex flex-col justify-end sm:items-center sm:justify-center sm:p-6 bg-black/72 animate-backdrop-in"
         onClick={onClose}
@@ -882,9 +884,9 @@ export function AiMealScannerSheet({
                     setImageDataUrl(null);
                     setScanError(null);
                   }}
-                  aria-label="Back to photo upload"
+                  aria-label="Volver a la carga de fotos"
                   className="touch-target tactile-press w-8 h-8 rounded-full bg-surface-sub border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-card"
-                  title="Choose a different photo"
+                  title="Elegir otra foto"
                 >
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -895,9 +897,9 @@ export function AiMealScannerSheet({
               )}
               <div>
                 <h2 className="text-sm font-semibold text-foreground">
-                  {showReviewStage ? 'Review AI Meal' : showPreScanHitl ? "What's in this meal?" : 'AI Meal Scanner'}
+                  {showReviewStage ? "Revisar comida analizada" : showPreScanHitl ? "¿Qué tiene esta comida?" : "Escanear comida con IA"}
                 </h2>
-                <p className="text-[11px] text-muted-foreground">Logging for {effectiveDate}</p>
+                <p className="text-[11px] text-muted-foreground">Fecha del registro: {effectiveDate}</p>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -908,9 +910,9 @@ export function AiMealScannerSheet({
                     if (aiDraft && !aiDraft.imageDataUrl && aiDraft.contextPrompt) setInputMode('text');
                     setIsRescanning(true);
                   }}
-                  aria-label="Re-scan or take new photo"
+                  aria-label="Volver a analizar o sacar otra foto"
                   className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub mr-0.5"
-                  title="Edit meal context / re-scan"
+                  title="Editar descripción y volver a analizar"
                 >
                   <RotateCcw className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -918,7 +920,7 @@ export function AiMealScannerSheet({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close AI scanner"
+                aria-label="Cerrar escáner con IA"
                 className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -930,12 +932,12 @@ export function AiMealScannerSheet({
             <div className="pt-3.5 flex-1 overflow-y-auto overscroll-contain space-y-4">
               <div
                 role="tablist"
-                aria-label="Meal scan input mode"
+                aria-label="Método de análisis"
                 className="grid grid-cols-2 gap-1.5 p-1 bg-surface-sub rounded-full border border-border/60"
               >
                 {([
-                  ['photo', 'Photo', Camera],
-                  ['text', 'Describe Meal', FileText],
+                  ['photo', "Foto", Camera],
+                  ['text', "Describir comida", FileText],
                 ] as const).map(([mode, label, Icon]) => (
                   <button
                     key={mode}
@@ -961,7 +963,7 @@ export function AiMealScannerSheet({
               </div>
 
               {renderScanAuthAndError(
-                'Check your AI configuration in Settings, retry with a clearer description or photo, or log items manually below.'
+                "Revisá la configuración de IA en Ajustes, probá con una descripción o foto más clara, o cargá los ingredientes a mano."
               )}
 
               {inputMode === 'photo' ? (
@@ -973,9 +975,9 @@ export function AiMealScannerSheet({
                     <div className="w-12 h-12 rounded-full bg-[var(--macro-calories)]/15 flex items-center justify-center text-[var(--macro-calories)] mb-2.5">
                       <Camera className="w-6 h-6" aria-hidden="true" />
                     </div>
-                    <span className="text-xs font-semibold text-foreground">Take photo or upload image</span>
+                    <span className="text-xs font-semibold text-foreground">Sacá una foto o subí una imagen</span>
                     <span className="text-[11px] text-muted-foreground mt-1 text-center">
-                      Next, tell the AI what&apos;s in your meal before scanning for higher accuracy
+                      Agregá una descripción para que la IA pueda estimar mejor los ingredientes.
                     </span>
 
                     <div className="grid grid-cols-2 gap-2.5 w-full mt-4" onClick={(e) => e.stopPropagation()}>
@@ -985,7 +987,7 @@ export function AiMealScannerSheet({
                         className="tactile-press py-2.5 px-3 rounded-full bg-foreground text-background font-semibold text-xs hover:opacity-90 flex items-center justify-center gap-1.5 shadow-xs"
                       >
                         <Camera className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Take Photo</span>
+                        <span>Sacar foto</span>
                       </button>
                       <button
                         type="button"
@@ -993,7 +995,7 @@ export function AiMealScannerSheet({
                         className="tactile-press py-2.5 px-3 rounded-full bg-card border border-border text-foreground hover:bg-surface-sub font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs"
                       >
                         <Upload className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Upload Photo</span>
+                        <span>Subir foto</span>
                       </button>
                     </div>
                   </div>
@@ -1005,7 +1007,7 @@ export function AiMealScannerSheet({
                     type="file"
                     accept="image/*"
                     capture="environment"
-                    aria-label="Camera capture input"
+                    aria-label="Captura con cámara"
                     onChange={handleImageFileChange}
                     className="sr-only"
                   />
@@ -1014,7 +1016,7 @@ export function AiMealScannerSheet({
                     id="meal-photo-upload"
                     type="file"
                     accept="image/*"
-                    aria-label="Upload meal photo"
+                    aria-label="Subir foto de la comida"
                     onChange={handleImageFileChange}
                     className="sr-only"
                   />
@@ -1026,25 +1028,25 @@ export function AiMealScannerSheet({
                       htmlFor="meal-text-description"
                       className="text-xs font-semibold text-foreground flex items-center justify-between"
                     >
-                      <span>Describe what you ate</span>
-                      <span className="text-[10px] font-medium text-muted-foreground">Text-only AI estimate</span>
+                      <span>Describí lo que comiste</span>
+                      <span className="text-[10px] font-medium text-muted-foreground">Estimación de IA a partir de texto</span>
                     </label>
                     <textarea
                       id="meal-text-description"
                       value={contextPrompt}
                       onChange={(e) => setContextPrompt(e.target.value)}
-                      placeholder="Describe your meal (e.g., 2 boiled eggs, 150g white rice, and 1 cup black coffee)..."
+                      placeholder="Por ejemplo, una milanesa al horno con puré de papa"
                       rows={4}
                       autoFocus
                       className="w-full p-3 text-base sm:text-xs rounded-xl bg-surface-sub border border-border focus:outline-none focus:border-border-focus text-foreground placeholder:text-muted-foreground/60 resize-none"
                     />
                     <p className="text-[10px] text-muted-foreground">
-                      Include approximate weights, counts, brands, cooking oils, or sauces. You can review and adjust every ingredient before logging.
+                      Incluí cantidades aproximadas, marcas, aceites o salsas. Podés revisar cada ingrediente antes de registrarlo.
                     </p>
                   </div>
 
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-medium text-muted-foreground block">Quick examples:</span>
+                    <span className="text-[10px] font-medium text-muted-foreground block">Ejemplos</span>
                     <div className="flex flex-wrap gap-1.5">
                       {TEXT_MEAL_EXAMPLES.map((example) => (
                         <button
@@ -1068,23 +1070,23 @@ export function AiMealScannerSheet({
           ) : !showReviewStage && showPreScanHitl ? (
             <div className="pt-4 flex-1 overflow-y-auto overscroll-contain space-y-4">
               {renderScanAuthAndError(
-                'Check your AI configuration in Settings, retry with a clearer photo, or skip to manual entry below.'
+                "Revisá la configuración de IA en Ajustes, probá con otra foto o cargá los ingredientes a mano."
               )}
 
               <div>
-                <label htmlFor="meal-photo-upload" aria-label="Upload meal photo" className="block cursor-pointer">
+                <label htmlFor="meal-photo-upload" aria-label="Subir foto de la comida" className="block cursor-pointer">
                   <div className="relative rounded-2xl overflow-hidden border border-border group">
-                    <img src={imageDataUrl ?? undefined} alt="Meal preview" className="w-full h-44 object-cover" />
+                    <img src={imageDataUrl ?? undefined} alt="Vista previa de la comida" className="w-full h-44 object-cover" />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs font-medium">
                       <Upload className="w-4 h-4" />
-                      <span>Change Photo</span>
+                      <span>Cambiar foto</span>
                     </div>
                   </div>
                   <input
                     id="meal-photo-upload"
                     type="file"
                     accept="image/*"
-                    aria-label="Upload meal photo"
+                    aria-label="Subir foto de la comida"
                     onChange={handleImageFileChange}
                     className="sr-only"
                   />
@@ -1096,20 +1098,20 @@ export function AiMealScannerSheet({
                   htmlFor="meal-context-prompt"
                   className="text-xs font-semibold text-foreground flex items-center justify-between"
                 >
-                  <span>Tell AI what&apos;s in the meal</span>
-                  <span className="text-[10px] font-medium text-primary">Before vision scan</span>
+                  <span>Contale a la IA qué tiene la comida</span>
+                  <span className="text-[10px] font-medium text-primary">Antes de analizar la foto</span>
                 </label>
                 <textarea
                   id="meal-context-prompt"
                   value={contextPrompt}
                   onChange={(e) => setContextPrompt(e.target.value)}
-                  placeholder="List ingredients, cooking oil, sauces, prep style, or weights (e.g. 2 tbsp olive oil, grilled chicken breast, basmati rice)..."
+                  placeholder="Agregá ingredientes, aceites, salsas o cantidades que la foto no muestre."
                   rows={3}
                   autoFocus
                   className="w-full p-3 text-base sm:text-xs rounded-xl bg-surface-sub border border-border focus:outline-none focus:border-border-focus text-foreground placeholder:text-muted-foreground/60 resize-none"
                 />
                 <p className="text-[10px] text-muted-foreground">
-                  The AI combines your notes with the photo so hidden oils, sauces, and ingredients aren&apos;t guessed wrong.
+                  La IA usa la foto y tu descripción para estimar los ingredientes.
                 </p>
               </div>
 
@@ -1125,7 +1127,7 @@ export function AiMealScannerSheet({
                   {aiDraft?.imageDataUrl && (
                     <img
                       src={aiDraft.imageDataUrl}
-                      alt="Scanned meal thumbnail"
+                      alt="Foto analizada"
                       className="w-12 h-12 rounded-xl object-cover border border-border shrink-0"
                     />
                   )}
@@ -1139,7 +1141,7 @@ export function AiMealScannerSheet({
                       </span>
                       <span className="text-xs font-semibold text-muted-foreground">kcal</span>
                     </div>
-                    <p className="text-[10px] text-muted-foreground">Total estimated meal nutrition</p>
+                    <p className="text-[10px] text-muted-foreground">Aporte nutricional estimado de la comida</p>
                   </div>
                 </div>
 
@@ -1162,7 +1164,7 @@ export function AiMealScannerSheet({
                   aria-expanded={showMicros}
                   className="w-full px-3 py-2 flex items-center justify-between text-[11px] font-medium text-muted-foreground hover:text-foreground"
                 >
-                  <span>Estimated Micronutrients &amp; Extended (18)</span>
+                  <span>Micronutrientes estimados y otros nutrientes (18)</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${showMicros ? 'rotate-180 text-foreground' : ''}`}
                     aria-hidden="true"
@@ -1199,7 +1201,7 @@ export function AiMealScannerSheet({
                   <div className="flex-1 space-y-0.5">
                     <p>{refineError}</p>
                     <p className="text-[11px] text-muted-foreground">
-                      Edit ingredient weights directly below or retry with a shorter instruction.
+                      Ajustá los pesos abajo o probá con una instrucción más corta.
                     </p>
                   </div>
                 </div>
@@ -1225,7 +1227,7 @@ export function AiMealScannerSheet({
                   className="tactile-press w-full py-2.5 px-3 rounded-xl border border-dashed border-border hover:border-[var(--macro-calories)]/60 bg-surface-sub/40 hover:bg-surface-sub text-xs font-semibold text-muted-foreground hover:text-foreground flex items-center justify-center gap-2"
                 >
                   <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Add Missing Ingredient</span>
+                  <span>Agregar ingrediente faltante</span>
                 </button>
               </div>
 
@@ -1235,7 +1237,7 @@ export function AiMealScannerSheet({
                     type="text"
                     value={refineInstruction}
                     onChange={(e) => setRefineInstruction(e.target.value)}
-                    placeholder="E.g., remove the cheese, make the chicken 200g..."
+                    placeholder="Por ejemplo, sacá el queso o cambiá el pollo a 200 g"
                     disabled={isRefining}
                     className="flex-1 px-3 py-2 text-base sm:text-xs rounded-xl bg-surface-sub border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground/60"
                   />
@@ -1261,7 +1263,7 @@ export function AiMealScannerSheet({
                     className="tactile-press py-2.5 px-4 rounded-full bg-surface-sub border border-border text-foreground hover:bg-card font-semibold text-xs disabled:opacity-50 flex items-center justify-center gap-1.5 shrink-0"
                   >
                     <ChefHat className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                    <span>Save as Recipe</span>
+                    <span>Guardar como receta</span>
                   </button>
 
                   <button
@@ -1273,12 +1275,12 @@ export function AiMealScannerSheet({
                     {isSubmittingLog ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Logging meal entries...</span>
+                        <span>Registrando la comida…</span>
                       </>
                     ) : (
                       <>
                         <CheckCircle2 className="w-4 h-4" />
-                        <span>Confirm &amp; Log</span>
+                        <span>Confirmar y registrar</span>
                       </>
                     )}
                   </button>

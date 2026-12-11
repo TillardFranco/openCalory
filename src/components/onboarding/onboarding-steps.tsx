@@ -23,22 +23,22 @@ const GOAL_ICON_MAP = { lose: TrendingDown, maintain: Scale, gain: Dumbbell } as
 const ACTIVITY_ICON_LIST = [Armchair, Footprints, Bike, Flame] as const;
 
 const UNIT_OPTIONS = [
-  { id: 'metric' as const, title: 'Metric', detail: 'kg · cm', note: 'Kilograms & centimeters' },
-  { id: 'imperial' as const, title: 'Imperial', detail: 'lb · ft·in', note: 'Pounds, feet & inches' },
+  { id: 'metric' as const, title: "Métrico", detail: 'kg · cm', note: "Kilogramos y centímetros" },
+  { id: 'imperial' as const, title: "Imperial", detail: 'lb · ft·in', note: "Libras, pies y pulgadas" },
 ] as const;
 
 const CONNECT_MODES = [
   {
     localOnly: false,
-    title: 'Standard Mode',
-    desc: 'Cloud sync & optional AI meal tools when configured on your server.',
+    title: "Modo estándar",
+    desc: "Sincronización en la nube y funciones de IA si están configuradas.",
     Icon: Sparkles,
     iconCls: 'text-[var(--macro-calories)]',
   },
   {
     localOnly: true,
-    title: 'Local-Only Mode',
-    desc: 'Everything stays on this device. Hides cloud sync and AI features.',
+    title: "Modo solo local",
+    desc: "Tus datos quedan en este dispositivo y se desactivan la sincronización y la IA.",
     Icon: ShieldCheck,
     iconCls: 'text-[var(--macro-carbs)]',
   },
@@ -82,17 +82,17 @@ export function OnboardingStepWelcome({
     <>
       <div className="space-y-1.5">
         <h1 id={titleId} className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-          Let&apos;s personalize your daily plan
+          Personalizá tu plan diario
         </h1>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          Takes about 30 seconds — no guesswork, and nothing is locked in.
+          Te lleva unos 30 segundos y podés cambiar tus elecciones después.
         </p>
       </div>
 
       <div className="space-y-2.5">
         <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
           <Ruler className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
-          <span>How do you prefer to measure?</span>
+          <span>¿Qué unidades preferís usar?</span>
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           {UNIT_OPTIONS.map((unit) => {
@@ -123,14 +123,14 @@ export function OnboardingStepWelcome({
         <div className="rounded-2xl bg-surface-sub/60 border border-border/60 p-3.5 flex items-start gap-2.5">
           <ShieldCheck className="w-4 h-4 text-[var(--macro-carbs)] shrink-0 mt-0.5" aria-hidden="true" />
           <div className="text-xs text-muted-foreground leading-relaxed">
-            <span className="font-semibold text-foreground">Local-Only Mode is active</span> on this server — your nutrition data stays privately on this device.
+            <span className="font-semibold text-foreground">El modo solo local está activo</span> en este servidor. Tus datos de nutrición se guardan en este dispositivo.
           </div>
         </div>
       ) : (
         <div className="space-y-2.5">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
             <ShieldCheck className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
-            <span>Choose how openCalory connects</span>
+            <span>Elegí cómo se conecta openCalory</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {CONNECT_MODES.map(({ localOnly, title, desc, Icon, iconCls }) => {
@@ -181,10 +181,10 @@ export function OnboardingStepWelcome({
               <div className="min-w-0">
                 <span className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
                   <Globe className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
-                  <span>Allow online food search (Open Food Facts / USDA)</span>
+                  <span>Permitir la búsqueda en línea (Open Food Facts y USDA)</span>
                 </span>
                 <span className="block text-[11px] text-muted-foreground mt-0.5">
-                  Off by default — searches only your built-in offline food catalog.
+                  Está desactivada de forma predeterminada. Podés buscar en el catálogo sin conexión.
                 </span>
               </div>
             </motion.label>
@@ -193,7 +193,7 @@ export function OnboardingStepWelcome({
       )}
 
       <p className="text-xs text-muted-foreground">
-        {isLockedByServer ? 'You can change your units anytime in Settings.' : 'You can change these anytime in Settings.'}
+        {isLockedByServer ? "Podés cambiar las unidades desde Ajustes." : "Podés cambiar estas opciones desde Ajustes."}
       </p>
     </>
   );
@@ -216,10 +216,10 @@ export function OnboardingStepGoal({
     <>
       <div className="space-y-1.5">
         <h1 id={titleId} className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-          What are you aiming for?
+          ¿Cuál es tu objetivo?
         </h1>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          Pick what feels right today — we&apos;ll keep your pace comfortable and sustainable.
+          Elegí un objetivo que puedas sostener.
         </p>
       </div>
 
@@ -251,7 +251,7 @@ export function OnboardingStepGoal({
       </div>
 
       <div className="space-y-2 pt-1">
-        <span className="block text-xs font-semibold text-foreground">Choose a comfortable pace</span>
+        <span className="block text-xs font-semibold text-foreground">Elegí un ritmo cómodo</span>
         <div className={`grid gap-2.5 ${activeGoalOption.paces.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
           {activeGoalOption.paces.map((pace) => {
             const selected = goalDeltaKcal === pace.deltaKcal;
@@ -309,15 +309,15 @@ export function OnboardingStepSnapshot({
     <>
       <div className="space-y-1.5">
         <h1 id={titleId} className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-          A quick snapshot of you
+          Tus datos básicos
         </h1>
-        <p className="text-sm text-muted-foreground leading-relaxed">Used only to estimate your everyday energy needs.</p>
+        <p className="text-sm text-muted-foreground leading-relaxed">Estos datos sirven para estimar cuánta energía necesitás por día.</p>
       </div>
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-1">
-          <span className="text-xs font-semibold text-foreground">Biological sex</span>
-          <span className="text-[11px] text-muted-foreground">Only used for the Mifflin-St Jeor calorie formula</span>
+          <span className="text-xs font-semibold text-foreground">Sexo biológico</span>
+          <span className="text-[11px] text-muted-foreground">Se usa en la fórmula de Mifflin-St Jeor.</span>
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           {(['female', 'male'] as const).map((sexValue) => {
@@ -332,7 +332,7 @@ export function OnboardingStepSnapshot({
                   selected ? 'bg-foreground text-background border-foreground' : 'bg-surface-sub/60 text-foreground border-border/60 hover:border-border-focus'
                 }`}
               >
-                {sexValue === 'female' ? 'Female' : 'Male'}
+                {sexValue === 'female' ? "Femenino" : "Masculino"}
               </button>
             );
           })}
@@ -341,38 +341,38 @@ export function OnboardingStepSnapshot({
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
-          <label htmlFor="onboarding-age" className="block text-xs font-medium text-muted-foreground mb-1.5">Age (years)</label>
+          <label htmlFor="onboarding-age" className="block text-xs font-medium text-muted-foreground mb-1.5">Edad (años)</label>
           <input id="onboarding-age" type="number" inputMode="numeric" min={12} max={120} value={ageInput} onChange={(e) => onAgeChange(e.target.value)} onBlur={onAgeBlur} className={INPUT_CLS} />
         </div>
 
         {draft.unitSystem === 'imperial' ? (
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label htmlFor="onboarding-height-ft" className="block text-xs font-medium text-muted-foreground mb-1.5">Height (ft)</label>
+              <label htmlFor="onboarding-height-ft" className="block text-xs font-medium text-muted-foreground mb-1.5">Altura (pies)</label>
               <input id="onboarding-height-ft" type="number" inputMode="numeric" min={3} max={8} value={heightFtInput} onChange={(e) => onImperialHeightChange(e.target.value, heightInInput)} onBlur={onImperialHeightBlur} className={INPUT_CLS} />
             </div>
             <div>
-              <label htmlFor="onboarding-height-in" className="block text-xs font-medium text-muted-foreground mb-1.5">Height (in)</label>
+              <label htmlFor="onboarding-height-in" className="block text-xs font-medium text-muted-foreground mb-1.5">Altura (pulgadas)</label>
               <input id="onboarding-height-in" type="number" inputMode="decimal" min={0} max={11} value={heightInInput} onChange={(e) => onImperialHeightChange(heightFtInput, e.target.value)} onBlur={onImperialHeightBlur} className={INPUT_CLS} />
             </div>
           </div>
         ) : (
           <div>
-            <label htmlFor="onboarding-height-cm" className="block text-xs font-medium text-muted-foreground mb-1.5">Height (cm)</label>
+            <label htmlFor="onboarding-height-cm" className="block text-xs font-medium text-muted-foreground mb-1.5">Altura (cm)</label>
             <input id="onboarding-height-cm" type="number" inputMode="decimal" min={100} max={250} value={heightCmInput} onChange={(e) => onHeightCmChange(e.target.value)} className={INPUT_CLS} />
           </div>
         )}
 
         <div>
           <label htmlFor="onboarding-weight" className="block text-xs font-medium text-muted-foreground mb-1.5">
-            Weight ({draft.unitSystem === 'imperial' ? 'lb' : 'kg'})
+            Peso ({draft.unitSystem === 'imperial' ? 'lb' : 'kg'})
           </label>
           <input id="onboarding-weight" type="number" inputMode="decimal" step="0.1" min={20} max={660} value={weightInput} onChange={(e) => onWeightChange(e.target.value)} className={INPUT_CLS} />
         </div>
       </div>
 
       <div className="space-y-2">
-        <span className="block text-xs font-semibold text-foreground">How active is a typical week for you?</span>
+        <span className="block text-xs font-semibold text-foreground">¿Cuánta actividad física hacés en una semana típica?</span>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {ONBOARDING_ACTIVITY_PRESETS.map((preset, idx) => {
             const Icon = ACTIVITY_ICON_LIST[idx] ?? Footprints;
@@ -418,18 +418,18 @@ export function OnboardingStepFoodStyle({
   titleId, noMotion, isLocalOnly, dietaryPreferences, allergies, dietaryNote, onToggleChip, onNoteChange,
 }: OnboardingStepFoodStyleProps) {
   const chipSections = [
-    { title: 'Eating style (pick any that fit)', field: 'dietaryPreferences' as const, items: ONBOARDING_DIETARY_PRESETS, selectedList: dietaryPreferences },
-    { title: 'Allergies or ingredients to avoid', field: 'allergies' as const, items: ONBOARDING_ALLERGY_PRESETS, selectedList: allergies },
+    { title: "Preferencias alimentarias (podés elegir varias)", field: 'dietaryPreferences' as const, items: ONBOARDING_DIETARY_PRESETS, selectedList: dietaryPreferences },
+    { title: "Alergias o ingredientes que evitás", field: 'allergies' as const, items: ONBOARDING_ALLERGY_PRESETS, selectedList: allergies },
   ];
 
   return (
     <>
       <div className="space-y-1.5">
-        <h1 id={titleId} className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">How do you like to eat?</h1>
+        <h1 id={titleId} className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">¿Cómo preferís comer?</h1>
         <p className="text-sm text-muted-foreground leading-relaxed">
           {isLocalOnly
-            ? 'Optional — saved to your profile on this device so your food preferences stay organized.'
-            : 'Optional — helps personalize AI Meal Ideas and keeps your food preferences handy.'}
+            ? "Opcional. Tus preferencias se guardan en este dispositivo."
+            : "Opcional. Estas preferencias sirven para personalizar las sugerencias de IA."}
         </p>
       </div>
 
@@ -462,13 +462,13 @@ export function OnboardingStepFoodStyle({
 
       <div className="space-y-1.5">
         <label htmlFor="onboarding-dietary-note" className="block text-xs font-medium text-muted-foreground">
-          Anything else to keep in mind? (optional)
+          ¿Algo más que quieras tener en cuenta? (opcional)
         </label>
         <input
           id="onboarding-dietary-note"
           type="text"
           maxLength={140}
-          placeholder="e.g. No cilantro, quick weekday lunches"
+          placeholder="Por ejemplo, sin cilantro o almuerzos rápidos"
           value={dietaryNote}
           onChange={(e) => onNoteChange(e.target.value)}
           className="w-full h-10 px-3.5 text-sm rounded-xl bg-surface-sub border border-border/60 text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring"
@@ -524,7 +524,7 @@ export function OnboardingStepPlanReveal({
         >
           <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
         </motion.div>
-        <h1 id={titleId} className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">Your daily plan is ready</h1>
+        <h1 id={titleId} className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">Tu plan diario está listo</h1>
         <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">{planSummarySentence}</p>
       </div>
 
@@ -537,7 +537,7 @@ export function OnboardingStepPlanReveal({
       >
         <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--macro-calories)]">
           <Flame className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Daily Energy Target</span>
+          <span>Objetivo diario de energía</span>
         </div>
         <div className="text-4xl sm:text-5xl font-bold tracking-tight text-foreground tabular-nums">
           <AnimatedNumber value={previewTargets.dailyCalories} />
@@ -574,22 +574,22 @@ export function OnboardingStepPlanReveal({
             className="touch-target inline-flex items-center gap-1.5 text-xs font-semibold text-foreground hover:opacity-90"
           >
             <SlidersHorizontal className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
-            <span>Quick tweak</span>
+            <span>Ajuste rápido</span>
           </button>
           {previewTargets.isCustomTweaked ? (
             <button type="button" onClick={onResetQuickTweak} className="text-[11px] font-semibold text-[var(--macro-calories)] hover:underline">
-              Reset to calculated
+              Volver al valor calculado
             </button>
           ) : (
-            <span className="text-[11px] text-muted-foreground">Adjust anytime in Settings</span>
+            <span className="text-[11px] text-muted-foreground">Podés modificarlo desde Ajustes</span>
           )}
         </div>
 
         {showQuickTweak ? (
           <div className="grid grid-cols-2 gap-3 pt-1">
             {([
-              ['onboarding-tweak-calories', 'Daily Calories (kcal)', 500, 10000, 50, tweakCaloriesInput, onTweakCaloriesChange, onTweakCaloriesBlur],
-              ['onboarding-tweak-protein', 'Protein (g)', 20, 500, 5, tweakProteinInput, onTweakProteinChange, onTweakProteinBlur],
+              ['onboarding-tweak-calories', "Calorías diarias (kcal)", 500, 10000, 50, tweakCaloriesInput, onTweakCaloriesChange, onTweakCaloriesBlur],
+              ['onboarding-tweak-protein', "Proteínas (g)", 20, 500, 5, tweakProteinInput, onTweakProteinChange, onTweakProteinBlur],
             ] as const).map(([id, label, min, max, step, val, onChange, onBlur]) => (
               <div key={id}>
                 <label htmlFor={id} className="block text-[11px] font-medium text-muted-foreground mb-1">{label}</label>

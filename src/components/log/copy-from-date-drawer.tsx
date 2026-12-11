@@ -20,9 +20,9 @@ const formatAmount = (amount: number) => (Number.isFinite(amount) ? String(Numbe
 function CopyFromDateContent({ targetDate, onClose }: { targetDate: string; onClose: () => void }) {
   const presets = useMemo(
     () => [
-      { label: 'Yesterday', iso: offsetIsoDate(targetDate, -1) },
-      { label: '2 days ago', iso: offsetIsoDate(targetDate, -2) },
-      { label: 'Last week', iso: offsetIsoDate(targetDate, -7) },
+      { label: "Ayer", iso: offsetIsoDate(targetDate, -1) },
+      { label: "Hace 2 días", iso: offsetIsoDate(targetDate, -2) },
+      { label: "Semana pasada", iso: offsetIsoDate(targetDate, -7) },
     ],
     [targetDate]
   );
@@ -87,7 +87,7 @@ function CopyFromDateContent({ targetDate, onClose }: { targetDate: string; onCl
       onClose();
     } catch (err) {
       console.error('Failed to copy logs from date:', err);
-      setErrorMessage('Unable to copy entries offline. Please try again.');
+      setErrorMessage("No se pudieron copiar los registros. Volvé a intentar.");
     } finally {
       setIsCopying(false);
     }
@@ -99,7 +99,7 @@ function CopyFromDateContent({ targetDate, onClose }: { targetDate: string; onCl
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Copy From Date"
+      aria-label="Copiar desde otra fecha"
       data-testid="copy-from-date-drawer"
       initial={isTest ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -124,13 +124,13 @@ function CopyFromDateContent({ targetDate, onClose }: { targetDate: string; onCl
               <CopyPlus className="w-4 h-4" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-foreground truncate">Copy From Date</h2>
+              <h2 className="text-sm font-semibold text-foreground truncate">Copiar desde otra fecha</h2>
               <p className="text-[11px] text-muted-foreground tabular-nums truncate">
-                Copy logged meals into {formatHumanDate(targetDate)}
+                Copiar comidas al {formatHumanDate(targetDate)}
               </p>
             </div>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close copy drawer" className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub shrink-0">
+          <button type="button" onClick={onClose} aria-label="Cerrar copia de comidas" className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub shrink-0">
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
@@ -140,11 +140,11 @@ function CopyFromDateContent({ targetDate, onClose }: { targetDate: string; onCl
             <div className="flex items-center justify-between gap-3">
               <label htmlFor="copy-source-date" className="flex items-center gap-2 text-xs font-semibold text-foreground shrink-0">
                 <Calendar className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                <span>Source Date</span>
+                <span>Fecha de origen</span>
               </label>
               <input
                 id="copy-source-date"
-                aria-label="Source date"
+                aria-label="Fecha de origen"
                 type="date"
                 value={sourceDate}
                 onChange={(e) => handleSourceDateChange(e.target.value)}
@@ -171,7 +171,7 @@ function CopyFromDateContent({ targetDate, onClose }: { targetDate: string; onCl
           {entries.length > 0 && (
             <div className="flex items-center justify-between gap-2 px-1 text-xs">
               <span className="text-muted-foreground tabular-nums">
-                <strong className="text-foreground">{selectedEntries.length}</strong> of {entries.length} selected &middot;{' '}
+                <strong className="text-foreground">{selectedEntries.length}</strong> of {entries.length} seleccionados &middot;{' '}
                 <strong className="text-[var(--macro-calories)]">{selectedCalories.toLocaleString()} kcal</strong>
               </span>
               <button
@@ -179,7 +179,7 @@ function CopyFromDateContent({ targetDate, onClose }: { targetDate: string; onCl
                 onClick={handleToggleSelectAll}
                 className="tactile-press text-[11px] font-semibold text-foreground hover:opacity-80 px-2.5 py-1 rounded-full bg-surface-sub border border-border/60"
               >
-                {allSelected ? 'Deselect All' : 'Select All'}
+                {allSelected ? "Quitar selección" : "Seleccionar todo"}
               </button>
             </div>
           )}
@@ -187,11 +187,11 @@ function CopyFromDateContent({ targetDate, onClose }: { targetDate: string; onCl
 
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain py-3 space-y-2">
           {rawEntries === undefined ? (
-            <div className="py-8 text-center text-xs text-muted-foreground">Loading entries...</div>
+            <div className="py-8 text-center text-xs text-muted-foreground">Cargando registros…</div>
           ) : entries.length === 0 ? (
             <div className="rounded-2xl bg-surface-sub/60 border border-border/50 p-6 text-center space-y-1">
-              <p className="text-xs font-semibold text-foreground">No logged entries on {sourceDate}</p>
-              <p className="text-[11px] text-muted-foreground">Pick another past date to preview and copy meals.</p>
+              <p className="text-xs font-semibold text-foreground">No hay registros el {sourceDate}</p>
+              <p className="text-[11px] text-muted-foreground">Elegí otra fecha para ver y copiar comidas.</p>
             </div>
           ) : (
             <ul className="rounded-2xl bg-surface-sub/55 border border-border/60 divide-y divide-border/60 overflow-hidden">
@@ -205,7 +205,7 @@ function CopyFromDateContent({ targetDate, onClose }: { targetDate: string; onCl
                           type="checkbox"
                           checked={!excludedIds.has(entry.id)}
                           onChange={() => handleToggleEntry(entry.id)}
-                          aria-label={`Select ${entry.name}`}
+                          aria-label={`Seleccionar ${entry.name}`}
                           className="w-4 h-4 rounded accent-[var(--macro-calories)] shrink-0 cursor-pointer"
                         />
                         <div className="min-w-0 flex-1">
@@ -247,7 +247,7 @@ function CopyFromDateContent({ targetDate, onClose }: { targetDate: string; onCl
             disabled={isCopying || entries.length === 0}
             className="touch-target tactile-press px-4 py-2 rounded-full bg-surface-sub border border-border hover:bg-card disabled:opacity-45 text-foreground text-xs font-semibold tabular-nums"
           >
-            Copy All ({entries.length})
+            Copiar todo ({entries.length})
           </button>
           <button
             type="button"
@@ -256,7 +256,7 @@ function CopyFromDateContent({ targetDate, onClose }: { targetDate: string; onCl
             className="touch-target tactile-press inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-foreground hover:opacity-90 disabled:opacity-45 text-background text-xs font-semibold shadow-xs tabular-nums"
           >
             <Check className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Copy Selected ({selectedIds.length})</span>
+            <span>Copiar selección ({selectedIds.length})</span>
           </button>
         </div>
       </motion.div>

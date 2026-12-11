@@ -21,6 +21,7 @@ import {
   type CatalogSyncState,
 } from '@/lib/foods/client-catalog';
 import { deduplicateSearchResults } from '@/lib/foods/dedup';
+import { prioritizeArgentineFoods } from '@/lib/foods/argentina-search';
 import {
   computeRecentEntries,
   computeFrequentEntries,
@@ -407,13 +408,11 @@ function FoodSearchContent({
       [...localMergedFoods, ...(onlineSearchEnabled ? onlineResults : [])],
       legacyAliasMap
     );
-    const foodPriority = (food: FoodItem) =>
-      food.source === 'custom_food' || food.source === 'custom_barcode' ? 2 : Number(food.region === 'AR');
-    combinedFoods.sort((a, b) => foodPriority(b) - foodPriority(a));
+    const rankedFoods = prioritizeArgentineFoods(combinedFoods, trimmed);
 
     return [
       ...matchingRecipes.map((recipe) => ({ kind: 'recipe' as const, recipe, ...(lastPortionMap.get(`recipe:${recipe.id}`) ?? {}) })),
-      ...combinedFoods.slice(0, 48).map((food) => ({ kind: 'food' as const, food, ...(lastPortionMap.get(`food:${food.id}`) ?? {}) })),
+      ...rankedFoods.slice(0, 48).map((food) => ({ kind: 'food' as const, food, ...(lastPortionMap.get(`food:${food.id}`) ?? {}) })),
     ];
   }, [
     query, activeTab, frequentEntries, pinnedEntries, recentEntries, cachedFoods,
@@ -503,7 +502,7 @@ function FoodSearchContent({
         !selectedRecipe ? db.foodsCache.put(selectedFood) : Promise.resolve(),
       ]);
       showUndoToast({
-        message: `Logged ${entry.name}`,
+        message: `Se registró ${entry.name}`,
         onUndo: async () => {
           await db.foodLogs.delete(entry.id);
         },
@@ -568,7 +567,7 @@ function FoodSearchContent({
         }
 
         showUndoToast({
-          message: `Logged ${logEntry.name} (${quickAmount} ${quickUnit})`,
+          message: `Se registró ${logEntry.name} (${quickAmount} ${quickUnit})`,
           onUndo: async () => {
             await db.foodLogs.delete(logEntry.id);
             if (isMountedRef.current) setHistoryLogs((prev) => prev.filter((item) => item.id !== logEntry.id));
@@ -618,7 +617,7 @@ function FoodSearchContent({
       const stagedIds = entriesToCommit.map((item) => item.id);
       await db.foodLogs.bulkAdd(entriesToCommit);
       showUndoToast({
-        message: `Logged ${entriesToCommit.length} ${entriesToCommit.length === 1 ? 'item' : 'items'}`,
+        message: `Se registró ${entriesToCommit.length} ${entriesToCommit.length === 1 ? 'item' : 'items'}`,
         onUndo: async () => {
           await db.foodLogs.bulkDelete(stagedIds);
         },
@@ -793,7 +792,7 @@ function FoodSearchContent({
                 value={query}
                 onChange={(e) => handleQueryChange(e.target.value)}
                 autoFocus
-                className="w-full pl-9 pr-8 py-2 text-base sm:text-sm rounded-xl bg-surface-sub border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground/50 transition-shadow"
+                className="w-full min-h-11 pl-9 pr-8 py-2 text-base rounded-xl bg-surface-sub border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground placeholder:text-muted-foreground transition-shadow"
               />
               {query && (
                 <button

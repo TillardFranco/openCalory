@@ -111,9 +111,9 @@ describe('MicronutrientPanel', () => {
 
     // Switch to Extended tab and check zero-target nutrients render cleanly without / 0 or NaN
     fireEvent.click(screen.getByRole('button', { name: /extended/i }));
-    const caffeineBtn = screen.getByRole('button', { name: /caffeine/i });
+    const caffeineBtn = screen.getByRole('button', { name: /Cafeína/i });
     expect(caffeineBtn).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^sugar/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Azúcares\b(?! agregados)/i })).toBeInTheDocument();
     expect(document.body.textContent).not.toContain('NaN');
     expect(document.body.textContent).not.toContain('/ 0 g');
 
@@ -133,9 +133,9 @@ describe('MicronutrientPanel', () => {
     expect(screen.queryByRole('dialog', { name: /top contributors/i })).toBeNull();
 
     // Toggle to 7D Avg and uses weeklyLogs for contributors
-    fireEvent.click(screen.getByRole('button', { name: /7d avg/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Promedio de 7 días/i }));
 
-    fireEvent.click(screen.getByRole('button', { name: /caffeine/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Cafeína/i }));
     const weeklyDialog = screen.getByRole('dialog', { name: /top contributors/i });
     expect(weeklyDialog.textContent).toMatch(/Cold Brew Coffee/);
     expect(weeklyDialog.textContent).toMatch(/210/);
@@ -150,12 +150,12 @@ describe('MicronutrientPanel', () => {
     );
 
     // Toggle should not render when weeklyMicros is omitted
-    expect(screen.queryByRole('button', { name: /7d avg/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Promedio de 7 días/i })).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: /extended/i }));
     fireEvent.click(screen.getByRole('button', { name: /alcohol/i }));
     const dialog = screen.getByRole('dialog', { name: /top contributors/i });
-    expect(dialog.textContent).toMatch(/no logged foods contributed/i);
+    expect(dialog.textContent).toMatch(/no hay aportes registrados/i);
   });
 });
 
@@ -214,7 +214,7 @@ describe('HabitsAnalyticsGrid', () => {
     expect(onSelectDate).toHaveBeenCalledWith('2026-11-18');
 
     // Streak (last 4 days logged: 17..20 -> 4 day streak) & 30-day consistency (6/30 = 20%)
-    expect(screen.getByText(/4 day streak/i)).toBeInTheDocument();
+    expect(screen.getByText(/4 días seguidos/i)).toBeInTheDocument();
     expect(screen.getByText(/20%/i)).toBeInTheDocument();
 
     // Shading intensities inside the 30-day heatmap

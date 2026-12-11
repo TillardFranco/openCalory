@@ -118,7 +118,7 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
     expect(screen.queryByTestId('unlocked-app')).not.toBeInTheDocument();
 
     const bypassBtn = screen.getByRole('button', {
-      name: /continue in local-only mode/i,
+      name: /Continuar en modo solo local/i,
     });
     expect(bypassBtn).toBeInTheDocument();
 
@@ -138,17 +138,17 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
     expect(useLoggerStore.getState().syncAuthLocked).toBe(false);
 
     // QuickActionDock hides AI Meal Scan while keeping Barcode, Quick Search, Quick Add
-    expect(screen.queryByRole('button', { name: /ai meal scan/i })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /barcode scan/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /quick search/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Escanear comida con IA/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Escanear código de barras/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Buscar alimentos/i })).toBeInTheDocument();
 
     // CommandPalette hides AI Meal Photo Scan & AI Meal Ideas
     act(() => {
       useLoggerStore.getState().setCommandPaletteOpen(true);
     });
-    expect(screen.queryByText(/ai meal photo scan/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/ai meal ideas/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/search food database/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Escanear comida con IA/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Ideas de comidas con IA/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Buscar alimentos$/i })).toBeInTheDocument();
   });
 
   it('skips /api/auth/sync-session on boot when serverLocalOnly is provided via RuntimeConfigProvider', async () => {
@@ -167,7 +167,7 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(650);
     });
-    expect(screen.getByText(/local-only mode/i)).toBeInTheDocument();
+    expect(screen.getByText(/Modo solo local/i)).toBeInTheDocument();
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(800);
@@ -189,7 +189,7 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
         <div data-testid="hydrated-local-app">Hydrated Ready</div>
       </AppBootGate>
     );
-    expect(serverHtml).toContain('Checking Cloud Sync...');
+    expect(serverHtml).toContain('Verificando la sincronización…');
 
     // 2. Client has in-app Local-Only enabled in localStorage on reload
     setUserLocalOnly(true);
@@ -248,13 +248,13 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
 
     render(<LocalOnlyCard />);
 
-    expect(screen.getByText(/change .* at any time/i)).toBeInTheDocument();
-    const localToggle = screen.getByRole('switch', { name: /local-only mode/i });
+    expect(screen.getByText(/podés cambiar estas opciones cuando quieras/i)).toBeInTheDocument();
+    const localToggle = screen.getByRole('switch', { name: /Modo solo local/i });
     expect(localToggle).toHaveAttribute('aria-checked', 'true');
 
     // Online food search sub-toggle is visible while Local-Only is active
     const onlineToggle = screen.getByRole('switch', {
-      name: /online food/i,
+      name: /permitir la búsqueda de alimentos y códigos en línea/i,
     });
     expect(onlineToggle).toHaveAttribute('aria-checked', 'false');
 
@@ -323,7 +323,7 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
     expect(getSyncCalls()).toHaveLength(0);
 
     // Toggle Local-Only OFF while unauthenticated
-    fireEvent.click(screen.getByRole('switch', { name: /local-only mode/i }));
+    fireEvent.click(screen.getByRole('switch', { name: /Modo solo local/i }));
 
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalledWith(
@@ -377,8 +377,8 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
 
     render(<OnboardingWizard open onClose={vi.fn()} />);
 
-    const localBtn = screen.getByRole('button', { name: /local-only mode/i });
-    const standardBtn = screen.getByRole('button', { name: /standard mode/i });
+    const localBtn = screen.getByRole('button', { name: /Modo solo local/i });
+    const standardBtn = screen.getByRole('button', { name: /Modo estándar/i });
     expect(localBtn).toHaveAttribute('aria-pressed', 'true');
     expect(standardBtn).toHaveAttribute('aria-pressed', 'false');
 
@@ -400,10 +400,10 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
 
     expect(screen.getByTestId('local-only-server-badge')).toBeInTheDocument();
     expect(
-      screen.queryByRole('switch', { name: /local-only mode/i })
+      screen.queryByRole('switch', { name: /Modo solo local/i })
     ).not.toBeInTheDocument();
     // Online food search sub-toggle still works in server-locked Local-Only mode
-    expect(screen.getByRole('switch', { name: /online food/i })).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: /permitir la búsqueda de alimentos y códigos en línea/i })).toBeInTheDocument();
   });
 
   it('FoodSearchDrawer skips online search when Local-Only blocks it and resumes when allowOnlineFoodSearch is enabled', async () => {
@@ -492,7 +492,7 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
       <CustomFoodModal open onClose={vi.fn()} onSaved={vi.fn()} />
     );
     expect(
-      screen.queryByRole('button', { name: /scan nutrition label/i })
+      screen.queryByRole('button', { name: /Escanear tabla nutricional/i })
     ).not.toBeInTheDocument();
     expect(screen.queryByTestId('ocr-file-input')).not.toBeInTheDocument();
     unmount();
@@ -506,7 +506,7 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
       />
     );
     expect(
-      screen.queryByRole('button', { name: /scan nutrition label/i })
+      screen.queryByRole('button', { name: /Escanear tabla nutricional/i })
     ).not.toBeInTheDocument();
     expect(screen.queryByTestId('ocr-file-input')).not.toBeInTheDocument();
   });
@@ -529,10 +529,10 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
 
     expect(screen.getByTestId('local-only-card')).toBeInTheDocument();
     expect(
-      screen.queryByRole('heading', { name: /cloud sync & storage/i })
+      screen.queryByRole('heading', { name: /Sincronización y almacenamiento/i })
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole('heading', { name: /ai meal & label scanning/i })
+      screen.queryByRole('heading', { name: /Escaneo de comidas y etiquetas con IA/i })
     ).not.toBeInTheDocument();
     expect(
       screen.queryByRole('heading', { name: /apple health/i })

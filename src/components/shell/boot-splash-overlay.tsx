@@ -45,7 +45,7 @@ export function BootSplashOverlay({
       role={isLocked ? "dialog" : "status"}
       aria-modal={isLocked ? "true" : undefined}
       aria-live={isLocked ? undefined : "polite"}
-      aria-label={isLocked ? "Cloud Sync Access Required" : statusLabel}
+      aria-label={isLocked ? "Se requiere acceso a la sincronización" : statusLabel}
       data-testid="boot-splash-overlay"
       data-boot-mode={mode}
       className={`fixed inset-0 z-[90] flex flex-col items-center justify-center px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] bg-background overflow-y-auto ${
@@ -178,10 +178,10 @@ export function BootSplashOverlay({
               </div>
               <div className="min-w-0">
                 <h1 className="text-sm font-bold text-foreground tracking-tight">
-                  Cloud Sync Passphrase Required
+                  Se requiere la contraseña de sincronización
                 </h1>
                 <p className="text-[11px] text-muted-foreground">
-                  Verify access to load your nutrition workspace
+                  Verificá tu acceso para cargar tus datos de nutrición.
                 </p>
               </div>
             </div>
@@ -196,10 +196,10 @@ export function BootSplashOverlay({
                   className="touch-target tactile-press w-full py-2.5 px-4 rounded-full liquid-pill-glass text-xs font-semibold text-foreground hover:bg-surface-sub/80 flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <HardDrive className="w-3.5 h-3.5 text-foreground/80 shrink-0" aria-hidden="true" />
-                  <span>Continue in Local-Only Mode</span>
+                  <span>Continuar en modo solo local</span>
                 </button>
                 <p className="text-[11px] leading-relaxed text-center text-muted-foreground">
-                  Stores everything on this device with Cloud Sync &amp; AI hidden. Server endpoints stay locked behind the passphrase. You can change this anytime in Settings.
+                  Tus datos se guardan en este dispositivo. Podés habilitar la sincronización y la IA desde Ajustes.
                 </p>
               </div>
             )}

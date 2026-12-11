@@ -33,13 +33,13 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
     const lbButton = screen.getByRole('button', { name: /lb/i });
     fireEvent.click(lbButton);
 
-    const weightInput = screen.getByLabelText(/weight/i) as HTMLInputElement;
+    const weightInput = screen.getByLabelText(/peso/i) as HTMLInputElement;
     fireEvent.change(weightInput, { target: { value: '168.65' } });
 
-    const noteInput = screen.getByLabelText(/note/i);
+    const noteInput = screen.getByLabelText(/Nota/i);
     fireEvent.change(noteInput, { target: { value: 'Morning weigh-in' } });
 
-    const submitBtn = screen.getByRole('button', { name: /save weigh-in/i });
+    const submitBtn = screen.getByRole('button', { name: /Guardar registro de peso/i });
     fireEvent.click(submitBtn);
 
     await waitFor(async () => {
@@ -83,14 +83,14 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
       />
     );
 
-    const weightInput = screen.getByLabelText(/weight/i) as HTMLInputElement;
+    const weightInput = screen.getByLabelText(/peso/i) as HTMLInputElement;
     expect(weightInput.value).toBe('75');
 
     const plusHalfBtn = screen.getByRole('button', { name: '+0.5' });
     fireEvent.click(plusHalfBtn);
     expect(weightInput.value).toBe('75.5');
 
-    const submitBtn = screen.getByRole('button', { name: /update weigh-in/i });
+    const submitBtn = screen.getByRole('button', { name: /Actualizar registro de peso/i });
     fireEvent.click(submitBtn);
 
     await waitFor(async () => {
@@ -117,13 +117,13 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
       />
     );
 
-    const weightInput = screen.getByLabelText(/weight/i) as HTMLInputElement;
+    const weightInput = screen.getByLabelText(/peso/i) as HTMLInputElement;
     fireEvent.change(weightInput, { target: { value: '75.8' } });
 
     const dateInput = screen.getByLabelText(/^date$/i) as HTMLInputElement;
     fireEvent.change(dateInput, { target: { value: '2026-11-18' } });
 
-    fireEvent.click(screen.getByRole('button', { name: /save weigh-in/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Guardar registro de peso/i }));
 
     await waitFor(async () => {
       const all = await db.weightLogs.toArray();
@@ -145,9 +145,9 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
       />
     );
 
-    const editWeightInput = screen.getByLabelText(/weight/i) as HTMLInputElement;
+    const editWeightInput = screen.getByLabelText(/peso/i) as HTMLInputElement;
     fireEvent.change(editWeightInput, { target: { value: '75.9' } });
-    fireEvent.click(screen.getByRole('button', { name: /update weigh-in/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Actualizar registro de peso/i }));
 
     await waitFor(async () => {
       const updated = await db.weightLogs.get(saved.id);
@@ -210,20 +210,20 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
       render(<AppleHealthShortcutCard />);
 
       await waitFor(() => {
-        expect(screen.getByText(/apple health ios shortcut/i)).toBeInTheDocument();
-        expect(screen.getByText(/^awaiting shortcut setup$/i)).toBeInTheDocument();
+        expect(screen.getByText(/Atajo de iOS para Salud de Apple/i)).toBeInTheDocument();
+        expect(screen.getByText(/^Falta configurar el atajo$/i)).toBeInTheDocument();
         expect(
           screen.getAllByText(/\/api\/weight\/latest\?tz=America\/New_York/i).length
         ).toBeGreaterThan(0);
         expect(screen.queryByText(/Asia\/Manila/i)).not.toBeInTheDocument();
         expect(screen.getByText(/backfilled/i)).toBeInTheDocument();
         expect(screen.getAllByText(/168\.65/).length).toBeGreaterThan(0);
-        expect(screen.getByText(/5-step ios personal automation guide/i)).toBeInTheDocument();
+        expect(screen.getByText(/Automatización personal en iOS en cinco pasos/i)).toBeInTheDocument();
         expect(screen.getAllByText(/opencalory-last-weight-id\.txt/i).length).toBeGreaterThan(0);
-        expect(screen.getByText(/automate daily sync/i)).toBeInTheDocument();
+        expect(screen.getByText(/automatizar la sincronización diaria/i)).toBeInTheDocument();
       });
 
-      // Switch to Import from Apple Health tab and verify POST /api/weight/import guide
+      // Switch to Import from Apple Health tab and verify POST /api/peso/import guide
       const importTab = screen.getByRole('tab', { name: /import/i });
       fireEvent.click(importTab);
 
@@ -236,12 +236,12 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
       });
 
       fireEvent.click(
-        screen.getByRole('button', { name: /refresh shortcut api status/i })
+        screen.getByRole('button', { name: /Actualizar el estado de la API del atajo/i })
       );
 
       await waitFor(() => {
         expect(screen.getByText(/^connected$/i)).toBeInTheDocument();
-        expect(screen.getByText(/last shortcut sync/i)).toBeInTheDocument();
+        expect(screen.getByText(/Última sincronización del atajo/i)).toBeInTheDocument();
       });
     } finally {
       resolvedOptionsSpy.mockRestore();

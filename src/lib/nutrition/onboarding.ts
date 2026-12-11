@@ -15,43 +15,43 @@ export interface OnboardingActivityPreset { value: number; title: string; subtit
 
 export const ONBOARDING_GOALS: readonly OnboardingGoalOption[] = [
   {
-    id: 'lose', title: 'Lose weight', subtitle: 'Steady progress without feeling deprived', defaultDeltaKcal: -250,
+    id: 'lose', title: "Bajar de peso", subtitle: "Avanzá a un ritmo sostenible", defaultDeltaKcal: -250,
     paces: [
-      { id: 'easy-cut', deltaKcal: -250, label: 'Easy & gentle', badge: '−250 kcal/day', description: 'Barely notice the change — about 0.25 kg (0.5 lb) per week' },
-      { id: 'steady-cut', deltaKcal: -500, label: 'Steady progress', badge: '−500 kcal/day', description: 'A classic sustainable pace — about 0.5 kg (1 lb) per week' },
+      { id: 'easy-cut', deltaKcal: -250, label: "Ritmo gradual", badge: "−250 kcal/día", description: "Aproximadamente 0,25 kg (0,5 lb) por semana" },
+      { id: 'steady-cut', deltaKcal: -500, label: "Ritmo moderado", badge: "−500 kcal/día", description: "Aproximadamente 0,5 kg (1 lb) por semana" },
     ],
   },
   {
-    id: 'maintain', title: 'Maintain & feel great', subtitle: 'Stay energized and keep your weight steady', defaultDeltaKcal: 0,
-    paces: [{ id: 'maintain', deltaKcal: 0, label: 'Stay balanced', badge: '0 kcal/day', description: 'Matched to your everyday energy needs' }],
+    id: 'maintain', title: "Mantener el peso", subtitle: "Buscá un equilibrio para tu rutina diaria", defaultDeltaKcal: 0,
+    paces: [{ id: 'maintain', deltaKcal: 0, label: "Mantener el equilibrio", badge: "0 kcal/día", description: "Ajustado a tus necesidades diarias de energía" }],
   },
   {
-    id: 'gain', title: 'Build muscle', subtitle: 'Fuel strength, recovery, and gradual gains', defaultDeltaKcal: 200,
+    id: 'gain', title: "Ganar masa muscular", subtitle: "Energía para fuerza, recuperación y progreso gradual", defaultDeltaKcal: 200,
     paces: [
-      { id: 'lean-gain', deltaKcal: 200, label: 'Gradual build', badge: '+200 kcal/day', description: 'Gentle extra fuel for strength and energy' },
-      { id: 'steady-gain', deltaKcal: 350, label: 'Steady build', badge: '+350 kcal/day', description: 'Extra daily fuel for regular workouts or a fast metabolism' },
+      { id: 'lean-gain', deltaKcal: 200, label: "Aumento gradual", badge: "+200 kcal/día", description: "Un aumento moderado de energía para entrenar." },
+      { id: 'steady-gain', deltaKcal: 350, label: "Aumento moderado", badge: "+350 kcal/día", description: "Más energía al día para entrenar con frecuencia." },
     ],
   },
 ] as const;
 
 export const ONBOARDING_ACTIVITY_PRESETS: readonly OnboardingActivityPreset[] = [
-  { value: 1.2, title: 'Mostly desk-based', subtitle: 'Sitting most of the day, light walking around home or office' },
-  { value: 1.375, title: 'Lightly active', subtitle: 'Daily walks, light chores, or 1–2 casual workouts a week' },
-  { value: 1.55, title: 'Active', subtitle: 'On your feet often or 3–5 workouts a week' },
-  { value: 1.725, title: 'Very active', subtitle: 'Physical job, daily sports, or intense regular training' },
+  { value: 1.2, title: "Principalmente sedentario", subtitle: "Pasás la mayor parte del día sentado y caminás poco." },
+  { value: 1.375, title: "Actividad leve", subtitle: "Caminatas, tareas livianas o 1 a 2 entrenamientos por semana." },
+  { value: 1.55, title: "Actividad moderada", subtitle: "Pasás mucho tiempo de pie o entrenás 3 a 5 veces por semana." },
+  { value: 1.725, title: "Actividad intensa", subtitle: "Trabajo físico, deporte diario o entrenamiento intenso regular." },
 ] as const;
 
 export const ONBOARDING_DIETARY_PRESETS = [
-  { id: 'balanced', label: 'Balanced' }, { id: 'high_protein', label: 'High protein' },
-  { id: 'vegetarian', label: 'Vegetarian' }, { id: 'vegan', label: 'Vegan' },
-  { id: 'pescatarian', label: 'Pescatarian' }, { id: 'low_carb', label: 'Lower carb' },
-  { id: 'halal', label: 'Halal' }, { id: 'gluten_free', label: 'Gluten-free' },
+  { id: 'balanced', label: "Equilibrada" }, { id: 'high_protein', label: "Rica en proteínas" },
+  { id: 'vegetarian', label: "Vegetariana" }, { id: 'vegan', label: "Vegana" },
+  { id: 'pescatarian', label: "Pescetariana" }, { id: 'low_carb', label: "Baja en carbohidratos" },
+  { id: 'halal', label: 'Halal' }, { id: 'gluten_free', label: "Sin gluten" },
 ] as const;
 
 export const ONBOARDING_ALLERGY_PRESETS = [
-  { id: 'dairy', label: 'Dairy' }, { id: 'eggs', label: 'Eggs' }, { id: 'peanuts', label: 'Peanuts' },
-  { id: 'tree_nuts', label: 'Tree nuts' }, { id: 'soy', label: 'Soy' }, { id: 'shellfish', label: 'Shellfish' },
-  { id: 'wheat_gluten', label: 'Wheat / Gluten' },
+  { id: 'dairy', label: "Lácteos" }, { id: 'eggs', label: "Huevos" }, { id: 'peanuts', label: "Maní" },
+  { id: 'tree_nuts', label: "Frutos secos" }, { id: 'soy', label: "Soja" }, { id: 'shellfish', label: "Mariscos" },
+  { id: 'wheat_gluten', label: "Trigo o gluten" },
 ] as const;
 
 export interface OnboardingDraft {

@@ -783,25 +783,25 @@ describe('Central Database (Turso / libSQL) & Hybrid Dexie Sync', () => {
         )
       );
 
-      const inputs = await screen.findAllByPlaceholderText(/enter sync passphrase/i);
+      const inputs = await screen.findAllByPlaceholderText(/Ingresá la contraseña de sincronización/i);
       expect(inputs.length).toBeGreaterThan(0);
 
       // Submit invalid passphrase first
       fireEvent.change(inputs[0], { target: { value: 'wrong' } });
-      fireEvent.click(screen.getAllByRole('button', { name: /^unlock$/i })[0]);
+      fireEvent.click(screen.getAllByRole('button', { name: /^Desbloquear$/i })[0]);
       await waitFor(() => {
         expect(screen.getByText(/invalid passphrase/i)).toBeInTheDocument();
       });
 
       // Submit valid passphrase
       fireEvent.change(inputs[0], { target: { value: 'secret-passphrase' } });
-      fireEvent.click(screen.getAllByRole('button', { name: /^unlock$/i })[0]);
+      fireEvent.click(screen.getAllByRole('button', { name: /^Desbloquear$/i })[0]);
 
       await waitFor(() => {
         expect(useLoggerStore.getState().syncAuthLocked).toBe(false);
-        expect(screen.queryByPlaceholderText(/enter sync passphrase/i)).not.toBeInTheDocument();
+        expect(screen.queryByPlaceholderText(/Ingresá la contraseña de sincronización/i)).not.toBeInTheDocument();
         expect(screen.getByText(/Local SQLite \(Test Memory\)/i)).toBeInTheDocument();
-        expect(screen.getByText(/Not configured/i)).toBeInTheDocument();
+        expect(screen.getByText(/Sin configurar/i)).toBeInTheDocument();
       });
     });
 
@@ -904,7 +904,7 @@ describe('Central Database (Turso / libSQL) & Hybrid Dexie Sync', () => {
         )
       );
 
-      const inputs = await screen.findAllByPlaceholderText(/enter sync passphrase/i);
+      const inputs = await screen.findAllByPlaceholderText(/Ingresá la contraseña de sincronización/i);
       expect(inputs).toHaveLength(2);
       await waitFor(() => {
         expect(screen.queryByText(/Syncing\.\.\.|Checking\.\.\./i)).not.toBeInTheDocument();
@@ -912,14 +912,14 @@ describe('Central Database (Turso / libSQL) & Hybrid Dexie Sync', () => {
 
       // Unlock using the SECOND unlock card (AiHealthStatusCard)
       fireEvent.change(inputs[1], { target: { value: 'secret-passphrase' } });
-      fireEvent.click(screen.getAllByRole('button', { name: /^unlock$/i })[1]);
+      fireEvent.click(screen.getAllByRole('button', { name: /^Desbloquear$/i })[1]);
 
       await waitFor(() => {
         expect(useLoggerStore.getState().syncAuthLocked).toBe(false);
-        expect(screen.queryByPlaceholderText(/enter sync passphrase/i)).not.toBeInTheDocument();
+        expect(screen.queryByPlaceholderText(/Ingresá la contraseña de sincronización/i)).not.toBeInTheDocument();
         expect(screen.queryByText(/Syncing\.\.\.|Checking\.\.\./i)).not.toBeInTheDocument();
         expect(screen.getByText(/Local SQLite \(Test Memory\)/i)).toBeInTheDocument();
-        expect(screen.getByText(/Not configured/i)).toBeInTheDocument();
+        expect(screen.getByText(/Sin configurar/i)).toBeInTheDocument();
       });
 
       // When syncAuthLocked flips back to true, neither card shows stale status details
@@ -927,8 +927,8 @@ describe('Central Database (Turso / libSQL) & Hybrid Dexie Sync', () => {
         useLoggerStore.getState().setSyncAuthLocked(true);
       });
       expect(screen.queryByText(/Local SQLite \(Test Memory\)/i)).not.toBeInTheDocument();
-      expect(screen.queryByText(/Not configured/i)).not.toBeInTheDocument();
-      expect(screen.getAllByPlaceholderText(/enter sync passphrase/i)).toHaveLength(2);
+      expect(screen.queryByText(/Sin configurar/i)).not.toBeInTheDocument();
+      expect(screen.getAllByPlaceholderText(/Ingresá la contraseña de sincronización/i)).toHaveLength(2);
     });
 
     it('persists PENDING_REPLACE_SYNC_KEY when importBackupJson(replace) hits 401 or network error and upgrades reconnect sync to mode: replace', async () => {

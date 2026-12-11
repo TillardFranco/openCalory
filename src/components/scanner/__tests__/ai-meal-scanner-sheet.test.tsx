@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor, cleanup, act } from '@testing-library/react';
+import { render, screen, within, fireEvent, waitFor, cleanup, act } from '@testing-library/react';
 import { useLoggerStore, type AiDraftItem } from '@/stores/logger-store';
 import { db } from '@/lib/db/opencalory-db';
 import { AiMealScannerSheet, tryDeterministicRefine } from '../ai-meal-scanner-sheet';
@@ -56,7 +56,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     expect(await db.foodLogs.count()).toBe(0); // never auto-logged
 
     // Click Confirm & Log
-    fireEvent.click(screen.getByRole('button', { name: /confirm & log/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Confirmar y registrar/i }));
     await waitFor(async () => expect(await db.foodLogs.count()).toBe(1));
     const entries = await db.foodLogs.toArray();
     expect(entries[0].amount).toBe(150);
@@ -143,13 +143,13 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     render(<AiMealScannerSheet open date="2026-11-14" mealSlot="lunch" onClose={() => {}} />);
 
     // Click Verify / Swap button on the row
-    fireEvent.click(screen.getByRole('button', { name: /verify \/ swap/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Verificar o reemplazar/i }));
 
     // Modal opens
-    expect(screen.getByRole('dialog', { name: /verify or swap food/i })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: /Verificar o reemplazar alimento/i })).toBeInTheDocument();
 
     // Search for cached protein shake
-    const searchInput = screen.getByPlaceholderText(/search staples, usda, or saved foods/i);
+    const searchInput = screen.getByPlaceholderText(/buscá en el catálogo o entre tus alimentos/i);
     fireEvent.change(searchInput, { target: { value: 'Protein Shake' } });
 
     // Wait for search results
@@ -162,7 +162,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     // Modal closes
     await waitFor(() => {
-      expect(screen.queryByRole('dialog', { name: /verify or swap food/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole('dialog', { name: /Verificar o reemplazar alimento/i })).not.toBeInTheDocument();
     });
 
     // Current grams (150g) must be preserved!
@@ -171,7 +171,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     expect(screen.getByTestId('hitl-total-calories')).toHaveTextContent('540');
     expect(screen.getByText('Custom Protein Shake')).toBeInTheDocument();
     // Badge shows verified source
-    expect(screen.getByText(/verified/i)).toBeInTheDocument();
+    expect(screen.getByText(/Verificado/i)).toBeInTheDocument();
   });
 
   // 4. Add missing ingredient and delete item
@@ -211,18 +211,18 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     expect(screen.getByTestId('hitl-total-calories')).toHaveTextContent('35');
 
     // Add missing ingredient
-    fireEvent.click(screen.getByRole('button', { name: /add missing ingredient/i }));
-    expect(screen.getByRole('dialog', { name: /verify or swap food|add ingredient/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Agregar ingrediente faltante/i }));
+    expect(screen.getByRole('dialog', { name: /verificar o reemplazar alimento|agregar ingrediente/i })).toBeInTheDocument();
 
     // Type manual ingredient if not searching, or select food
-    const nameInput = screen.getByPlaceholderText(/ingredient name/i);
+    const nameInput = screen.getByPlaceholderText(/Nombre del ingrediente/i);
     const gramsInput = screen.getByPlaceholderText(/grams/i);
-    const calInput = screen.getByPlaceholderText(/calories per 100g/i);
+    const calInput = screen.getByPlaceholderText(/Calorías por 100 g/i);
     fireEvent.change(nameInput, { target: { value: 'Olive Oil' } });
     fireEvent.change(gramsInput, { target: { value: '10' } });
     fireEvent.change(calInput, { target: { value: '884' } });
 
-    fireEvent.click(screen.getByRole('button', { name: /add to meal/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Agregar a la comida/i }));
 
     // Olive oil added: 10g of 884 kcal/100g = 88.4 kcal + 35 = 123 kcal
     await waitFor(() => {
@@ -282,19 +282,19 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     render(<AiMealScannerSheet open date="2026-11-14" mealSlot="dinner" onClose={() => {}} />);
 
     // Stage 1: Image Intake only (no context prompt or Analyze button yet)
-    expect(screen.getByText(/ai meal scanner/i)).toBeInTheDocument();
+    expect(screen.getByText(/Escanear comida con IA/i)).toBeInTheDocument();
     expect(screen.queryByPlaceholderText(/cooking oil, sauces, prep style/i)).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /analyze meal/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Analizar comida/i })).not.toBeInTheDocument();
 
     // Upload an image file
     const file = new File(['fake-image'], 'meal.jpg', { type: 'image/jpeg' });
-    const fileInput = screen.getByLabelText(/upload meal photo|take photo/i, { selector: 'input' });
+    const fileInput = screen.getByLabelText(/subir foto de la comida|captura con cámara/i, { selector: 'input' });
     fireEvent.change(fileInput, { target: { files: [file] } });
 
     // Wait for Stage 2 Pre-Scan HITL transition with image preview and context prompt
     await waitFor(() => {
-      expect(screen.getByAltText(/meal preview/i)).toBeInTheDocument();
-      expect(screen.getByText(/what's in this meal\?/i)).toBeInTheDocument();
+      expect(screen.getByAltText(/Vista previa de la comida/i)).toBeInTheDocument();
+      expect(screen.getByText(/¿Qué tiene esta comida\?/i)).toBeInTheDocument();
     });
 
     // Type what's in the meal (HITL before vision scan)
@@ -305,7 +305,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
 
     // Click Analyze Meal
-    const analyzeBtn = screen.getByRole('button', { name: /analyze meal/i });
+    const analyzeBtn = screen.getByRole('button', { name: /Analizar comida/i });
     expect(analyzeBtn).not.toBeDisabled();
     fireEvent.click(analyzeBtn);
 
@@ -358,17 +358,17 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     // Intake photo first
     const file = new File(['fake-image'], 'meal.jpg', { type: 'image/jpeg' });
-    const fileInput = screen.getByLabelText(/upload meal photo|take photo/i, { selector: 'input' });
+    const fileInput = screen.getByLabelText(/subir foto de la comida|captura con cámara/i, { selector: 'input' });
     fireEvent.change(fileInput, { target: { files: [file] } });
 
     await waitFor(() => {
-      expect(screen.getByAltText(/meal preview/i)).toBeInTheDocument();
+      expect(screen.getByAltText(/Vista previa de la comida/i)).toBeInTheDocument();
     });
 
     const promptTextarea = screen.getByPlaceholderText(/cooking oil, sauces, prep style/i);
     fireEvent.change(promptTextarea, { target: { value: 'Keep my prompt intact' } });
 
-    fireEvent.click(screen.getByRole('button', { name: /analyze meal/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Analizar comida/i }));
 
     // Error banner appears
     await waitFor(() => {
@@ -376,13 +376,13 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     });
 
     // Image and prompt are preserved
-    expect(screen.getByAltText(/meal preview/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/Vista previa de la comida/i)).toBeInTheDocument();
     expect(promptTextarea).toHaveValue('Keep my prompt intact');
 
     // Can return back to Stage 1 photo intake via back button
-    fireEvent.click(screen.getByRole('button', { name: /back to photo upload/i }));
-    expect(screen.queryByAltText(/meal preview/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/take photo or upload image/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Volver a la carga de fotos/i }));
+    expect(screen.queryByAltText(/Vista previa de la comida/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Sacá una foto o subí una imagen/i)).toBeInTheDocument();
   });
 
   // 7. Conversational "Refine with AI" success and error handling
@@ -431,7 +431,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     render(<AiMealScannerSheet open date="2026-11-14" mealSlot="dinner" onClose={() => {}} />);
 
-    const refineInput = screen.getByPlaceholderText(/e\.g\., remove the cheese, make the chicken 200g/i);
+    const refineInput = screen.getByPlaceholderText(/sacá el queso o cambiá el pollo a 200 g/i);
     const refineBtn = screen.getByRole('button', { name: /refine/i });
 
     // First test successful refine
@@ -469,7 +469,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     // Open sheet via quick action dock
     fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
-    const aiScanAction = screen.getByRole('button', { name: /ai meal scan/i });
+    const aiScanAction = within(screen.getByTestId('quick-action-dock')).getByRole('button', { name: /Escanear comida con IA/i });
     fireEvent.click(aiScanAction);
 
     expect(await screen.findByTestId('ai-meal-scanner-sheet')).toBeInTheDocument();
@@ -499,14 +499,14 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     render(<AiMealScannerSheet open date="2026-11-14" mealSlot="lunch" onClose={handleClose} />);
 
     // Open swap modal
-    fireEvent.click(screen.getByRole('button', { name: /verify \/ swap/i }));
-    expect(screen.getByRole('dialog', { name: /verify or swap food/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Verificar o reemplazar/i }));
+    expect(screen.getByRole('dialog', { name: /Verificar o reemplazar alimento/i })).toBeInTheDocument();
 
     // Press Escape
     fireEvent.keyDown(window, { key: 'Escape' });
 
     // Swap modal must be closed
-    expect(screen.queryByRole('dialog', { name: /verify or swap food/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: /Verificar o reemplazar alimento/i })).not.toBeInTheDocument();
 
     // Parent sheet must still be open and handleClose NOT called
     expect(handleClose).not.toHaveBeenCalled();
@@ -535,7 +535,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     );
 
     // Confirm and log
-    fireEvent.click(screen.getByRole('button', { name: /confirm & log/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Confirmar y registrar/i }));
     await waitFor(async () => expect(await db.foodLogs.count()).toBe(1));
     expect(handleClose).toHaveBeenCalled();
 
@@ -544,8 +544,8 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     rerender(<AiMealScannerSheet open={true} date="2026-11-14" mealSlot="dinner" onClose={handleClose} />);
 
     // Should be back to Stage 1 with clean state (no leftover image preview, back on upload screen)
-    expect(screen.queryByAltText(/meal preview/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/take photo or upload image/i)).toBeInTheDocument();
+    expect(screen.queryByAltText(/Vista previa de la comida/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Sacá una foto o subí una imagen/i)).toBeInTheDocument();
     expect(screen.queryByPlaceholderText(/cooking oil, sauces, prep style/i)).not.toBeInTheDocument();
   });
 
@@ -586,7 +586,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     expect(screen.getByTestId('hitl-total-calories')).toHaveTextContent('200');
 
     // Refine to 250g
-    const refineInput = screen.getByPlaceholderText(/e\.g\., remove the cheese, make the chicken 200g/i);
+    const refineInput = screen.getByPlaceholderText(/sacá el queso o cambiá el pollo a 200 g/i);
     fireEvent.change(refineInput, { target: { value: 'Make it 250 grams' } });
     fireEvent.click(screen.getByRole('button', { name: /refine/i }));
 
@@ -636,13 +636,13 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     expect(screen.getByTestId('hitl-total-fiber')).toHaveTextContent('2.5g');
 
     // Expand Estimated Micronutrients (12)
-    fireEvent.click(screen.getByRole('button', { name: /estimated micronutrients/i }));
+    fireEvent.click(screen.getByRole('button', { name: /micronutrientes estimados/i }));
     const microsGrid = screen.getByTestId('hitl-micronutrients-grid');
-    expect(microsGrid).toHaveTextContent('Sodium');
+    expect(microsGrid).toHaveTextContent("Sodio");
     expect(microsGrid).toHaveTextContent('120mg');
-    expect(microsGrid).toHaveTextContent('Potassium');
+    expect(microsGrid).toHaveTextContent("Potasio");
     expect(microsGrid).toHaveTextContent('450mg');
-    expect(microsGrid).toHaveTextContent('Folate');
+    expect(microsGrid).toHaveTextContent("Folato");
     expect(microsGrid).toHaveTextContent('95mcg');
 
     // Scale to 2x (200g) -> values double live
@@ -653,7 +653,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     expect(microsGrid).toHaveTextContent('190mcg');
 
     // Confirm & Log persists scaled fiber and all 12 micronutrients
-    fireEvent.click(screen.getByRole('button', { name: /confirm & log/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Confirmar y registrar/i }));
     await waitFor(async () => expect(await db.foodLogs.count()).toBe(1));
     const entries = await db.foodLogs.toArray();
     expect(entries[0].nutritionSnapshot.fiber).toBe(5);
@@ -768,22 +768,22 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     // Photo mode has separate Take Photo (with capture="environment") and Upload Photo (without capture) inputs
     const cameraInput = screen.getByTestId('meal-camera-input');
-    const galleryInput = screen.getByLabelText(/upload meal photo/i, { selector: 'input' });
+    const galleryInput = screen.getByLabelText(/Subir foto de la comida/i, { selector: 'input' });
     expect(cameraInput).toHaveAttribute('capture', 'environment');
     expect(galleryInput).not.toHaveAttribute('capture');
 
     // Switch to "Describe Meal" tab
-    const describeTab = screen.getByRole('tab', { name: /describe meal/i });
+    const describeTab = screen.getByRole('tab', { name: /Describir comida/i });
     fireEvent.click(describeTab);
     expect(describeTab).toHaveAttribute('aria-selected', 'true');
 
     // Type meal description and click Analyze Meal
-    const descInput = screen.getByPlaceholderText(/2 boiled eggs, 150g white rice/i);
+    const descInput = screen.getByPlaceholderText(/milanesa al horno con puré de papa/i);
     fireEvent.change(descInput, {
       target: { value: '2 boiled eggs, 150g white rice, and 1 cup black coffee' },
     });
 
-    const analyzeBtn = screen.getByRole('button', { name: /analyze meal/i });
+    const analyzeBtn = screen.getByRole('button', { name: /Analizar comida/i });
     expect(analyzeBtn).not.toBeDisabled();
     fireEvent.click(analyzeBtn);
 
@@ -808,27 +808,27 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     expect(scanCallBody.contextPrompt).toBe('2 boiled eggs, 150g white rice, and 1 cup black coffee');
 
     // Expand collapsible nutrients breakdown and verify extended nutrients are displayed
-    fireEvent.click(screen.getByRole('button', { name: /estimated micronutrients/i }));
+    fireEvent.click(screen.getByRole('button', { name: /micronutrientes estimados/i }));
     const microsGrid = screen.getByTestId('hitl-micronutrients-grid');
-    expect(microsGrid).toHaveTextContent('Sugar');
-    expect(microsGrid).toHaveTextContent('Added Sugar');
-    expect(microsGrid).toHaveTextContent('Sat. Fat');
-    expect(microsGrid).toHaveTextContent('Cholesterol');
+    expect(microsGrid).toHaveTextContent("Azúcares");
+    expect(microsGrid).toHaveTextContent("Azúcares agregados");
+    expect(microsGrid).toHaveTextContent("Grasas saturadas");
+    expect(microsGrid).toHaveTextContent("Colesterol");
     expect(microsGrid).toHaveTextContent('373mg');
-    expect(microsGrid).toHaveTextContent('Caffeine');
+    expect(microsGrid).toHaveTextContent("Cafeína");
     expect(microsGrid).toHaveTextContent('96mg'); // 240g * 40mg / 100g = 96mg
     expect(microsGrid).toHaveTextContent('Alcohol');
 
     // Verify separate "Save as Recipe" button exists alongside "Confirm & Log"
-    const saveAsRecipeBtn = screen.getByRole('button', { name: /save as recipe/i });
+    const saveAsRecipeBtn = screen.getByRole('button', { name: /Guardar como receta/i });
     expect(saveAsRecipeBtn).toBeInTheDocument();
     fireEvent.click(saveAsRecipeBtn);
 
     // RecipeBuilderModal opens pre-populated with finalized HITL items
-    expect(screen.getByRole('dialog', { name: /new custom recipe/i })).toBeInTheDocument();
-    const recipeTitleInput = screen.getByPlaceholderText(/recipe title/i);
+    expect(screen.getByRole('dialog', { name: /Nueva receta/i })).toBeInTheDocument();
+    const recipeTitleInput = screen.getByPlaceholderText(/por ejemplo, tostada con palta/i);
     fireEvent.change(recipeTitleInput, { target: { value: 'Power Breakfast Bowl' } });
-    fireEvent.click(screen.getByRole('button', { name: /^save recipe$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Guardar receta$/i }));
 
     await waitFor(async () => {
       expect(await db.customRecipes.count()).toBe(1);
@@ -842,7 +842,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     expect(await db.foodLogs.count()).toBe(0);
 
     // Confirm & Log preserves extended nutrients in nutritionSnapshot.micros
-    fireEvent.click(screen.getByRole('button', { name: /confirm & log/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Confirmar y registrar/i }));
     await waitFor(async () => {
       expect(await db.foodLogs.count()).toBe(3);
     });
@@ -865,10 +865,10 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     render(<AiMealScannerSheet open date="2026-11-14" mealSlot="lunch" onClose={() => {}} />);
 
     // Switch to Describe Meal and trigger scan that returns 401
-    fireEvent.click(screen.getByRole('tab', { name: /describe meal/i }));
-    const descInput = screen.getByPlaceholderText(/2 boiled eggs, 150g white rice/i);
+    fireEvent.click(screen.getByRole('tab', { name: /Describir comida/i }));
+    const descInput = screen.getByPlaceholderText(/milanesa al horno con puré de papa/i);
     fireEvent.change(descInput, { target: { value: '150g grilled chicken breast' } });
-    fireEvent.click(screen.getByRole('button', { name: /analyze meal/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Analizar comida/i }));
 
     await waitFor(() => {
       expect(useLoggerStore.getState().syncAuthLocked).toBe(true);
@@ -903,7 +903,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     } as Response);
 
     render(<AiMealScannerSheet open date="2026-11-14" mealSlot="lunch" onClose={() => {}} />);
-    const refineInput = screen.getByPlaceholderText(/e\.g\., remove the cheese, make the chicken 200g/i);
+    const refineInput = screen.getByPlaceholderText(/sacá el queso o cambiá el pollo a 200 g/i);
     fireEvent.change(refineInput, { target: { value: 'Swap to grilled salmon fillet' } });
     fireEvent.click(screen.getByRole('button', { name: /refine/i }));
 
@@ -951,11 +951,11 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     render(<AiMealScannerSheet open date="2026-11-14" mealSlot="lunch" onClose={() => {}} />);
 
-    fireEvent.click(screen.getByRole('tab', { name: /describe meal/i }));
-    fireEvent.change(screen.getByPlaceholderText(/2 boiled eggs, 150g white rice/i), {
+    fireEvent.click(screen.getByRole('tab', { name: /Describir comida/i }));
+    fireEvent.change(screen.getByPlaceholderText(/milanesa al horno con puré de papa/i), {
       target: { value: '150g grilled chicken' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /analyze meal/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Analizar comida/i }));
 
     await waitFor(() => {
       expect(screen.getByText('Grilled Chicken')).toBeInTheDocument();
@@ -972,11 +972,11 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     } as Response);
 
     render(<AiMealScannerSheet open date="2026-11-14" mealSlot="lunch" onClose={() => {}} />);
-    fireEvent.click(screen.getByRole('tab', { name: /describe meal/i }));
-    fireEvent.change(screen.getByPlaceholderText(/2 boiled eggs, 150g white rice/i), {
+    fireEvent.click(screen.getByRole('tab', { name: /Describir comida/i }));
+    fireEvent.change(screen.getByPlaceholderText(/milanesa al horno con puré de papa/i), {
       target: { value: '150g grilled chicken' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /analyze meal/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Analizar comida/i }));
 
     await waitFor(() => {
       expect(screen.getByText(/Quota exceeded/i)).toBeInTheDocument();
@@ -991,7 +991,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
       json: async () => ({ error: 'Invalid input' }),
     } as Response);
 
-    fireEvent.click(screen.getByRole('button', { name: /analyze meal/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Analizar comida/i }));
     await waitFor(() => {
       expect(screen.getByText(/Invalid input/i)).toBeInTheDocument();
     });
@@ -1020,12 +1020,12 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     render(<AiMealScannerSheet open date="2026-11-14" mealSlot="lunch" onClose={() => {}} />);
 
-    fireEvent.click(screen.getByRole('tab', { name: /describe meal/i }));
-    fireEvent.change(screen.getByPlaceholderText(/2 boiled eggs, 150g white rice/i), {
+    fireEvent.click(screen.getByRole('tab', { name: /Describir comida/i }));
+    fireEvent.change(screen.getByPlaceholderText(/milanesa al horno con puré de papa/i), {
       target: { value: '180g grilled salmon and 150g jasmine rice' },
     });
 
-    const analyzeBtn = screen.getByRole('button', { name: /analyze meal/i });
+    const analyzeBtn = screen.getByRole('button', { name: /Analizar comida/i });
     fireEvent.click(analyzeBtn);
 
     await waitFor(() => {
@@ -1092,7 +1092,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     // Transitions cleanly into editable Stage 3 review items
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /review ai meal/i })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /Revisar comida analizada/i })).toBeInTheDocument();
       expect(screen.getByText('Grilled Salmon')).toBeInTheDocument();
       expect(screen.getByText('Jasmine Rice')).toBeInTheDocument();
     });
@@ -1218,12 +1218,12 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     render(<AiMealScannerSheet open date="2026-11-14" mealSlot="lunch" onClose={() => {}} />);
 
-    fireEvent.click(screen.getByRole('tab', { name: /describe meal/i }));
-    fireEvent.change(screen.getByPlaceholderText(/2 boiled eggs, 150g white rice/i), {
+    fireEvent.click(screen.getByRole('tab', { name: /Describir comida/i }));
+    fireEvent.change(screen.getByPlaceholderText(/milanesa al horno con puré de papa/i), {
       target: { value: '200g grilled chicken and rice' },
     });
 
-    const analyzeBtn = screen.getByRole('button', { name: /analyze meal/i });
+    const analyzeBtn = screen.getByRole('button', { name: /Analizar comida/i });
     fireEvent.click(analyzeBtn);
 
     await waitFor(() => {
@@ -1232,7 +1232,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     });
 
     // Cancel first scan and immediately resubmit before first promise settles
-    fireEvent.click(screen.getByRole('button', { name: /^cancel$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Cancelar$/i }));
     expect(analyzeBtn).not.toBeDisabled();
 
     fireEvent.click(analyzeBtn);
@@ -1282,7 +1282,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     secondStreamController!.close();
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /review ai meal/i })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /Revisar comida analizada/i })).toBeInTheDocument();
       expect(screen.getByText('Grilled Chicken Breast')).toBeInTheDocument();
     });
     expect(screen.queryByText(/aborted/i)).not.toBeInTheDocument();
@@ -1301,18 +1301,18 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     render(<AiMealScannerSheet open date="2026-11-14" mealSlot="lunch" onClose={() => {}} />);
 
-    fireEvent.click(screen.getByRole('tab', { name: /describe meal/i }));
-    fireEvent.change(screen.getByPlaceholderText(/2 boiled eggs, 150g white rice/i), {
+    fireEvent.click(screen.getByRole('tab', { name: /Describir comida/i }));
+    fireEvent.change(screen.getByPlaceholderText(/milanesa al horno con puré de papa/i), {
       target: { value: '150g salmon and broccoli' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /analyze meal/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Analizar comida/i }));
 
     await waitFor(() => {
       expect(screen.getByTestId('meal-scan-progress')).toBeInTheDocument();
     });
     expect(capturedSignal?.aborted).toBe(false);
 
-    fireEvent.click(screen.getByRole('button', { name: /skip photo & log ingredients manually/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Omitir foto y cargar ingredientes manualmente/i }));
 
     expect(capturedSignal?.aborted).toBe(true);
     expect(screen.queryByTestId('meal-scan-progress')).not.toBeInTheDocument();
@@ -1461,11 +1461,11 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     render(<AiMealScannerSheet open date="2026-11-14" mealSlot="lunch" onClose={() => {}} />);
 
-    fireEvent.click(screen.getByRole('tab', { name: /describe meal/i }));
-    fireEvent.change(screen.getByPlaceholderText(/2 boiled eggs, 150g white rice/i), {
+    fireEvent.click(screen.getByRole('tab', { name: /Describir comida/i }));
+    fireEvent.change(screen.getByPlaceholderText(/milanesa al horno con puré de papa/i), {
       target: { value: 'mcdonalds cheeseburger' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /analyze meal/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Analizar comida/i }));
 
     await waitFor(() => {
       expect(screen.getByText(/AI request exceeded maximum duration/i)).toBeInTheDocument();
@@ -1529,11 +1529,11 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
       render(<AiMealScannerSheet open date="2026-11-14" mealSlot="lunch" onClose={() => {}} />);
 
-      fireEvent.click(screen.getByRole('tab', { name: /describe meal/i }));
-      fireEvent.change(screen.getByPlaceholderText(/2 boiled eggs, 150g white rice/i), {
+      fireEvent.click(screen.getByRole('tab', { name: /Describir comida/i }));
+      fireEvent.change(screen.getByPlaceholderText(/milanesa al horno con puré de papa/i), {
         target: { value: 'mcdonalds cheeseburger' },
       });
-      fireEvent.click(screen.getByRole('button', { name: /analyze meal/i }));
+      fireEvent.click(screen.getByRole('button', { name: /Analizar comida/i }));
 
       await act(async () => {
         await vi.advanceTimersByTimeAsync(250_000);
@@ -1580,11 +1580,11 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
       render(<AiMealScannerSheet open date="2026-11-14" mealSlot="lunch" onClose={() => {}} />);
 
-      fireEvent.click(screen.getByRole('tab', { name: /describe meal/i }));
-      fireEvent.change(screen.getByPlaceholderText(/2 boiled eggs, 150g white rice/i), {
+      fireEvent.click(screen.getByRole('tab', { name: /Describir comida/i }));
+      fireEvent.change(screen.getByPlaceholderText(/milanesa al horno con puré de papa/i), {
         target: { value: 'hanging scan' },
       });
-      fireEvent.click(screen.getByRole('button', { name: /analyze meal/i }));
+      fireEvent.click(screen.getByRole('button', { name: /Analizar comida/i }));
 
       // Still active at 249.999s (proves 65s cap is gone)
       await act(async () => {

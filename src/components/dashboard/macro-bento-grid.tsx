@@ -87,7 +87,7 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
   const arcSpan = circumference * (240 / 360);
   const activeSpan = arcSpan * (Math.min(100, Math.max(0, calories.percent)) / 100);
   const centerPrimaryText = formatMetricVal(calories, mode);
-  const centerSubLabel = mode === 'consumed' ? 'Consumed' : calories.overTarget ? 'Surplus' : 'Remaining';
+  const centerSubLabel = mode === 'consumed' ? "Consumidas" : calories.overTarget ? 'Surplus' : "Restantes";
 
   const days =
     weeklyDays.length > 0
@@ -117,7 +117,7 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
 
   return (
     <section
-      aria-label="Daily Nutrition Summary"
+      aria-label="Resumen diario de nutrición"
       onTouchStart={(e) => { swipeStartX.current = e.touches[0]?.clientX ?? null; }}
       onTouchEnd={(e) => {
         if (swipeStartX.current === null) return;
@@ -131,17 +131,17 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
     >
       <div className="flex items-center justify-between gap-2 min-w-0">
         <h2 className="flex-1 text-base font-bold tracking-tight text-foreground truncate min-w-0">
-          {heroView === 'daily' ? 'Daily Nutrition' : 'Nutrition & Targets'}
+          {heroView === 'daily' ? "Nutrición diaria" : "Nutrición y objetivos"}
         </h2>
         <SegmentedControl
           role="tablist"
-          ariaLabel="Nutrition hero view"
+          ariaLabel="Vista del resumen de nutrición"
           value={heroView}
           onChange={switchHeroView}
           className="bg-surface-sub/90 p-1 shrink-0"
           buttonClassName="px-3 py-1.5 sm:py-1 text-xs sm:text-[11px]"
           options={[
-            { value: 'daily', id: 'hero-daily-tab', label: 'Today' },
+            { value: 'daily', id: 'hero-daily-tab', label: "Hoy" },
             { value: 'weekly', id: 'hero-weekly-tab', label: '7-Day' },
           ]}
         />
@@ -166,12 +166,12 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
                 />
               </div>
               <div className="text-xs font-medium text-muted-foreground mt-0.5">
-                {calories.overTarget ? 'Surplus' : 'Remaining'}
+                {calories.overTarget ? 'Surplus' : "Restantes"}
               </div>
             </div>
 
             <div className="relative flex items-center justify-center hero-arc-box shrink-0">
-              <svg viewBox={`0 0 ${size} ${size}`} className="w-full h-full overflow-visible" aria-label={`Calorie intake ${calories.consumed} of ${calories.target} kcal`}>
+              <svg viewBox={`0 0 ${size} ${size}`} className="w-full h-full overflow-visible" aria-label={`Consumo de ${calories.consumed} of ${calories.target} kcal`}>
                 <circle
                   cx={cx} cy={cy} r={radius} fill="none" stroke="var(--surface-sub)" strokeWidth={strokeWidth}
                   strokeDasharray={`${arcSpan} ${circumference}`} strokeLinecap="round" transform={`rotate(150 ${cx} ${cy})`}
@@ -202,19 +202,19 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
               <div className="hero-flank-value font-bold tabular-nums text-foreground truncate">
                 <AnimatedNumber value={calories.target} />
               </div>
-              <div className="text-xs font-medium text-muted-foreground mt-0.5">Target</div>
+              <div className="text-xs font-medium text-muted-foreground mt-0.5">Objetivo</div>
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-2 sm:gap-3.5 min-w-0">
-            <MacroColumnBar label="Protein" metric={protein} fillVar="var(--macro-protein)" mode={mode} delay={0.08} />
-            <MacroColumnBar label="Fat" metric={fat} fillVar="var(--macro-fat)" mode={mode} delay={0.16} />
-            <MacroColumnBar label="Carbs" metric={carbs} fillVar="var(--macro-carbs)" mode={mode} delay={0.24} />
+            <MacroColumnBar label="Proteínas" metric={protein} fillVar="var(--macro-protein)" mode={mode} delay={0.08} />
+            <MacroColumnBar label="Grasas" metric={fat} fillVar="var(--macro-fat)" mode={mode} delay={0.16} />
+            <MacroColumnBar label="Carbohidratos" metric={carbs} fillVar="var(--macro-carbs)" mode={mode} delay={0.24} />
           </div>
 
           <div className="flex items-center justify-center text-xs text-muted-foreground tabular-nums">
             <span>
-              Fiber: <strong className="text-foreground font-semibold">{formatMetricVal(fiber, mode)}</strong> / {fiber.target.toLocaleString()}g
+              Fibra: <strong className="text-foreground font-semibold">{formatMetricVal(fiber, mode)}</strong> / {fiber.target.toLocaleString()}g
             </span>
           </div>
         </div>
@@ -248,7 +248,7 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
                     className={`tactile-press min-h-[44px] flex flex-col items-center gap-1.5 py-1.5 px-1 rounded-xl transition-colors ${
                       day.isSelected ? 'border border-foreground/45 bg-surface-sub/45' : 'border border-transparent hover:bg-surface-sub/35'
                     }`}
-                    aria-label={`Select ${day.date}`}
+                    aria-label={`Seleccionar ${day.date}`}
                   >
                     {bars.map((bar, idx) => (
                       <div key={idx} className="w-2 h-6 rounded-sm bg-surface-sub overflow-hidden">
@@ -281,14 +281,14 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
       <div className="flex justify-center pt-1">
         <SegmentedControl
           role="group"
-          ariaLabel="Nutrition metric display mode"
+          ariaLabel="Vista de los datos nutricionales"
           value={mode}
           onChange={(next) => { triggerHaptic(6); setMode(next); }}
           className="bg-surface-sub p-1"
           buttonClassName="px-4 py-2 sm:py-1.5 text-xs"
           options={[
-            { value: 'consumed', label: 'Consumed' },
-            { value: 'remaining', label: 'Remaining' },
+            { value: 'consumed', label: "Consumidas" },
+            { value: 'remaining', label: "Restantes" },
           ]}
         />
       </div>

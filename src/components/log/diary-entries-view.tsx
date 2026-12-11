@@ -19,8 +19,8 @@ export const DIARY_VIEW_MODE_STORAGE_KEY = 'opencalory:diary-view-mode';
 const DIARY_VIEW_MODE_EVENT = 'opencalory:diary-view-mode-change';
 
 const DIARY_VIEW_OPTIONS: readonly SegmentedOption<DiaryViewMode>[] = [
-  { value: 'timeline', label: 'Timeline' },
-  { value: 'meals', label: 'Meals' },
+  { value: 'timeline', label: "Cronología" },
+  { value: 'meals', label: "Comidas" },
 ] as const;
 
 let fallbackDiaryViewMode: DiaryViewMode = 'timeline';
@@ -135,7 +135,7 @@ export function DiaryLogEntryRow({
             checked={isSelected}
             onChange={onToggleSelect}
             onClick={(e) => e.stopPropagation()}
-            aria-label={`Select ${entry.name}`}
+            aria-label={`Seleccionar ${entry.name}`}
             className="w-4 h-4 rounded accent-[var(--macro-calories)] shrink-0 cursor-pointer"
           />
         )}
@@ -182,7 +182,7 @@ export function DiaryLogEntryRow({
             <button
               type="button"
               onClick={onDelete}
-              aria-label={`Delete ${entry.name}`}
+              aria-label={`Eliminar ${entry.name}`}
               className={
                 isHome
                   ? 'touch-target tactile-press ml-0.5 w-8 h-8 rounded-full border border-transparent hover:border-border/60 flex items-center justify-center text-muted-foreground/75 hover:text-foreground hover:bg-surface-sub transition-colors'
@@ -201,13 +201,13 @@ export function DiaryLogEntryRow({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
                 <span>
-                  Fiber: <strong className="text-foreground">{Math.round((entry.nutritionSnapshot?.fiber ?? 0) * 10) / 10}g</strong>
+                  Fibra: <strong className="text-foreground">{Math.round((entry.nutritionSnapshot?.fiber ?? 0) * 10) / 10}g</strong>
                 </span>
                 {micros?.sodiumMg !== undefined && (
-                  <span>Sodium: <strong className="text-foreground">{Math.round(micros.sodiumMg)}mg</strong></span>
+                  <span>Sodio: <strong className="text-foreground">{Math.round(micros.sodiumMg)}mg</strong></span>
                 )}
                 {micros?.potassiumMg !== undefined && (
-                  <span>Potassium: <strong className="text-foreground">{Math.round(micros.potassiumMg)}mg</strong></span>
+                  <span>Potasio: <strong className="text-foreground">{Math.round(micros.potassiumMg)}mg</strong></span>
                 )}
                 <span className="uppercase tracking-wider text-[10px]">{entry.source.replace('_', ' ')}</span>
               </div>
@@ -215,11 +215,11 @@ export function DiaryLogEntryRow({
               <div className="flex items-center gap-1.5 shrink-0">
                 <button type="button" tabIndex={isExpanded ? 0 : -1} onClick={onEdit} className={actionBtnCls}>
                   <Pencil className="w-3 h-3" aria-hidden="true" />
-                  <span>Edit</span>
+                  <span>Editar</span>
                 </button>
                 <button type="button" tabIndex={isExpanded ? 0 : -1} onClick={onDuplicate} className={actionBtnCls}>
                   <CopyPlus className="w-3 h-3" aria-hidden="true" />
-                  <span>Log Again</span>
+                  <span>Registrar de nuevo</span>
                 </button>
               </div>
             </div>
@@ -266,7 +266,7 @@ export interface MealCategorySelectProps {
 }
 
 export function MealCategorySelect({
-  value, onChange, auto = false, id, label = 'Meal', compact = false, className = '',
+  value, onChange, auto = false, id, label = "Comida", compact = false, className = '',
 }: MealCategorySelectProps) {
   const generatedId = useId();
   const selectId = id ?? `meal-category-select-${generatedId}`;
@@ -277,7 +277,7 @@ export function MealCategorySelect({
 
   const options = (
     <>
-      <option value="log">{auto ? 'Auto (by time)' : 'Unassigned'}</option>
+      <option value="log">{auto ? "Automática según la hora" : "Sin categoría"}</option>
       {MEAL_CATEGORIES.map((c) => (
         <option key={c.id} value={c.id}>{c.label}</option>
       ))}
@@ -347,7 +347,7 @@ export function DiaryViewToggle({ value, onChange, className = '' }: DiaryViewTo
       value={value}
       onChange={handleChange}
       role="group"
-      ariaLabel="Diary view mode"
+      ariaLabel="Vista del diario"
       dataTestId="diary-view-toggle"
       className={`p-0.5 bg-surface-sub ${className}`.trim()}
       buttonClassName="px-2.5 py-1 text-[11px] min-h-[30px] sm:min-h-0"
@@ -417,7 +417,7 @@ export function DiaryEntriesView({
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <span data-testid={`meal-group-calories-${category.id}`} className={`text-xs font-semibold tabular-nums ${roundedKcal > 0 ? 'text-[var(--macro-calories)]' : 'text-muted-foreground'}`}>
-                  {roundedKcal.toLocaleString('en-US')} kcal
+                  {roundedKcal.toLocaleString('es-AR')} kcal
                 </span>
                 {onAddForMeal && !isSelectMode && (
                   <button
@@ -426,8 +426,8 @@ export function DiaryEntriesView({
                       triggerHaptic(8);
                       onAddForMeal(category.id);
                     }}
-                    aria-label={`Add food to ${category.label}`}
-                    title={`Add to ${category.label}`}
+                    aria-label={`Agregar alimento a ${category.label}`}
+                    title={`Agregar a ${category.label}`}
                     className="touch-target tactile-press w-7 h-7 rounded-full liquid-pill-glass text-muted-foreground hover:text-foreground inline-flex items-center justify-center shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
@@ -454,11 +454,11 @@ export function DiaryEntriesView({
         >
           <div className="flex items-center justify-between gap-2 px-4 py-2.5 sm:px-[18px]">
             <div className="flex items-baseline gap-2 min-w-0">
-              <h3 id={`meal-group-heading-${instanceId}-unassigned`} className="text-xs font-bold tracking-tight text-muted-foreground">Unassigned</h3>
+              <h3 id={`meal-group-heading-${instanceId}-unassigned`} className="text-xs font-bold tracking-tight text-muted-foreground">Sin categoría</h3>
               <span className="text-[11px] font-medium text-muted-foreground tabular-nums">{grouped.unassigned.entries.length}</span>
             </div>
             <span data-testid="meal-group-calories-unassigned" className="text-xs font-semibold tabular-nums text-[var(--macro-calories)] shrink-0">
-              {Math.round(grouped.unassigned.calories).toLocaleString('en-US')} kcal
+              {Math.round(grouped.unassigned.calories).toLocaleString('es-AR')} kcal
             </span>
           </div>
           <ul className="divide-y divide-border/60 border-t border-border/50">

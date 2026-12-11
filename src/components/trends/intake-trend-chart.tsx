@@ -51,7 +51,7 @@ export function IntakeTrendChart({ days, mode, className = '' }: IntakeTrendChar
   if (!anyLogged) {
     return (
       <p className={`text-sm text-muted-foreground ${className}`}>
-        No logged days in this range yet. Your intake columns will appear once you log food.
+        Todavía no hay registros en este período. El gráfico se completa cuando registrás comidas.
       </p>
     );
   }
@@ -165,7 +165,7 @@ export function IntakeTrendChart({ days, mode, className = '' }: IntakeTrendChar
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
         <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-0.5 w-3" style={{ background: 'currentColor' }} /> Daily target
+          <span className="inline-block h-0.5 w-3" style={{ background: 'currentColor' }} /> Objetivo diario
         </span>
         {mode === 'macros' && (
           <>
@@ -198,11 +198,11 @@ export function IntakeTrendChart({ days, mode, className = '' }: IntakeTrendChar
           {a.date} ·{' '}
           {a.logged ? (
             <>
-              {formatInt(num(a.calories))} kcal (target {formatInt(num(a.targetCalories))}) · P{' '}
+              {formatInt(num(a.calories))} kcal (objetivo {formatInt(num(a.targetCalories))}) · P{' '}
               {Math.round(num(a.protein))}g · C {Math.round(num(a.carbs))}g · F {Math.round(num(a.fat))}g
             </>
           ) : (
-            <>not logged (target {formatInt(num(a.targetCalories))} kcal)</>
+            <>sin registros (objetivo {formatInt(num(a.targetCalories))} kcal)</>
           )}
         </div>
       )}
@@ -213,7 +213,7 @@ export function IntakeTrendChart({ days, mode, className = '' }: IntakeTrendChar
         onBlur={scrub.onBlur}
         className="sr-only focus:not-sr-only focus:mt-1 focus:text-xs focus:text-muted-foreground"
       >
-        {summary} Use left and right arrow keys to read each day.
+        {summary} Usá las flechas izquierda y derecha para recorrer los días.
       </div>
     </div>
   );

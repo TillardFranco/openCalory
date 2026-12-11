@@ -35,7 +35,7 @@ export function AppBootGate({ children, forceGate = false }: AppBootGateProps) {
     bypassInTests ? "ready" : "checking"
   );
   const [statusLabel, setStatusLabel] = useState(() =>
-    isEnvLocalOnly() ? "Local-Only Mode" : "Checking Cloud Sync..."
+    isEnvLocalOnly() ? "Modo solo local" : "Verificando la sincronización…"
   );
   const timersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
   const isMountedRef = useRef(true);
@@ -103,11 +103,11 @@ export function AppBootGate({ children, forceGate = false }: AppBootGateProps) {
       // If Local-Only Mode is active (server env or user preference), skip /api/auth/sync-session
       if (isLocalOnlyMode()) {
         clearTimeout(timeoutId);
-        setStatusLabel("Local-Only Mode");
+        setStatusLabel("Modo solo local");
         useLoggerStore.getState().setSyncAuthLocked(false);
         await waitMinHold();
         if (!isMountedRef.current) return;
-        revealApp("Local-Only Mode");
+        revealApp("Modo solo local");
         return;
       }
 
@@ -115,7 +115,7 @@ export function AppBootGate({ children, forceGate = false }: AppBootGateProps) {
       if (typeof navigator !== "undefined" && navigator.onLine === false) {
         await waitMinHold();
         if (!isMountedRef.current) return;
-        revealApp("Offline · Local Mode");
+        revealApp("Sin conexión · Modo local");
         return;
       }
 
@@ -131,7 +131,7 @@ export function AppBootGate({ children, forceGate = false }: AppBootGateProps) {
           // Server error or unavailable -> allow local-first access
           await waitMinHold();
           if (!isMountedRef.current) return;
-          revealApp("Local Workspace Ready");
+          revealApp("Datos locales disponibles");
           return;
         }
 
@@ -145,19 +145,19 @@ export function AppBootGate({ children, forceGate = false }: AppBootGateProps) {
 
         if (data.authRequired && !data.authenticated) {
           useLoggerStore.getState().setSyncAuthLocked(true);
-          setStatusLabel("Passphrase Required");
+          setStatusLabel("Se requiere una contraseña");
           setPhase("locked");
           return;
         }
 
         useLoggerStore.getState().setSyncAuthLocked(false);
-        revealApp(data.authRequired ? "Cloud Sync Verified" : "Ready");
+        revealApp(data.authRequired ? "Sincronización verificada" : "Listo");
       } catch {
         clearTimeout(timeoutId);
         await waitMinHold();
         if (!isMountedRef.current) return;
         // Network unreachable / timeout -> offline-first local mode
-        revealApp("Offline · Local Mode");
+        revealApp("Sin conexión · Modo local");
       }
     }
 
@@ -178,13 +178,13 @@ export function AppBootGate({ children, forceGate = false }: AppBootGateProps) {
     if (isCloudSyncEnabled()) {
       void syncWithCentralDb(db).catch(() => {});
     }
-    revealApp("Cloud Sync Verified");
+    revealApp("Sincronización verificada");
   }, [revealApp]);
 
   const handleContinueLocalOnly = useCallback(() => {
     setUserLocalOnly(true);
     useLoggerStore.getState().setSyncAuthLocked(false);
-    revealApp("Local-Only Mode");
+    revealApp("Modo solo local");
   }, [revealApp]);
 
   const shouldRenderPage = phase === "revealing" || phase === "ready";

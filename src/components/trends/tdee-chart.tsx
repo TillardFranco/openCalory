@@ -70,23 +70,23 @@ export function TdeeChart({ result, className = '' }: TdeeChartProps) {
     return (
       <div className={`space-y-3 ${className}`}>
         <div>
-          <h3 className="text-sm font-semibold text-foreground">Calibrating your TDEE</h3>
+          <h3 className="text-sm font-semibold text-foreground">Calculando tu gasto energético</h3>
           <p className="text-xs text-muted-foreground">
-            A few more days of food logs and weigh-ins will unlock your observed TDEE. No rush.
+            Cuando haya más registros de comidas y peso, vas a poder ver tu gasto energético estimado.
           </p>
         </div>
         <ProgressRow
-          label="Logged food days"
+          label="Días con comidas registradas"
           value={result?.loggedFoodDays ?? 0}
           max={result?.requiredFoodDays ?? 10}
         />
         <ProgressRow
-          label="Weigh-in days"
+          label="Días con peso registrado"
           value={result?.weighInDays ?? 0}
           max={result?.requiredWeighInDays ?? 4}
         />
         <ProgressRow
-          label="Days spanned"
+          label="Días del período"
           value={result?.spanDays ?? 0}
           max={result?.requiredSpanDays ?? 10}
         />
@@ -97,13 +97,13 @@ export function TdeeChart({ result, className = '' }: TdeeChartProps) {
   if (series.length === 0) {
     return (
       <p className={`text-sm text-muted-foreground ${className}`}>
-        Not enough history to chart your TDEE yet.
+        Todavía faltan registros para mostrar el gráfico de gasto energético.
       </p>
     );
   }
 
   const last = series[series.length - 1];
-  const summary = `Observed TDEE trend, ${series.length} point${series.length === 1 ? '' : 's'}. Latest ${formatInt(last.observedTdee)} kcal${mifflin !== null ? `; formula estimate ${formatInt(mifflin)} kcal` : ''}.`;
+  const summary = `Tendencia del gasto energético, ${series.length} point${series.length === 1 ? '' : 's'}. Latest ${formatInt(last.observedTdee)} kcal${mifflin !== null ? `; formula estimate ${formatInt(mifflin)} kcal` : ''}.`;
   const pts: Array<[number, number]> = series.map((p, i) => [geo.xs[i], geo.yAt(p.observedTdee)]);
   const a = scrub.active !== null ? series[scrub.active] : null;
   const ticks = [geo.y0, (geo.y0 + geo.y1) / 2, geo.y1];
@@ -179,13 +179,13 @@ export function TdeeChart({ result, className = '' }: TdeeChartProps) {
               className="inline-block w-3 border-t border-dashed"
               style={{ borderColor: 'var(--neutral-over)' }}
             />{' '}
-            Formula estimate
+            Estimación de la fórmula
           </span>
         )}
       </div>
       {a && (
         <div data-testid="scrub-readout" className="mt-1 text-xs tabular-nums text-foreground" aria-live="polite">
-          {a.date} · observed {formatInt(a.observedTdee)} kcal · avg intake {formatInt(a.avgCalories)} kcal
+          {a.date} · observado {formatInt(a.observedTdee)} kcal · consumo promedio {formatInt(a.avgCalories)} kcal
         </div>
       )}
       <div
@@ -195,7 +195,7 @@ export function TdeeChart({ result, className = '' }: TdeeChartProps) {
         onBlur={scrub.onBlur}
         className="sr-only focus:not-sr-only focus:mt-1 focus:text-xs focus:text-muted-foreground"
       >
-        {summary} Use left and right arrow keys to read each point.
+        {summary} Usá las flechas izquierda y derecha para recorrer los puntos.
       </div>
     </div>
   );

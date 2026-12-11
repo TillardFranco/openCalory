@@ -13,10 +13,10 @@ function localTimestamp(hour: number, minute: number): number {
 describe('meal-category utilities', () => {
   it('exports the four canonical meal categories in chronological order', () => {
     expect(MEAL_CATEGORIES).toEqual([
-      { id: 'breakfast', label: 'Breakfast' },
-      { id: 'lunch', label: 'Lunch' },
-      { id: 'dinner', label: 'Dinner' },
-      { id: 'snack', label: 'Snack' },
+      { id: 'breakfast', label: 'Desayuno' },
+      { id: 'lunch', label: 'Almuerzo' },
+      { id: 'dinner', label: 'Cena' },
+      { id: 'snack', label: 'Colación' },
     ]);
   });
 
@@ -72,11 +72,11 @@ describe('meal-category utilities', () => {
   });
 
   it('returns display labels for standard and custom slots, and null for log/empty', () => {
-    expect(getMealCategoryLabel('breakfast')).toBe('Breakfast');
-    expect(getMealCategoryLabel('lunch')).toBe('Lunch');
-    expect(getMealCategoryLabel('dinner')).toBe('Dinner');
-    expect(getMealCategoryLabel('snack')).toBe('Snack');
-    expect(getMealCategoryLabel('snacks')).toBe('Snack');
+    expect(getMealCategoryLabel('breakfast')).toBe('Desayuno');
+    expect(getMealCategoryLabel('lunch')).toBe('Almuerzo');
+    expect(getMealCategoryLabel('dinner')).toBe('Cena');
+    expect(getMealCategoryLabel('snack')).toBe('Colación');
+    expect(getMealCategoryLabel('snacks')).toBe('Colación');
     expect(getMealCategoryLabel('log')).toBeNull();
     expect(getMealCategoryLabel('')).toBeNull();
     expect(getMealCategoryLabel(undefined)).toBeNull();

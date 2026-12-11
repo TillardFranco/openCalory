@@ -61,7 +61,7 @@ export const FoodSearchRow = React.memo(function FoodSearchRow({
     >
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-xs font-semibold text-foreground line-clamp-1 group-hover:text-foreground">
+          <span className="text-sm font-semibold leading-snug text-foreground line-clamp-2">
             {itemName}
           </span>
           {(itemRegion === 'AR' || itemRegion === 'PH') && (
@@ -72,7 +72,7 @@ export const FoodSearchRow = React.memo(function FoodSearchRow({
           {isRecipe ? (
             <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-md font-semibold bg-[var(--macro-fiber)]/15 text-[var(--macro-fiber)] shrink-0 inline-flex items-center gap-1">
               <ChefHat className="w-2.5 h-2.5" aria-hidden="true" />
-              RECIPE
+              RECETA
             </span>
           ) : badge ? (
             <span
@@ -86,12 +86,12 @@ export const FoodSearchRow = React.memo(function FoodSearchRow({
           ) : null}
           {entry.lastAmount !== undefined && entry.lastUnit && (
             <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-card border border-border text-muted-foreground tabular-nums">
-              Last: {entry.lastAmount} {entry.lastUnit}
+              Última vez: {entry.lastAmount} {entry.lastUnit}
             </span>
           )}
         </div>
         {itemBrand && (
-          <p className="text-[10px] text-muted-foreground truncate mt-0.5">
+          <p className="text-xs text-muted-foreground truncate mt-0.5">
             {itemBrand}
           </p>
         )}
@@ -120,7 +120,7 @@ export const FoodSearchRow = React.memo(function FoodSearchRow({
         <button
           type="button"
           onClick={(e) => onTogglePin(e, entry)}
-          aria-label={isPinned ? `Unpin ${itemName}` : `Pin ${itemName}`}
+          aria-label={isPinned ? `Quitar de favoritos ${itemName}` : `Fijar ${itemName}`}
           aria-pressed={isPinned}
           className={`touch-target p-1.5 rounded-full border transition-colors ${
             isPinned
@@ -133,7 +133,7 @@ export const FoodSearchRow = React.memo(function FoodSearchRow({
         <button
           type="button"
           onClick={(e) => onQuickLog(e, entry)}
-          aria-label={`Quick log ${itemName}`}
+          aria-label={`Registrar rápido ${itemName}`}
           className="touch-target p-1.5 rounded-full bg-card border border-border text-muted-foreground hover:bg-foreground hover:text-background hover:border-foreground transition-colors"
         >
           <Plus className="w-4 h-4" aria-hidden="true" />

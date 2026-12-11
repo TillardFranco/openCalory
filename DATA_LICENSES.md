@@ -6,7 +6,7 @@ The compiled openCalory food catalog artifacts (`food-catalog.db` and `food-cata
 
 ## Built-In Core Catalog Sources (Current Build)
 
-The committed Core catalog (`public/data/food-catalog.db.gz`, 130,369 foods) compiles and deduplicates the following open datasets:
+The committed Core catalog (`public/data/food-catalog.db.gz`, 130,379 foods) compiles and deduplicates the following open datasets:
 
 | Dataset | Publisher / Maintainer | License | Region | Raw Records Contributed |
 | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ The committed Core catalog (`public/data/food-catalog.db.gz`, 130,369 foods) com
 | **Open Food Facts** | Open Food Facts Association & Contributors | **ODbL-1.0** (<https://opendatacommons.org/licenses/odbl/1-0/>) | Global (24 regions: SEA, East Asia, EU, Oceania, Americas, India) | 125,551 |
 | **openCalory Curated Regional & Restaurant Packs** (`data/curated/*.json`) | openCalory Contributors | **ODbL-1.0 / CC0-1.0** | PH, SEA, East Asia, Global | 323 |
 
-The Argentina pack in `data/curated/ar-foods.json` contains eight packaged products from [Open Food Facts](https://world.openfoodfacts.org/), distributed under ODbL 1.0. Each record includes its original barcode and Open Food Facts identifier.
+The Argentina pack in `data/curated/ar-foods.json` contains 20 packaged products from [Open Food Facts](https://world.openfoodfacts.org/), distributed under ODbL 1.0. Each record includes its original barcode and Open Food Facts identifier.
 
 ## All Supported Upstream Dataset Attributions (Core & Expanded)
 
