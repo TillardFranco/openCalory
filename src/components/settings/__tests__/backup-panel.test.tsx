@@ -98,14 +98,14 @@ describe('BackupPanel', () => {
     await waitFor(() => {
       expect(summaryCsvSpy).toHaveBeenCalledTimes(1);
       expect(createObjectURLSpy).toHaveBeenCalledTimes(2);
-      expect(screen.getByText(/daily summary csv exported/i)).toBeInTheDocument();
+      expect(screen.getByText(/se exportó el resumen diario/i)).toBeInTheDocument();
     });
 
     fireEvent.click(screen.getByRole('button', { name: /Registros de peso en CSV/i }));
     await waitFor(() => {
       expect(weightCsvSpy).toHaveBeenCalledTimes(1);
       expect(createObjectURLSpy).toHaveBeenCalledTimes(3);
-      expect(screen.getByText(/weigh-ins csv exported/i)).toBeInTheDocument();
+      expect(screen.getByText(/se exportaron los registros de peso/i)).toBeInTheDocument();
     });
   });
 
@@ -178,7 +178,7 @@ describe('BackupPanel', () => {
     const replaceBtn = screen.getByRole('button', { name: /^Reemplazar$/i });
     fireEvent.click(replaceBtn);
 
-    expect(screen.getByText(/^Reemplazar$/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Reemplazar$/i })).toBeInTheDocument();
 
     const file = new File(['{"version": 1}'], 'replace.json', { type: 'application/json' });
     const fileInput = screen.getByTestId('backup-file-input');

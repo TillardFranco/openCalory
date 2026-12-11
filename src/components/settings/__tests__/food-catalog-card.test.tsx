@@ -49,7 +49,7 @@ describe('FoodCatalogCard', () => {
     expect(screen.getByText(/Disponible sin conexión \(OPFS\)/i)).toBeInTheDocument();
 
     // ODbL-1.0 attribution checks
-    expect(screen.getByText(/Data Sources & Licenses/i)).toBeInTheDocument();
+    expect(screen.getByText(/fuentes de datos y licencias/i)).toBeInTheDocument();
     expect(screen.getByText(/Open Food Facts/i)).toBeInTheDocument();
     expect(screen.getByText(/OpenNutrition/i)).toBeInTheDocument();
     expect(screen.getByText(/FoodRepo/i)).toBeInTheDocument();

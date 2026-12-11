@@ -215,7 +215,7 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
       expect(consoleErrorSpy).not.toHaveBeenCalled();
 
       // Effect immediately updates status label to "Local-Only Mode" before waitMinHold finishes
-      expect(container.textContent).toContain('Local-Only Mode');
+      expect(container.textContent).toContain('Modo solo local');
       expect(fetchMock).not.toHaveBeenCalled();
 
       // Advance past hold + confirm beat + dissolve -> reveals app cleanly

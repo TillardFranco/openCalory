@@ -33,7 +33,7 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
     const lbButton = screen.getByRole('button', { name: /lb/i });
     fireEvent.click(lbButton);
 
-    const weightInput = screen.getByLabelText(/peso/i) as HTMLInputElement;
+    const weightInput = screen.getByLabelText(/^peso$/i) as HTMLInputElement;
     fireEvent.change(weightInput, { target: { value: '168.65' } });
 
     const noteInput = screen.getByLabelText(/Nota/i);
@@ -83,7 +83,7 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
       />
     );
 
-    const weightInput = screen.getByLabelText(/peso/i) as HTMLInputElement;
+    const weightInput = screen.getByLabelText(/^peso$/i) as HTMLInputElement;
     expect(weightInput.value).toBe('75');
 
     const plusHalfBtn = screen.getByRole('button', { name: '+0.5' });
@@ -117,7 +117,7 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
       />
     );
 
-    const weightInput = screen.getByLabelText(/peso/i) as HTMLInputElement;
+    const weightInput = screen.getByLabelText(/^peso$/i) as HTMLInputElement;
     fireEvent.change(weightInput, { target: { value: '75.8' } });
 
     const dateInput = screen.getByLabelText(/^date$/i) as HTMLInputElement;
@@ -145,7 +145,7 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
       />
     );
 
-    const editWeightInput = screen.getByLabelText(/peso/i) as HTMLInputElement;
+    const editWeightInput = screen.getByLabelText(/^peso$/i) as HTMLInputElement;
     fireEvent.change(editWeightInput, { target: { value: '75.9' } });
     fireEvent.click(screen.getByRole('button', { name: /Actualizar registro de peso/i }));
 
@@ -216,7 +216,7 @@ describe('WeighInDrawer & AppleHealthShortcutCard', () => {
           screen.getAllByText(/\/api\/weight\/latest\?tz=America\/New_York/i).length
         ).toBeGreaterThan(0);
         expect(screen.queryByText(/Asia\/Manila/i)).not.toBeInTheDocument();
-        expect(screen.getByText(/backfilled/i)).toBeInTheDocument();
+        expect(screen.getByText(/registros anteriores/i)).toBeInTheDocument();
         expect(screen.getAllByText(/168\.65/).length).toBeGreaterThan(0);
         expect(screen.getByText(/Automatización personal en iOS en cinco pasos/i)).toBeInTheDocument();
         expect(screen.getAllByText(/opencalory-last-weight-id\.txt/i).length).toBeGreaterThan(0);

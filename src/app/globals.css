@@ -582,7 +582,7 @@ progress.macro-progress::-moz-progress-bar {
 
 /* Size-aware Daily Nutrition Hero container queries */
 .hero-container { container: hero / inline-size; }
-.hero-arc-box { width: 156px; height: 140px; }
+.hero-arc-box { width: 156px; width: clamp(96px, calc(100cqi - 130px), 156px); aspect-ratio: 156 / 140; }
 .hero-center-value { font-size: 1.875rem; line-height: 1.08; }
 .hero-center-value[data-digits="long"] { font-size: 1.375rem; line-height: 1.15; }
 .hero-flank-value { font-size: 1rem; line-height: 1.25; }

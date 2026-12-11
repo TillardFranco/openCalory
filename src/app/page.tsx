@@ -410,10 +410,10 @@ export default function HomePage() {
                           ? formatWeight(adaptive.latestTrendKg, weightUnit)
                           : adaptive.latestScaleKg !== null
                             ? formatWeight(adaptive.latestScaleKg, weightUnit)
-                            : 'Weight'}
+                            : 'Peso'}
                       </span>
                       <span className="block text-[11px] text-muted-foreground whitespace-nowrap">
-                        {adaptive.latestTrendKg !== null ? "Promedio móvil" : adaptive.latestScaleKg !== null ? "Último registro" : 'Trends'}
+                        {adaptive.latestTrendKg !== null ? 'Promedio móvil' : adaptive.latestScaleKg !== null ? 'Último registro' : 'Tendencias'}
                       </span>
                     </span>
                   </Link>

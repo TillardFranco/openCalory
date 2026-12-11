@@ -99,7 +99,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     expect(screen.getByTestId('hitl-total-calories')).toHaveTextContent('330');
 
     // Numeric input direct edit
-    const numInput = screen.getByRole('spinbutton', { name: /grams for Grilled Chicken/i });
+    const numInput = screen.getByRole('spinbutton', { name: /gramos de Grilled Chicken/i });
     fireEvent.change(numInput, { target: { value: '150' } });
     expect(screen.getByTestId('hitl-total-calories')).toHaveTextContent('248'); // 165 * 1.5 = 247.5 -> 248
 
@@ -203,7 +203,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     expect(screen.getByTestId('hitl-total-calories')).toHaveTextContent('178');
 
     // Delete butter
-    const deleteButterBtn = screen.getByRole('button', { name: /delete Extra Butter/i });
+    const deleteButterBtn = screen.getByRole('button', { name: /eliminar Extra Butter/i });
     fireEvent.click(deleteButterBtn);
 
     // Only broccoli remains: 35 kcal
@@ -288,7 +288,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     // Upload an image file
     const file = new File(['fake-image'], 'meal.jpg', { type: 'image/jpeg' });
-    const fileInput = screen.getByLabelText(/subir foto de la comida|captura con cámara/i, { selector: 'input' });
+    const fileInput = screen.getByLabelText(/^subir foto de la comida$/i, { selector: 'input' });
     fireEvent.change(fileInput, { target: { files: [file] } });
 
     // Wait for Stage 2 Pre-Scan HITL transition with image preview and context prompt
@@ -358,7 +358,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
 
     // Intake photo first
     const file = new File(['fake-image'], 'meal.jpg', { type: 'image/jpeg' });
-    const fileInput = screen.getByLabelText(/subir foto de la comida|captura con cámara/i, { selector: 'input' });
+    const fileInput = screen.getByLabelText(/^subir foto de la comida$/i, { selector: 'input' });
     fireEvent.change(fileInput, { target: { files: [file] } });
 
     await waitFor(() => {
@@ -1596,7 +1596,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
       await act(async () => {
         await vi.advanceTimersByTimeAsync(1);
       });
-      expect(screen.getByText(/timed out/i)).toBeInTheDocument();
+      expect(screen.getByText(/análisis tardó demasiado/i)).toBeInTheDocument();
 
       const scanCalls = fetchSpy.mock.calls.filter(([input]) =>
         String(input).startsWith('/api/ai/meal-scan')

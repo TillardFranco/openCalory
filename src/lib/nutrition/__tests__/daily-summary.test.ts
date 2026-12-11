@@ -425,7 +425,7 @@ describe('aggregateDailySummary & Adherence-Neutral Analytics', () => {
       });
       expect(getMicronutrientMeta('ironMg')).toEqual({
         key: 'ironMg',
-        name: 'Iron',
+        name: 'Hierro',
         unit: 'mg',
         category: 'mineral',
       });
@@ -493,7 +493,7 @@ describe('aggregateDailySummary & Adherence-Neutral Analytics', () => {
       // Must toggle cleanly between Consumed and Remaining + Today and 7-Day views
       fireEvent.click(screen.getByRole('button', { name: /^Restantes$/i }));
       expect(screen.getAllByText('Surplus').length).toBeGreaterThanOrEqual(2);
-      fireEvent.click(screen.getByRole('tab', { name: /7-day/i }));
+      fireEvent.click(screen.getByRole('tab', { name: /7 días/i }));
       expect(screen.getByText("Nutrición y objetivos")).toBeInTheDocument();
 
       // Must NEVER contain punitive red alert classes anywhere in rendered markup
@@ -517,7 +517,7 @@ describe('aggregateDailySummary & Adherence-Neutral Analytics', () => {
       expect(screen.getByText("Hierro")).toBeInTheDocument();
 
       // Expand to verify all 12 including vitamins
-      fireEvent.click(screen.getByRole('button', { name: /show all \d+ micronutrients/i }));
+      fireEvent.click(screen.getByRole('button', { name: /ver todos los \d+ micronutrientes/i }));
       expect(screen.getByText("Vitamina C")).toBeInTheDocument();
 
       // Non-punitive styling check
@@ -547,7 +547,7 @@ describe('aggregateDailySummary & Adherence-Neutral Analytics', () => {
       expect(screen.getByText("Hierro")).toBeInTheDocument();
 
       // Toggle Show All / Show Less
-      const expandBtn = screen.getByRole('button', { name: /show all \d+ micronutrients/i });
+      const expandBtn = screen.getByRole('button', { name: /ver todos los \d+ micronutrientes/i });
       fireEvent.click(expandBtn);
       expect(screen.getByRole('button', { name: /Ver menos/i })).toBeInTheDocument();
     });
@@ -666,7 +666,7 @@ describe('aggregateDailySummary & Adherence-Neutral Analytics', () => {
       expect(within(loggedSection).queryByText('Snacks')).not.toBeInTheDocument();
 
       // Delete one item directly from the flat list
-      fireEvent.click(within(loggedSection).getByRole('button', { name: /delete oatmeal bowl/i }));
+      fireEvent.click(within(loggedSection).getByRole('button', { name: /eliminar oatmeal bowl/i }));
       await waitFor(() => {
         expect(within(loggedSection).queryByText('Oatmeal Bowl')).not.toBeInTheDocument();
       });

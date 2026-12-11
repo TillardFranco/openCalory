@@ -88,7 +88,7 @@ export const HitlIngredientRow = React.memo(function HitlIngredientRow({
               title={`Verificado con ${item.verifiedSource}`}
             >
               <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
-              <span>Verified</span>
+              <span>Verificado</span>
             </span>
           ) : (
             <span

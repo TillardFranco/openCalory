@@ -257,7 +257,7 @@ describe('DiaryEntriesView, DiaryViewToggle, MealCategoryPill & MealCategorySele
     await within(logSection).findByText('Eggs Benedict');
     expect(within(logSection).getByTestId('diary-meals-view')).toBeInTheDocument();
 
-    fireEvent.click(within(logSection).getByRole('button', { name: /^select$/i }));
+    fireEvent.click(within(logSection).getByRole('button', { name: /^seleccionar$/i }));
     fireEvent.click(within(logSection).getByLabelText(/select eggs benedict/i));
     fireEvent.click(within(logSection).getByLabelText(/select salmon bowl/i));
     expect(screen.getByTestId('multi-select-action-bar')).toHaveTextContent('2 selected');

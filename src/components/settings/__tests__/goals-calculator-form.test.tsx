@@ -23,16 +23,16 @@ describe('GoalsCalculatorForm', () => {
     expect(screen.getByLabelText(/Sexo biológico/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/edad/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/peso/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/height/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/altura/i)).toBeInTheDocument();
 
     // Fill in custom profile
     fireEvent.change(screen.getByLabelText(/Sexo biológico/i), { target: { value: 'female' } });
     fireEvent.change(screen.getByLabelText(/edad/i), { target: { value: '28' } });
     fireEvent.change(screen.getByLabelText(/peso/i), { target: { value: '60' } });
-    fireEvent.change(screen.getByLabelText(/height/i), { target: { value: '165' } });
+    fireEvent.change(screen.getByLabelText(/altura/i), { target: { value: '165' } });
 
     // Save button click
-    const saveBtn = screen.getByRole('button', { name: /save nutrition goals/i });
+    const saveBtn = screen.getByRole('button', { name: /guardar objetivos y preferencias/i });
     fireEvent.click(saveBtn);
 
     await waitFor(async () => {
@@ -72,7 +72,7 @@ describe('GoalsCalculatorForm', () => {
     await waitFor(() => {
       expect(screen.getByLabelText(/peso/i)).toHaveValue(85);
       expect(screen.getByLabelText(/edad/i)).toHaveValue(35);
-      expect(screen.getByLabelText(/height/i)).toHaveValue(182);
+      expect(screen.getByLabelText(/altura/i)).toHaveValue(182);
     });
   });
 
@@ -114,7 +114,7 @@ describe('GoalsCalculatorForm', () => {
     fireEvent.click(screen.getByRole('button', { name: /imperial/i }));
 
     // Save preferences without clicking Recalculate
-    fireEvent.click(screen.getByRole('button', { name: /save nutrition goals/i }));
+    fireEvent.click(screen.getByRole('button', { name: /guardar objetivos y preferencias/i }));
 
     await waitFor(async () => {
       const saved = await db.userGoals.get('active');
@@ -175,7 +175,7 @@ describe('GoalsCalculatorForm', () => {
     fireEvent.click(
       screen.getByRole('button', { name: /Recalcular con Mifflin-St Jeor/i })
     );
-    fireEvent.click(screen.getByRole('button', { name: /save nutrition goals/i }));
+    fireEvent.click(screen.getByRole('button', { name: /guardar objetivos y preferencias/i }));
 
     await waitFor(async () => {
       const saved = await db.userGoals.get('active');
@@ -210,7 +210,7 @@ describe('GoalsCalculatorForm', () => {
     });
 
     // Set shared goal rate
-    fireEvent.change(screen.getByLabelText(/goal rate/i), {
+    fireEvent.change(screen.getByLabelText(/ajuste del objetivo/i), {
       target: { value: '-250' },
     });
 
@@ -232,7 +232,7 @@ describe('GoalsCalculatorForm', () => {
     });
 
     // Save
-    fireEvent.click(screen.getByRole('button', { name: /save nutrition goals/i }));
+    fireEvent.click(screen.getByRole('button', { name: /guardar objetivos y preferencias/i }));
 
     await waitFor(async () => {
       const saved = await db.userGoals.get('active');
@@ -321,8 +321,8 @@ describe('GoalsCalculatorForm', () => {
     fireEvent.change(screen.getByLabelText(/Sexo biológico/i), { target: { value: 'female' } });
     fireEvent.change(screen.getByLabelText(/edad/i), { target: { value: '28' } });
     fireEvent.change(screen.getByLabelText(/peso/i), { target: { value: '60' } });
-    fireEvent.change(screen.getByLabelText(/height/i), { target: { value: '165' } });
-    fireEvent.change(screen.getByLabelText(/goal rate/i), { target: { value: '-250' } });
+    fireEvent.change(screen.getByLabelText(/altura/i), { target: { value: '165' } });
+    fireEvent.change(screen.getByLabelText(/ajuste del objetivo/i), { target: { value: '-250' } });
 
     await waitFor(() => {
       expect(screen.getByTestId('active-targets-calories')).toHaveTextContent(
@@ -330,7 +330,7 @@ describe('GoalsCalculatorForm', () => {
       );
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /save nutrition goals/i }));
+    fireEvent.click(screen.getByRole('button', { name: /guardar objetivos y preferencias/i }));
 
     await waitFor(async () => {
       const saved = await db.userGoals.get('active');
@@ -370,16 +370,16 @@ describe('GoalsCalculatorForm', () => {
     fireEvent.click(screen.getByLabelText(/Activar objetivos distintos por día/i));
 
     // Initializes from active 2350 kcal (not 2000 kcal placeholder) even when hasSavedGoals is true
-    expect(screen.getByLabelText(/mon calories/i)).toHaveValue(2350);
+    expect(screen.getByLabelText(/lun calories/i)).toHaveValue(2350);
 
     // Edit Mon to 2700 -> 7-day average becomes (2350 * 6 + 2700) / 7 = 2400 kcal
-    fireEvent.change(screen.getByLabelText(/mon calories/i), { target: { value: '2700' } });
+    fireEvent.change(screen.getByLabelText(/lun calories/i), { target: { value: '2700' } });
 
     await waitFor(() => {
       expect(screen.getByTestId('active-targets-calories')).toHaveTextContent(/2,400 kcal/i);
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /save nutrition goals/i }));
+    fireEvent.click(screen.getByRole('button', { name: /guardar objetivos y preferencias/i }));
 
     await waitFor(async () => {
       const saved = await db.userGoals.get('active');
@@ -417,11 +417,11 @@ describe('GoalsCalculatorForm', () => {
     // Trigger Imperial out-of-range validation hints on blur
     fireEvent.change(weightLbInput, { target: { value: '40' } });
     fireEvent.blur(weightLbInput);
-    expect(screen.getByText(/66\.2–661\.3 lb/i)).toBeInTheDocument();
+    expect(screen.getByText(/66,2 a 661,3 lb/i)).toBeInTheDocument();
 
     // Advertised imperial lower bound stays within canonical metric range
     fireEvent.change(weightLbInput, { target: { value: '66.2' } });
-    expect(screen.queryByText(/66\.2–661\.3 lb/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/66,2 a 661,3 lb/i)).not.toBeInTheDocument();
 
     fireEvent.change(heightFtInput, { target: { value: '2' } });
     fireEvent.change(heightInInput, { target: { value: '0' } });
@@ -437,7 +437,7 @@ describe('GoalsCalculatorForm', () => {
     fireEvent.change(heightFtInput, { target: { value: '5' } });
     fireEvent.change(heightInInput, { target: { value: '10' } });
 
-    fireEvent.click(screen.getByRole('button', { name: /save nutrition goals/i }));
+    fireEvent.click(screen.getByRole('button', { name: /guardar objetivos y preferencias/i }));
 
     await waitFor(async () => {
       const saved = await db.userGoals.get('active');

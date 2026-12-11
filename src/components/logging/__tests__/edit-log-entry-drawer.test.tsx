@@ -522,7 +522,7 @@ describe('EditLogEntryDrawer & Notes Display', () => {
     fireEvent.click(rowBtn);
 
     expect(screen.getByText('Pre-lift meal')).toBeInTheDocument();
-    const editBtn = screen.getByRole('button', { name: /^edit$/i });
+    const editBtn = screen.getByRole('button', { name: /^editar$/i });
     expect(editBtn).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Registrar de nuevo/i })).toBeInTheDocument();
 
@@ -586,7 +586,7 @@ describe('EditLogEntryDrawer & Notes Display', () => {
     fireEvent.click(rowBtn);
 
     expect(screen.getByText('With berries')).toBeInTheDocument();
-    const editBtn = screen.getByRole('button', { name: /^edit$/i });
+    const editBtn = screen.getByRole('button', { name: /^editar$/i });
     expect(editBtn).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Registrar de nuevo/i })).toBeInTheDocument();
 

@@ -171,7 +171,7 @@ describe('QuickAddDrawer and Goals Calculator', () => {
 
     await waitFor(() => {
       expect(screen.getByRole('alert')).toBeInTheDocument();
-      expect(screen.getByText(/unable to save log entry offline/i)).toBeInTheDocument();
+      expect(screen.getByText(/no se pudo guardar el registro/i)).toBeInTheDocument();
     });
 
     expect(handleClose).not.toHaveBeenCalled();

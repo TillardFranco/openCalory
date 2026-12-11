@@ -224,7 +224,7 @@ describe('TrendsPage workspace & Weekly Check-In', () => {
     expect(await within(historyList).findByText(/fasted morning/i)).toBeInTheDocument();
 
     // Delete the latest weigh-in
-    const deleteBtns = within(historyList).getAllByRole('button', { name: /delete weigh-in/i });
+    const deleteBtns = within(historyList).getAllByRole('button', { name: /eliminar registro de peso/i });
     const countBefore = await db.weightLogs.count();
     fireEvent.click(deleteBtns[0]);
 
@@ -309,7 +309,7 @@ describe('Dashboard refinements (cycling targets, AI Meal Ideas, Weight Trend)',
 
     // Resolved cycling target (2,450 kcal instead of base 2,000)
     await waitFor(() => {
-      expect(screen.getAllByText(/2,450/).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/2[.,]450/).length).toBeGreaterThan(0);
     });
 
     // Latest Weight Trend trigger displays trend/scale weight

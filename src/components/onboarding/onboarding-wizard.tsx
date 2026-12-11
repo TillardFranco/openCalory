@@ -382,7 +382,7 @@ export function OnboardingWizard({ open, onClose, initialGoals = null }: Onboard
           <div className="flex-1 min-w-0 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span aria-live="polite" className="text-xs font-semibold text-muted-foreground tabular-nums">
-                Step {draft.step} of {TOTAL_STEPS}
+                Paso {draft.step} de {TOTAL_STEPS}
               </span>
             </div>
             <div

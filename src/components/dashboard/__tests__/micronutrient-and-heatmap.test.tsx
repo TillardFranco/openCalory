@@ -119,7 +119,7 @@ describe('MicronutrientPanel', () => {
 
     // Clicking Caffeine opens Top Contributors dialog with ranked today contributors
     fireEvent.click(caffeineBtn);
-    const dialog = screen.getByRole('dialog', { name: /top contributors/i });
+    const dialog = screen.getByRole('dialog', { name: /principales aportes/i });
     expect(dialog).toBeInTheDocument();
     expect(dialog.textContent).toMatch(/Double Espresso/);
     expect(dialog.textContent).toMatch(/2×/);
@@ -130,13 +130,13 @@ describe('MicronutrientPanel', () => {
 
     // Escape closes the dialog
     fireEvent.keyDown(window, { key: 'Escape' });
-    expect(screen.queryByRole('dialog', { name: /top contributors/i })).toBeNull();
+    expect(screen.queryByRole('dialog', { name: /principales aportes/i })).toBeNull();
 
     // Toggle to 7D Avg and uses weeklyLogs for contributors
     fireEvent.click(screen.getByRole('button', { name: /Promedio de 7 días/i }));
 
     fireEvent.click(screen.getByRole('button', { name: /Cafeína/i }));
-    const weeklyDialog = screen.getByRole('dialog', { name: /top contributors/i });
+    const weeklyDialog = screen.getByRole('dialog', { name: /principales aportes/i });
     expect(weeklyDialog.textContent).toMatch(/Cold Brew Coffee/);
     expect(weeklyDialog.textContent).toMatch(/210/);
   });
@@ -154,7 +154,7 @@ describe('MicronutrientPanel', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /extended/i }));
     fireEvent.click(screen.getByRole('button', { name: /alcohol/i }));
-    const dialog = screen.getByRole('dialog', { name: /top contributors/i });
+    const dialog = screen.getByRole('dialog', { name: /principales aportes/i });
     expect(dialog.textContent).toMatch(/no hay aportes registrados/i);
   });
 });
@@ -205,7 +205,7 @@ describe('HabitsAnalyticsGrid', () => {
       />
     );
 
-    const heatmap = screen.getByRole('group', { name: /food logging 30-day heatmap/i });
+    const heatmap = screen.getByRole('group', { name: /mapa de registros de los últimos 30 días/i });
     const dotBtn = within(heatmap).getByRole('button', { name: /2026-11-18/i });
     // Dots must not be wrapped inside an anchor link
     expect(dotBtn.closest('a')).toBeNull();

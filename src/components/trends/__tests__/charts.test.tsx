@@ -130,7 +130,7 @@ describe('TdeeChart', () => {
     const svg = container.querySelector('svg')!;
     mockRect(svg);
     fireEvent.pointerMove(svg, { clientX: 0, clientY: 20 });
-    expect(screen.getByTestId('scrub-readout').textContent).toMatch(/2,?300/);
+    expect(screen.getByTestId('scrub-readout').textContent).toMatch(/2[.,]?300/);
   });
 });
 
@@ -182,7 +182,7 @@ describe('IntakeTrendChart', () => {
     fireEvent.pointerMove(svg, { clientX: 290, clientY: 40 });
     const readout = screen.getByTestId('scrub-readout');
     expect(readout.textContent).toMatch(/2026-03-02/);
-    expect(readout.textContent).toMatch(/2,?300/);
+    expect(readout.textContent).toMatch(/2[.,]?300/);
     expect(readout.className).toMatch(/tabular-nums/);
     fireEvent.pointerLeave(svg);
     expect(screen.queryByTestId('scrub-readout')).toBeNull();

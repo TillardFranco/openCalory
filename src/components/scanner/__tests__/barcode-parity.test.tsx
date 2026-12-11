@@ -164,7 +164,7 @@ describe('Task 8: Barcode Countable Servings Parity & Standalone CustomFoodModal
     });
 
     // Open collapsible Extended Nutrients section
-    fireEvent.click(screen.getByRole('button', { name: /extended nutrients/i }));
+    fireEvent.click(screen.getByRole('button', { name: /otros nutrientes/i }));
     fireEvent.change(screen.getByLabelText(/^Azúcares$/i), {
       target: { value: '6' },
     });
@@ -350,7 +350,7 @@ describe('Task 8: Barcode Countable Servings Parity & Standalone CustomFoodModal
     fireEvent.click(screen.getByRole('button', { name: /por 100 g/i }));
 
     // Unambiguous per-100g labeling and metric Serving Size lock
-    expect(screen.getByText(/nutrition values \(per 100g\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/valores nutricionales \(por 100\s*g\)/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Tamaño de la porción/i)).toHaveAttribute('readonly');
     expect(screen.getByLabelText(/Tamaño de la porción/i)).toHaveValue(100);
 
@@ -428,7 +428,7 @@ describe('Task 8: Barcode Countable Servings Parity & Standalone CustomFoodModal
       <CustomFoodModal open initialFood={existingPackFood} onClose={vi.fn()} />
     );
 
-    expect(screen.getByText(/nutrition values \(per 100g\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/valores nutricionales \(por 100\s*g\)/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^Calorías$/i)).toHaveValue(480);
     expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('pack');
     expect(screen.getByLabelText(/peso de la porción/i)).toHaveValue(25);

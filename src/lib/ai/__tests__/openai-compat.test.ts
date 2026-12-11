@@ -2227,7 +2227,7 @@ describe('Task 9: AiHealthStatusCard Component', () => {
     await waitFor(() => {
       expect(screen.getByRole('button', { name: /Probar conexión de IA/i })).toBeInTheDocument();
       expect(screen.getByText(/gpt-4o/i)).toBeInTheDocument();
-      expect(screen.getByText(/reachable/i)).toBeInTheDocument();
+      expect(screen.getByText(/^Disponible$/i)).toBeInTheDocument();
     });
 
     // Verify NO client BYOK API key input field exists

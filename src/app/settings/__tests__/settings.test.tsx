@@ -18,6 +18,6 @@ describe('SettingsPage', () => {
     expect(screen.getByText("Copias de seguridad y restauración")).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Exportar copia de seguridad/i })).toBeInTheDocument();
     expect(screen.getByText(/seguimiento de calorías/i)).toBeInTheDocument();
-    expect(screen.getByText(/offline storage & privacy/i)).toBeInTheDocument();
+    expect(screen.getByText(/almacenamiento sin conexión y privacidad/i)).toBeInTheDocument();
   });
 });

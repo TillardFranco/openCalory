@@ -117,7 +117,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
       // Open via trigger
-      fireEvent.click(screen.getByRole('button', { name: /20.*noviembre.*2026/i }));
+      fireEvent.click(screen.getByRole('button', { name: /nov 20, 2026/i }));
 
       const dialog = await screen.findByRole('dialog');
       expect(dialog).toBeInTheDocument();
@@ -150,7 +150,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       fireEvent.click(within(dialog).getByRole('button', { name: /Mes siguiente/i }));
       expect(within(dialog).getByText(/diciembre de 2026/i)).toBeInTheDocument();
       fireEvent.click(within(dialog).getByRole('button', { name: /Mes siguiente/i }));
-      expect(within(dialog).getByText(/january 2027/i)).toBeInTheDocument();
+      expect(within(dialog).getByText(/enero de 2027/i)).toBeInTheDocument();
       fireEvent.click(within(dialog).getByRole('button', { name: /Mes anterior/i }));
       expect(within(dialog).getByText(/diciembre de 2026/i)).toBeInTheDocument();
       fireEvent.click(within(dialog).getByRole('button', { name: /Mes anterior/i }));
@@ -161,20 +161,20 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
       // Reopen and test Today button
-      fireEvent.click(screen.getByRole('button', { name: /20.*noviembre.*2026/i }));
+      fireEvent.click(screen.getByRole('button', { name: /nov 20, 2026/i }));
       const reopened = await screen.findByRole('dialog');
       fireEvent.click(within(reopened).getByRole('button', { name: /^Hoy$/i }));
       expect(onSelectDate).toHaveBeenCalledWith(getTodayIso());
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
       // Reopen and close via Escape
-      fireEvent.click(screen.getByRole('button', { name: /20.*noviembre.*2026/i }));
+      fireEvent.click(screen.getByRole('button', { name: /nov 20, 2026/i }));
       await screen.findByRole('dialog');
       fireEvent.keyDown(window, { key: 'Escape' });
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
       // Reopen and close via outside click
-      fireEvent.click(screen.getByRole('button', { name: /20.*noviembre.*2026/i }));
+      fireEvent.click(screen.getByRole('button', { name: /nov 20, 2026/i }));
       await screen.findByRole('dialog');
       fireEvent.mouseDown(screen.getByTestId('outside-area'));
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -236,9 +236,9 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       expect(screen.getByText('Eggs')).toBeInTheDocument();
 
       // Uncheck Eggs
-      fireEvent.click(screen.getByLabelText(/select eggs/i));
+      fireEvent.click(screen.getByLabelText(/seleccionar eggs/i));
       expect(screen.getByLabelText(/select oats/i)).toBeChecked();
-      expect(screen.getByLabelText(/select eggs/i)).not.toBeChecked();
+      expect(screen.getByLabelText(/seleccionar eggs/i)).not.toBeChecked();
 
       // Copy Selected
       fireEvent.click(screen.getByRole('button', { name: /copy selected/i }));
@@ -275,7 +275,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       render(<CopyFromDateDrawer open targetDate="2026-11-20" onClose={onClose} />);
 
       await waitFor(() => expect(screen.getByText('Chicken Rice')).toBeInTheDocument());
-      fireEvent.click(screen.getByLabelText(/select whey shake/i));
+      fireEvent.click(screen.getByLabelText(/seleccionar whey shake/i));
 
       fireEvent.click(screen.getByRole('button', { name: /copiar todo/i }));
 
@@ -563,7 +563,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       render(<MealSlotsView />);
 
       await screen.findByText('Rolled Oats');
-      fireEvent.click(screen.getByRole('button', { name: /^select$/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^seleccionar$/i }));
 
       // Check Oats and Boiled Egg, leave Black Coffee unchecked
       fireEvent.click(screen.getByLabelText(/select rolled oats/i));
@@ -613,7 +613,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       const { container } = render(<MealSlotsView />);
 
       await screen.findByText('Chicken Breast');
-      fireEvent.click(screen.getByRole('button', { name: /^select$/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^seleccionar$/i }));
 
       fireEvent.click(screen.getByLabelText(/select chicken breast/i));
       fireEvent.click(screen.getByLabelText(/select jasmine rice/i));
@@ -636,7 +636,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       expect(await db.foodLogs.where('date').equals('2026-11-22').count()).toBe(0);
 
       // Re-select Broccoli & Chicken Breast and Delete Selected
-      fireEvent.click(screen.getByRole('button', { name: /^select$/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^seleccionar$/i }));
       fireEvent.click(screen.getByLabelText(/select chicken breast/i));
       fireEvent.click(screen.getByLabelText(/select broccoli/i));
 
@@ -696,7 +696,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
       render(<MealSlotsView />);
 
       await screen.findByText('Oats');
-      fireEvent.click(screen.getByRole('button', { name: /^select$/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^seleccionar$/i }));
       fireEvent.click(screen.getByRole('button', { name: /^Seleccionar todo$/i }));
 
       expect(screen.getByLabelText(/select oats/i)).toBeChecked();
@@ -718,7 +718,7 @@ describe('Task 6: Calendar Date Picker, Copy From Date & Multi-Select Save as Re
 
       await screen.findByText('Steak');
       expect(screen.queryByTestId('multi-select-action-bar')).not.toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /^select$/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /^seleccionar$/i })).toBeInTheDocument();
     });
   });
 });

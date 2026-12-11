@@ -963,7 +963,7 @@ describe('FoodSearchDrawer component', () => {
     await waitFor(() => {
       expect(screen.getByText('Protein Overnight Oats')).toBeInTheDocument();
     });
-    expect(screen.getByText(/^recipe$/i)).toBeInTheDocument();
+    expect(screen.getByText(/^receta$/i)).toBeInTheDocument();
 
     // Pin the custom recipe and verify it appears under Pinned tab when query is cleared
     fireEvent.click(screen.getByRole('button', { name: /pin protein overnight oats/i }));
@@ -1003,7 +1003,7 @@ describe('FoodSearchDrawer component', () => {
     });
 
     // 1-tap quick log (+) on Egg McMuffin logs immediately without closing drawer
-    const quickLogMcMuffin = screen.getByRole('button', { name: /quick log egg mcmuffin/i });
+    const quickLogMcMuffin = screen.getByRole('button', { name: /registrar rápido egg mcmuffin/i });
     fireEvent.click(quickLogMcMuffin);
 
     await waitFor(async () => {
@@ -1324,7 +1324,7 @@ describe('FoodSearchDrawer component', () => {
     expect(toArraySpy).not.toHaveBeenCalled();
 
     // Quick-log Egg McMuffin without scanning db.foodLogs.toArray()
-    fireEvent.click(screen.getByRole('button', { name: /quick log egg mcmuffin/i }));
+    fireEvent.click(screen.getByRole('button', { name: /registrar rápido egg mcmuffin/i }));
     await waitFor(async () => {
       expect(await db.foodLogs.count()).toBe(1);
       expect(useLoggerStore.getState().undoToast).not.toBeNull();

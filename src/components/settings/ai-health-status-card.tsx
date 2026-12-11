@@ -124,7 +124,7 @@ export function AiHealthStatusCard() {
             {status.configured ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--macro-carbs)]">
                 <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Yes</span>
+                <span>Sí</span>
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--neutral-over)]">
@@ -148,15 +148,15 @@ export function AiHealthStatusCard() {
             {status.reachable ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--macro-carbs)]">
                 <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Reachable</span>
+                <span>Disponible</span>
               </span>
             ) : hasTested ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--neutral-over)]">
                 <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Unreachable</span>
+                <span>Sin conexión</span>
               </span>
             ) : (
-              <span className="text-[11px] text-muted-foreground">Untested</span>
+              <span className="text-[11px] text-muted-foreground">Sin verificar</span>
             )}
           </div>
 
@@ -164,7 +164,7 @@ export function AiHealthStatusCard() {
             <div className="pt-1 text-[11px] text-[var(--neutral-over)] bg-card p-2.5 rounded-xl space-y-1">
               <p className="break-all">{status.error}</p>
               <p className="text-muted-foreground">
-                Verify <span className="font-mono">AI_BASE_URL</span>, <span className="font-mono">AI_API_KEY</span>, and <span className="font-mono">AI_MODEL</span> en el servidor y volvé a probar la conexión.
+                Revisá <span className="font-mono">AI_BASE_URL</span>, <span className="font-mono">AI_API_KEY</span> y <span className="font-mono">AI_MODEL</span> en el servidor y volvé a probar la conexión.
               </p>
             </div>
           )}

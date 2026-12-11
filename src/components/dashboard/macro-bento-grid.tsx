@@ -142,7 +142,7 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
           buttonClassName="px-3 py-1.5 sm:py-1 text-xs sm:text-[11px]"
           options={[
             { value: 'daily', id: 'hero-daily-tab', label: "Hoy" },
-            { value: 'weekly', id: 'hero-weekly-tab', label: '7-Day' },
+            { value: 'weekly', id: 'hero-weekly-tab', label: '7 días' },
           ]}
         />
       </div>
@@ -166,12 +166,12 @@ export function MacroBentoGrid({ summary, weeklyDays = [], onSelectDate, classNa
                 />
               </div>
               <div className="text-xs font-medium text-muted-foreground mt-0.5">
-                {calories.overTarget ? 'Surplus' : "Restantes"}
+                {calories.overTarget ? 'Por encima' : 'Restantes'}
               </div>
             </div>
 
             <div className="relative flex items-center justify-center hero-arc-box shrink-0">
-              <svg viewBox={`0 0 ${size} ${size}`} className="w-full h-full overflow-visible" aria-label={`Consumo de ${calories.consumed} of ${calories.target} kcal`}>
+              <svg viewBox={`0 0 ${size} ${size}`} className="w-full h-full overflow-visible" aria-label={`Consumo de ${calories.consumed} de ${calories.target} kcal`}>
                 <circle
                   cx={cx} cy={cy} r={radius} fill="none" stroke="var(--surface-sub)" strokeWidth={strokeWidth}
                   strokeDasharray={`${arcSpan} ${circumference}`} strokeLinecap="round" transform={`rotate(150 ${cx} ${cy})`}

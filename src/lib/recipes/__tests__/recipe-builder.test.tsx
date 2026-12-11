@@ -353,7 +353,7 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
       expect(useLoggerStore.getState().activeSheet).toBe('search');
 
       // Test delete entry
-      const deleteBtn = screen.getByRole('button', { name: /delete greek yogurt/i });
+      const deleteBtn = screen.getByRole('button', { name: /eliminar greek yogurt/i });
       await act(async () => {
         fireEvent.click(deleteBtn);
       });
@@ -471,7 +471,7 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
       });
 
       // Clicking Log on card opens RecipePortionPickerModal instead of immediately logging 1 serving
-      const logBtn = screen.getByRole('button', { name: /log protein shake/i });
+      const logBtn = screen.getByRole('button', { name: /registrar protein shake/i });
       await act(async () => {
         fireEvent.click(logBtn);
       });
@@ -627,7 +627,7 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
       fireEvent.click(screen.getByRole('button', { name: /por 100 g/i }));
 
       // Search foodsCache custom food via ingredient search
-      const searchInput = screen.getByPlaceholderText(/search foods to add as ingredient/i);
+      const searchInput = screen.getByPlaceholderText(/buscá un alimento para agregar/i);
       fireEvent.change(searchInput, { target: { value: 'Secret Adobo' } });
 
       const cachedResult = await screen.findByText('Secret Adobo Sauce');
@@ -734,7 +734,7 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
 
       // Switch to Custom Foods tab
       const customFoodsTab = screen.getByRole('tab', {
-        name: /custom foods/i,
+        name: /alimentos personalizados/i,
       });
       fireEvent.click(customFoodsTab);
       expect(customFoodsTab).toHaveAttribute('aria-selected', 'true');
@@ -939,7 +939,7 @@ describe('Recipe Builder, Date Copy & Unified Log Views', () => {
       fireEvent.click(per100gBtn);
 
       // Search and add Large Egg
-      const searchInput = screen.getByPlaceholderText(/search foods to add as ingredient/i);
+      const searchInput = screen.getByPlaceholderText(/buscá un alimento para agregar/i);
       fireEvent.change(searchInput, { target: { value: 'Egg' } });
 
       const foodResult = await screen.findByText('Large Egg');

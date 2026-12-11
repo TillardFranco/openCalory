@@ -203,7 +203,7 @@ describe('Task 13: Manifest, Service Worker & PwaRegister', () => {
       const banner = screen.getByRole('status');
       expect(banner).toBeInTheDocument();
       expect(banner.textContent?.toLowerCase()).toMatch(/sin conexión/i);
-      expect(banner.textContent?.toLowerCase()).toMatch(/staples/i);
+      expect(banner.textContent?.toLowerCase()).toMatch(/catálogo/i);
     });
 
     it('updates status when online and offline window events fire', () => {

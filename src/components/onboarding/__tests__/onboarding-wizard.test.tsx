@@ -91,7 +91,7 @@ describe('OnboardingWizard & Gate', () => {
     fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
 
     // Step 2: Your Goal & Pace
-    expect(screen.getByRole('heading', { name: /what are you aiming for/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /cuál es tu objetivo/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Bajar de peso/i }));
     fireEvent.click(screen.getByRole('button', { name: /Ritmo gradual/i }));
 
@@ -175,7 +175,7 @@ describe('OnboardingWizard & Gate', () => {
     fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
     fireEvent.click(screen.getByRole('button', { name: /Continuar/i }));
 
-    expect(screen.getByText(/Ideas de comidas con IA/i)).toBeInTheDocument();
+    expect(screen.getByText(/preferencias sirven para personalizar las sugerencias de IA/i)).toBeInTheDocument();
   });
 
   it('persists onboardingDismissedAt and localStorage marker when clicking Skip for now', async () => {
