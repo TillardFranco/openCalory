@@ -4,7 +4,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'openCalory',
     short_name: 'openCalory',
-    description: 'Offline-first, adherence-neutral calorie & macro tracking PWA',
+    description: 'Registro de calorías y macros disponible sin conexión',
+    lang: 'es-AR',
     start_url: '/',
     display: 'standalone',
     background_color: '#121316',

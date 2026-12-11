@@ -468,7 +468,7 @@ describe('Task 10: AI Meal Scanner Sheet & HITL Review', () => {
     expect(screen.queryByTestId('ai-meal-scanner-sheet')).not.toBeInTheDocument();
 
     // Open sheet via quick action dock
-    fireEvent.click(screen.getByRole('button', { name: /open quick actions/i }));
+    fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
     const aiScanAction = screen.getByRole('button', { name: /ai meal scan/i });
     fireEvent.click(aiScanAction);
 

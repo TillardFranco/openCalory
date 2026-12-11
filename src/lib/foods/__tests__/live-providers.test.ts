@@ -655,6 +655,43 @@ describe('live-providers and unified food API routes', () => {
   });
 
   describe('searchLiveProviders edge cases', () => {
+    it('filters the Open Food Facts index to Argentina and keeps the country on the product', async () => {
+      const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+        const url = new URL(String(input));
+        if (url.hostname === 'search.openfoodfacts.org') {
+          return makeJsonResponse({ hits: [{ code: '77905741' }] });
+        }
+        if (url.pathname === '/api/v2/product/77905741.json') {
+          return makeJsonResponse({
+            status: 1,
+            product: {
+              product_name: 'Jorgito alfajor cookie',
+              product_name_es: 'Alfajor Jorgito',
+              brands: 'Jorgito',
+              countries_tags: ['en:argentina'],
+              nutriments: {
+                'energy-kcal_100g': 404,
+                proteins_100g: 5.8,
+                carbohydrates_100g: 60,
+                fat_100g: 14.9,
+              },
+            },
+          });
+        }
+        if (url.hostname === 'api.nal.usda.gov') return makeJsonResponse({ foods: [] });
+        throw new Error(`Unexpected fetch URL: ${url}`);
+      });
+
+      const result = await searchLiveProviders('alfajor', { region: 'AR' });
+      expect(result.partialError).toBeUndefined();
+      expect(result.items).toMatchObject([{ id: 'off:77905741', name: 'Alfajor Jorgito', brand: 'Jorgito', region: 'AR' }]);
+      const indexUrls = fetchMock.mock.calls
+        .map(([input]) => new URL(String(input)))
+        .filter((url) => url.hostname === 'search.openfoodfacts.org');
+      expect(indexUrls.map((url) => url.searchParams.get('q')))
+        .toEqual(['alfajor countries:"en:argentina"']);
+    });
+
     it('queries regional + world OFF hosts when region is specified and surfaces partialError on provider failure', async () => {
       const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
         const url = String(input);

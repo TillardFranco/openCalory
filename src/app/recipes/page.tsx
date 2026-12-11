@@ -202,7 +202,7 @@ export default function RecipesPage() {
         <StaggerItem>
           <header className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-tight truncate">Recipes</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-tight truncate">Recetas</h1>
               <p className="text-xs text-muted-foreground mt-0.5 truncate">Saved recipes &amp; custom foods</p>
             </div>
             <div className="flex items-center gap-2 shrink-0">

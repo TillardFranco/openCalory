@@ -12,7 +12,7 @@ describe('SettingsPage', () => {
       </ThemeProvider>
     );
 
-    expect(screen.getByText('Settings & Preferences')).toBeInTheDocument();
+    expect(screen.getByText('Ajustes y preferencias')).toBeInTheDocument();
     expect(screen.getByText('Theme & Appearance')).toBeInTheDocument();
     expect(screen.getByText('Goals & TDEE Calculator')).toBeInTheDocument();
     expect(screen.getByText('Data Backup & Restore')).toBeInTheDocument();

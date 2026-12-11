@@ -563,7 +563,8 @@ describe('Open Food Facts Adapter & Barcode Waterfall', () => {
 
     test('CORE_OFF_REGION_QUOTAS totals 115k-140k with every region <= 15% of total', () => {
       const entries = Object.entries(CORE_OFF_REGION_QUOTAS);
-      expect(entries.length).toBe(24);
+      expect(entries.length).toBe(25);
+      expect(CORE_OFF_REGION_QUOTAS.AR).toBeGreaterThan(0);
       const total = entries.reduce((sum, [, cap]) => sum + cap, 0);
       expect(total).toBeGreaterThanOrEqual(115_000);
       expect(total).toBeLessThanOrEqual(140_000);

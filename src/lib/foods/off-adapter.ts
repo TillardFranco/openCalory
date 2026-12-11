@@ -57,6 +57,7 @@ export interface OffProduct {
   code?: string;
   product_name?: string;
   product_name_en?: string;
+  product_name_es?: string;
   generic_name?: string;
   brands?: string;
   brand_owner?: string;
@@ -142,7 +143,14 @@ export function parseOffProduct(barcode: string, payload: unknown): FoodItem | n
   const cleanBarcode = barcode.trim();
   const nutriments = (product.nutriments && typeof product.nutriments === 'object' ? product.nutriments : {}) as OffNutriments;
 
-  const rawName = product.product_name || product.product_name_en || product.generic_name;
+  const countryTags = Array.isArray(product.countries_tags)
+    ? product.countries_tags.filter((tag) => typeof tag === 'string').map((tag) => tag.toLowerCase())
+    : [];
+  const isArgentina = countryTags.includes('en:argentina');
+  const spanishName = isArgentina && typeof product.product_name_es === 'string'
+    ? product.product_name_es.trim()
+    : undefined;
+  const rawName = spanishName || product.product_name || product.product_name_en || product.generic_name;
   const name = typeof rawName === 'string' && rawName.trim() ? rawName.trim() : 'Unknown Food';
   const rawBrand = product.brands || product.brand_owner;
   const brand = typeof rawBrand === 'string' && rawBrand.trim() ? rawBrand.trim() : undefined;
@@ -202,11 +210,9 @@ export function parseOffProduct(barcode: string, payload: unknown): FoodItem | n
     fiber: round2(Math.max(0, pick('fiber') ?? 0)),
   };
 
-  const region =
-    Array.isArray(product.countries_tags) &&
-    product.countries_tags.some((tag) => typeof tag === 'string' && tag.toLowerCase().includes('philippines'))
-      ? 'PH'
-      : undefined;
+  const region = isArgentina ? 'AR'
+    : countryTags.some((tag) => tag.includes('philippines')) ? 'PH'
+    : undefined;
 
   const { option: offOption, servingWeightGrams } = extractOffServingOption(product, basis);
   const metricUnit = basis === 'per100ml' ? 'ml' : 'g';

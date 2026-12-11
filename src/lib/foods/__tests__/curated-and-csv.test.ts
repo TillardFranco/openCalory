@@ -62,7 +62,8 @@ describe('curated food packs in data/curated/', () => {
           `Missing region for ${parsed.id} in ${file}`
         ).toBe(true);
 
-        expect(parsed.accuracyTier, `Expected accuracyTier 3 for ${parsed.id} in ${file}`).toBe(3);
+        expect(parsed.accuracyTier, `Unexpected accuracy tier for ${parsed.id} in ${file}`)
+          .toBe(parsed.source === 'off' ? 4 : 3);
 
         const { calories, protein, carbs, fat, fiber } = parsed.nutrientsPerBasis;
         expect(calories).toBeGreaterThanOrEqual(0);

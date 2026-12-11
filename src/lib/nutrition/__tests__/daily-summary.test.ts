@@ -564,20 +564,20 @@ describe('aggregateDailySummary & Adherence-Neutral Analytics', () => {
       render(React.createElement(HomePage));
 
       // Header & MacroFactor Pics 1-4 dashboard checks
-      expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Inicio' })).toBeInTheDocument();
       expect(screen.getByText('openCalory')).toBeInTheDocument();
       expect(screen.getByText('Daily Nutrition')).toBeInTheDocument();
       expect(screen.getByText('Food Logging')).toBeInTheDocument();
       expect(screen.getByText('7-Day Pace')).toBeInTheDocument();
       expect(screen.getByText('7D Bank')).toBeInTheDocument();
-      expect(screen.getByText('Logged Entries')).toBeInTheDocument();
+      expect(screen.getByText('Comidas registradas')).toBeInTheDocument();
 
       expect(screen.queryByText('Breakfast')).not.toBeInTheDocument();
       expect(screen.queryByText('Lunch')).not.toBeInTheDocument();
       expect(screen.queryByText('Dinner')).not.toBeInTheDocument();
       expect(screen.queryByText('Snacks')).not.toBeInTheDocument();
 
-      const loggedSection = screen.getByRole('region', { name: 'Logged Entries' });
+      const loggedSection = screen.getByRole('region', { name: 'Comidas registradas' });
       expect(within(loggedSection).getByText('No entries logged yet')).toBeInTheDocument();
 
       // Date navigation: click previous day
@@ -647,7 +647,7 @@ describe('aggregateDailySummary & Adherence-Neutral Analytics', () => {
 
       render(React.createElement(HomePage));
 
-      const loggedSection = screen.getByRole('region', { name: 'Logged Entries' });
+      const loggedSection = screen.getByRole('region', { name: 'Comidas registradas' });
       await waitFor(() => {
         expect(within(loggedSection).getByText('Grilled Salmon')).toBeInTheDocument();
         expect(within(loggedSection).getByText('Oatmeal Bowl')).toBeInTheDocument();

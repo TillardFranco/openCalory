@@ -43,9 +43,9 @@ const EMPTY_LEGACY_ALIAS_MAP = new Map<string, string>();
 const MAX_HISTORY_LOGS = 500;
 
 const HISTORY_TABS = [
-  { id: 'recents', label: 'Recents' },
-  { id: 'frequent', label: 'Frequent' },
-  { id: 'pinned', label: 'Pinned' },
+  { id: 'recents', label: 'Recientes' },
+  { id: 'frequent', label: 'Frecuentes' },
+  { id: 'pinned', label: 'Favoritos' },
 ] as const;
 
 export function clearOnlineSearchCache(): void {
@@ -223,11 +223,11 @@ function FoodSearchContent({
     setOnlineError(null);
 
     try {
-      const params = new URLSearchParams({ q: trimmedQuery, online: '1', limit: '35' });
+      const params = new URLSearchParams({ q: trimmedQuery, online: '1', limit: '35', region: 'AR' });
       const res = await fetch(`/api/foods/search?${params.toString()}`, { signal: ac.signal });
       if (ac.signal.aborted || !isMountedRef.current) return;
       if (!res.ok) {
-        setOnlineError('Online search unavailable. Showing local & cached matches.');
+        setOnlineError('La búsqueda en línea no está disponible. Se muestran los resultados guardados.');
         setIsOnlineLoading(false);
         return;
       }
@@ -236,11 +236,11 @@ function FoodSearchContent({
       const items = Array.isArray(data?.items) ? data.items : [];
       onlineQueryCache.set(normKey, items);
       setOnlineResults(items);
-      if (data?.partialError) setOnlineError(data.partialError);
+      if (data?.partialError) setOnlineError('No se pudo consultar una de las fuentes en línea.');
       setIsOnlineLoading(false);
     } catch {
       if (ac.signal.aborted || !isMountedRef.current) return;
-      setOnlineError('Online search unavailable. Showing local & cached matches.');
+      setOnlineError('La búsqueda en línea no está disponible. Se muestran los resultados guardados.');
       setIsOnlineLoading(false);
     }
   }, []);
@@ -283,7 +283,7 @@ function FoodSearchContent({
 
     const executeSearch = () => {
       if (ac.signal.aborted) return;
-      searchClientCatalog(trimmed, { limit: 35, signal: ac.signal })
+      searchClientCatalog(trimmed, { limit: 35, region: 'AR', signal: ac.signal })
         .then((res) => {
           if (ac.signal.aborted || !isMountedRef.current) return;
           React.startTransition(() => {
@@ -406,11 +406,14 @@ function FoodSearchContent({
     const combinedFoods = deduplicateSearchResults(
       [...localMergedFoods, ...(onlineSearchEnabled ? onlineResults : [])],
       legacyAliasMap
-    ).slice(0, 48);
+    );
+    const foodPriority = (food: FoodItem) =>
+      food.source === 'custom_food' || food.source === 'custom_barcode' ? 2 : Number(food.region === 'AR');
+    combinedFoods.sort((a, b) => foodPriority(b) - foodPriority(a));
 
     return [
       ...matchingRecipes.map((recipe) => ({ kind: 'recipe' as const, recipe, ...(lastPortionMap.get(`recipe:${recipe.id}`) ?? {}) })),
-      ...combinedFoods.map((food) => ({ kind: 'food' as const, food, ...(lastPortionMap.get(`food:${food.id}`) ?? {}) })),
+      ...combinedFoods.slice(0, 48).map((food) => ({ kind: 'food' as const, food, ...(lastPortionMap.get(`food:${food.id}`) ?? {}) })),
     ];
   }, [
     query, activeTab, frequentEntries, pinnedEntries, recentEntries, cachedFoods,
@@ -707,7 +710,7 @@ function FoodSearchContent({
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Food Search"
+      aria-label="Búsqueda de alimentos"
       data-testid="food-search-drawer"
       initial={isTestEnvironment() ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -732,7 +735,7 @@ function FoodSearchContent({
               <button
                 type="button"
                 onClick={handleBackToResults}
-                aria-label="Back to search results"
+                aria-label="Volver a los resultados"
                 className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub mr-0.5"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -744,9 +747,9 @@ function FoodSearchContent({
             )}
             <div>
               <h2 style={{ viewTransitionName: 'selected-food-header' }} className="text-sm font-semibold text-foreground line-clamp-1">
-                {selectedFood ? selectedFood.name : 'Search Foods'}
+                {selectedFood ? selectedFood.name : 'Buscá un alimento'}
               </h2>
-              <p className="text-[11px] text-muted-foreground">Logging for {effectiveDate}</p>
+              <p className="text-[11px] text-muted-foreground">Fecha del registro: {effectiveDate}</p>
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -754,7 +757,7 @@ function FoodSearchContent({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close food search"
+              aria-label="Cerrar búsqueda"
               className="touch-target tactile-press p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-surface-sub"
             >
               <X className="w-5 h-5" aria-hidden="true" />
@@ -785,8 +788,8 @@ function FoodSearchContent({
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
               <input
                 type="text"
-                aria-label="Search foods"
-                placeholder="Search foods, brands, or staples..."
+                aria-label="Buscar alimentos"
+                placeholder="Buscá por alimento o marca"
                 value={query}
                 onChange={(e) => handleQueryChange(e.target.value)}
                 autoFocus
@@ -796,7 +799,7 @@ function FoodSearchContent({
                 <button
                   type="button"
                   onClick={() => handleQueryChange('')}
-                  aria-label="Clear search query"
+                  aria-label="Borrar búsqueda"
                   className="touch-target absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5"
                 >
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -805,7 +808,7 @@ function FoodSearchContent({
             </div>
 
             {!trimmedQuery && (
-              <div role="tablist" aria-label="Food history tabs" className="shrink-0 grid grid-cols-3 gap-1 p-1 rounded-xl bg-surface-sub border border-border">
+              <div role="tablist" aria-label="Historial de alimentos" className="shrink-0 grid grid-cols-3 gap-1 p-1 rounded-xl bg-surface-sub border border-border">
                 {HISTORY_TABS.map((tab) => (
                   <button
                     key={tab.id}
@@ -833,7 +836,7 @@ function FoodSearchContent({
                 {isOnlineLoading ? (
                   <>
                     <Loader2 className="w-3 h-3 animate-spin text-[var(--macro-calories)] shrink-0" aria-hidden="true" />
-                    <span className="text-muted-foreground">Searching online food databases...</span>
+                    <span className="text-muted-foreground">Buscando en línea…</span>
                   </>
                 ) : (
                   <div className="flex items-center justify-between gap-2 w-full">
@@ -846,7 +849,7 @@ function FoodSearchContent({
                       }}
                       className="tactile-press shrink-0 px-2 py-0.5 rounded-full bg-surface-sub border border-border text-[11px] font-semibold text-foreground hover:bg-surface-elevated"
                     >
-                      Retry
+                      Reintentar
                     </button>
                   </div>
                 )}
@@ -884,7 +887,7 @@ function FoodSearchContent({
                         className="tactile-press w-full py-2 px-3 rounded-xl bg-surface-sub border border-border hover:bg-accent hover:border-border-focus text-xs font-semibold text-foreground flex items-center justify-center gap-1.5 transition-colors"
                       >
                         <Globe className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                        <span>Search online</span>
+                        <span>Buscar en línea</span>
                       </button>
                     </div>
                   )}
@@ -900,15 +903,15 @@ function FoodSearchContent({
                   <p>
                     {trimmedQuery
                       ? onlineSearchEnabled
-                        ? 'No matching foods found.'
-                        : 'No matching offline foods found. Online food search is paused in Local-Only Mode (you can enable it anytime in Settings).'
+                        ? 'No encontramos alimentos que coincidan.'
+                        : 'No encontramos coincidencias sin conexión. Podés habilitar la búsqueda en línea desde Ajustes.'
                       : activeTab === 'pinned'
-                        ? 'No pinned foods or recipes yet. Tap the pin button on any item to save it here.'
+                        ? 'Todavía no tenés favoritos. Tocá el ícono de chinche para guardar un alimento o una receta.'
                         : activeTab === 'frequent'
-                          ? 'No frequent logs in the last 60 days yet.'
+                          ? 'Todavía no hay registros frecuentes de los últimos 60 días.'
                           : onlineSearchEnabled
-                            ? 'Search offline catalog, regional foods, or online databases above.'
-                            : 'Search your offline catalog and custom foods above.'}
+                            ? 'Buscá en el catálogo o consultá más resultados en línea.'
+                            : 'Buscá en el catálogo sin conexión o entre tus alimentos personalizados.'}
                   </p>
                   {onlineSearchEnabled && trimmedQuery && !onlineQueryCache.has(normalizedQuery) && (
                     <button
@@ -917,7 +920,7 @@ function FoodSearchContent({
                       className="tactile-press mt-1 py-1.5 px-3.5 rounded-full bg-surface-sub border border-border hover:bg-accent text-xs font-semibold text-foreground inline-flex items-center gap-1.5"
                     >
                       <Globe className="w-3.5 h-3.5 text-[var(--macro-calories)]" aria-hidden="true" />
-                      <span>Search online</span>
+                      <span>Buscar en línea</span>
                     </button>
                   )}
                 </div>

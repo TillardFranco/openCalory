@@ -1,0 +1,354 @@
+[
+  {
+    "id": "off:7790040613607",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7790040613607",
+    "name": "Alfajor blanco",
+    "brand": "Bon o Bon",
+    "category": "Alfajores",
+    "aliases": [
+      "Alfajor Blanco"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 40,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 40,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 507,
+      "protein": 7.5,
+      "carbs": 63,
+      "fat": 25,
+      "fiber": 1.4
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 32,
+      "saturatedFatG": 12,
+      "sodiumMg": 130
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:77905741",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "77905741",
+    "name": "Alfajor Jorgito",
+    "brand": "Jorgito",
+    "category": "Alfajores",
+    "aliases": [],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 55,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 55,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 403.64,
+      "protein": 5.82,
+      "carbs": 60,
+      "fat": 14.91,
+      "fiber": 1.64
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 36.36,
+      "saturatedFatG": 8,
+      "sodiumMg": 112.73
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7798138290990",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7798138290990",
+    "name": "Dulce de leche",
+    "brand": "La Vauquita",
+    "category": "Lácteos",
+    "aliases": [],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 20,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 20,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 340,
+      "protein": 6,
+      "carbs": 65,
+      "fat": 6,
+      "fiber": 0
+    },
+    "micronutrientsPerBasis": {
+      "saturatedFatG": 4
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7790742624109",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7790742624109",
+    "name": "Dulce de leche sin lactosa",
+    "brand": "La Serenísima",
+    "category": "Lácteos",
+    "aliases": [
+      "Dulce de Leche Zero Lactosa"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 20,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 20,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 310,
+      "protein": 6,
+      "carbs": 55,
+      "fat": 7,
+      "fiber": 0
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 46.5,
+      "saturatedFatG": 4.5,
+      "sodiumMg": 155
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7790742625304",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7790742625304",
+    "name": "Dulce de leche clásico",
+    "brand": "La Serenísima",
+    "category": "Lácteos",
+    "aliases": [
+      "Dulce de leche clásico"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 20,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 20,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 310,
+      "protein": 5.5,
+      "carbs": 55,
+      "fat": 7,
+      "fiber": 0
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 44,
+      "saturatedFatG": 5,
+      "sodiumMg": 155
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7790580124960",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7790580124960",
+    "name": "Chocolate con leche y maní",
+    "brand": "Arcor",
+    "category": "Chocolates",
+    "aliases": [
+      "Chocolate Leche y Maní"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 25,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 25,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 540,
+      "protein": 8.5,
+      "carbs": 55,
+      "fat": 32,
+      "fiber": 2.3
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 53,
+      "saturatedFatG": 16,
+      "sodiumMg": 83
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7790236001300",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7790236001300",
+    "name": "Tapas para empanadas criollas",
+    "brand": "La Salteña",
+    "category": "Masas",
+    "aliases": [],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingOptions": [
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 303.57,
+      "protein": 6.43,
+      "carbs": 46.43,
+      "fat": 9.64,
+      "fiber": 2.5
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 0,
+      "saturatedFatG": 5.36,
+      "sodiumMg": 664.29
+    },
+    "updatedAt": 1796947200000
+  },
+  {
+    "id": "off:7790045824893",
+    "source": "off",
+    "accuracyTier": 4,
+    "region": "AR",
+    "barcode": "7790045824893",
+    "name": "Frutigran con chips de chocolate",
+    "brand": "Granix",
+    "category": "Galletitas",
+    "aliases": [
+      "Frutigran Chisps de Chocolate"
+    ],
+    "basis": "per100g",
+    "servingSize": 100,
+    "servingUnit": "g",
+    "servingWeightGrams": 30,
+    "servingOptions": [
+      {
+        "id": "serving",
+        "label": "Porción",
+        "unit": "serving",
+        "grams": 30,
+        "defaultAmount": 1
+      },
+      {
+        "id": "g",
+        "label": "g",
+        "unit": "g",
+        "grams": 1,
+        "defaultAmount": 100
+      }
+    ],
+    "nutrientsPerBasis": {
+      "calories": 421,
+      "protein": 10,
+      "carbs": 66,
+      "fat": 13,
+      "fiber": 4
+    },
+    "micronutrientsPerBasis": {
+      "sugarG": 18,
+      "saturatedFatG": 2.3,
+      "sodiumMg": 276
+    },
+    "updatedAt": 1796947200000
+  }
+]

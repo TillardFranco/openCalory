@@ -57,7 +57,7 @@ describe('AppShell', () => {
 
     expect(screen.getByText('Body')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /open quick actions/i }));
+    fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
     expect(screen.getByRole('button', { name: /ai meal scan/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /barcode scan/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /quick search/i })).toBeInTheDocument();
@@ -72,7 +72,7 @@ describe('AppShell', () => {
       </AppShell>
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /open quick actions/i }));
+    fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
     const aiScanButton = screen.getByRole('button', { name: /ai meal scan/i });
     fireEvent.click(aiScanButton);
 
@@ -88,7 +88,7 @@ describe('AppShell', () => {
       </AppShell>
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /open quick actions/i }));
+    fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
     expect(screen.getByRole('button', { name: /ai meal scan/i })).toBeInTheDocument();
 
     const closeButton = screen.getByRole('button', { name: /close quick actions/i });
@@ -103,7 +103,7 @@ describe('AppShell', () => {
       </AppShell>
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /open quick actions/i }));
+    fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
     const quickAddButton = screen.getByRole('button', { name: /quick add macros/i });
     fireEvent.click(quickAddButton);
 
@@ -192,16 +192,16 @@ describe('AppShell', () => {
     );
 
     const nav = screen.getByTestId('bottom-nav');
-    expect(nav).toHaveTextContent(/dashboard/i);
-    expect(nav).toHaveTextContent(/food log/i);
-    expect(nav).toHaveTextContent(/trends/i);
-    expect(nav).toHaveTextContent(/recipes/i);
-    expect(nav).not.toHaveTextContent(/settings/i);
+    expect(nav).toHaveTextContent(/inicio/i);
+    expect(nav).toHaveTextContent(/diario/i);
+    expect(nav).toHaveTextContent(/tendencias/i);
+    expect(nav).toHaveTextContent(/recetas/i);
+    expect(nav).not.toHaveTextContent(/ajustes/i);
 
-    expect(screen.getByRole('link', { name: /trends/i })).toHaveAttribute('href', '/trends');
-    expect(screen.getByRole('link', { name: /recipes/i })).toHaveAttribute('href', '/recipes');
+    expect(screen.getByRole('link', { name: /tendencias/i })).toHaveAttribute('href', '/trends');
+    expect(screen.getByRole('link', { name: /recetas/i })).toHaveAttribute('href', '/recipes');
 
-    fireEvent.click(screen.getByRole('button', { name: /open quick actions/i }));
+    fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
     const weighInBtn = screen.getByRole('button', { name: /log weigh-in/i });
     expect(weighInBtn).toBeInTheDocument();
 
@@ -330,13 +330,13 @@ describe('AppShell', () => {
 
     render(<TrendsPage />);
 
-    expect(screen.getByRole('heading', { name: /^trends$/i })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /search for a food/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^tendencias$/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /buscar un alimento/i })).not.toBeInTheDocument();
 
-    const trendsLink = screen.getByRole('link', { name: /trends/i });
+    const trendsLink = screen.getByRole('link', { name: /tendencias/i });
     expect(trendsLink).toHaveAttribute('aria-current', 'page');
 
-    const settingsLink = screen.getByRole('link', { name: /^settings$/i });
+    const settingsLink = screen.getByRole('link', { name: /^ajustes$/i });
     expect(settingsLink).toHaveAttribute('href', '/settings');
   });
 
@@ -350,10 +350,10 @@ describe('AppShell', () => {
     for (const page of pages) {
       mockUsePathname.mockReturnValue(page.path);
       const { unmount } = render(page.node);
-      const settingsLink = screen.getByRole('link', { name: /^settings$/i });
+      const settingsLink = screen.getByRole('link', { name: /^ajustes$/i });
       expect(settingsLink).toHaveAttribute('href', '/settings');
 
-      const searchStripBtn = screen.queryByRole('button', { name: /search for a food/i });
+      const searchStripBtn = screen.queryByRole('button', { name: /buscar un alimento/i });
       if (page.hasSearchStrip) {
         expect(searchStripBtn).toBeInTheDocument();
       } else {

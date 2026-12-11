@@ -262,7 +262,7 @@ export default function HomePage() {
           >
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline gap-2.5">
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground truncate">Dashboard</h1>
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground truncate">Inicio</h1>
                 <span className="text-xs font-medium text-muted-foreground hidden sm:inline">openCalory</span>
               </div>
               <div className="flex items-center gap-1.5 min-w-0 mt-1">
@@ -432,7 +432,7 @@ export default function HomePage() {
               <section aria-labelledby="logged-entries-heading" className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
                   <div className="flex items-baseline gap-2">
-                    <h2 id="logged-entries-heading" className="text-base font-bold tracking-tight text-foreground">Logged Entries</h2>
+                    <h2 id="logged-entries-heading" className="text-base font-bold tracking-tight text-foreground">Comidas registradas</h2>
                     {sortedLogs.length > 0 && (
                       <span className="text-xs font-medium text-muted-foreground tabular-nums">
                         {sortedLogs.length} {sortedLogs.length === 1 ? 'item' : 'items'}

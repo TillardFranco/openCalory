@@ -434,7 +434,7 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
 
     render(<FoodSearchDrawer open onClose={vi.fn()} searchDebounceMs={0} />);
 
-    const input = screen.getByPlaceholderText(/search/i);
+    const input = screen.getByPlaceholderText(/buscá por alimento o marca/i);
     fireEvent.change(input, { target: { value: 'quinoa special' } });
 
     await waitFor(() => {
@@ -446,7 +446,7 @@ describe('Local-Only Mode boot bypass, settings re-auth, and UI gating', () => {
       await new Promise((r) => setTimeout(r, 30));
     });
     expect(fetchMock).not.toHaveBeenCalled();
-    expect(screen.queryByRole('button', { name: /search online/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /buscar en línea/i })).not.toBeInTheDocument();
 
     // Now allow online food search while staying in Local-Only Mode
     act(() => {

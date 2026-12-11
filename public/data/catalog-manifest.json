@@ -1,10 +1,10 @@
 {
-  "version": "2026.11.25",
+  "version": "2026.11.25-ar.1",
   "tier": "core",
-  "sha256": "56e02788ae3c9a8827c76fce6c5addbe8a8143f948f0d4b5396019077bbaf769",
-  "builtAt": "2026-11-25T00:01:48.128Z",
-  "foodCount": 130362,
-  "gzipBytes": 21154213,
-  "rawBytes": 87441408,
+  "sha256": "f0e1591f64011e61e571ec2e312e3bbece7f42a46519bb100e83709935d36c08",
+  "builtAt": "2026-12-11T17:48:53.778Z",
+  "foodCount": 130369,
+  "gzipBytes": 20994149,
+  "rawBytes": 87461888,
   "license": "ODbL-1.0"
 }

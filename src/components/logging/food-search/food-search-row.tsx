@@ -64,9 +64,9 @@ export const FoodSearchRow = React.memo(function FoodSearchRow({
           <span className="text-xs font-semibold text-foreground line-clamp-1 group-hover:text-foreground">
             {itemName}
           </span>
-          {itemRegion === 'PH' && (
-            <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-md font-semibold bg-emerald-500/15 text-emerald-500 shrink-0">
-              PH
+          {(itemRegion === 'AR' || itemRegion === 'PH') && (
+            <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-md font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-300 shrink-0">
+              {itemRegion === 'AR' ? 'Argentina' : itemRegion}
             </span>
           )}
           {isRecipe ? (

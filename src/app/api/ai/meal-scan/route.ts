@@ -84,6 +84,8 @@ async function handlePost(request: Request) {
 
   const promptText = [
     'Output JSON immediately without extended thinking.',
+    'Recognize Argentine dishes and vocabulary when supported by the meal input. Examples: empanadas de carne, milanesa a la napolitana, locro, choripán, and medialunas. Use Argentine Spanish for ingredient names and grams for portion weights.',
+    'Distinguish regional preparations when the input supports it. Treat hidden ingredients, cooking oil, and portion size as estimates. Never infer a brand from the dish alone.',
     trimmedImage
       ? 'Decompose this meal image into non-overlapping whole-food/ingredient components (do NOT double-count composite dishes; split bun, patty, cheese, sauce, oils).'
       : 'Decompose this meal description into non-overlapping whole-food/ingredient components (do NOT double-count composite dishes; split bun, patty, cheese, sauce, oils).',

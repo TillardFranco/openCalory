@@ -233,7 +233,7 @@ describe('DiaryEntriesView, DiaryViewToggle, MealCategoryPill & MealCategorySele
     ]);
 
     const { unmount } = render(<HomePage />);
-    const homeSection = screen.getByRole('region', { name: 'Logged Entries' });
+    const homeSection = screen.getByRole('region', { name: 'Comidas registradas' });
     await within(homeSection).findByText('Eggs Benedict');
 
     // Home defaults to Timeline with compact meal pills

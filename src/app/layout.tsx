@@ -23,8 +23,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "openCalory - Adherence-Neutral Macro & Calorie Tracker",
-  description: "100% free, offline-first calorie and macro tracking with AI meal scanning and adherence-neutral analytics.",
+  title: "openCalory | Registro de calorías y macros",
+  description: "Registrá tus comidas, calorías y macros sin conexión. Identificá ingredientes a partir de una foto si activás el escaneo con IA.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -70,7 +70,7 @@ export default function RootLayout({
 
   return (
     <html
-      lang="en"
+      lang="es-AR"
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >

@@ -18,7 +18,7 @@ const LIVE_CACHE_MAX_ENTRIES = 500;
 const PROVIDER_TIMEOUT_MS = 6_000;
 const OFF_USER_AGENT = 'openCalory/1.0 (https://opencalory.local)';
 const OFF_FIELDS =
-  'code,product_name,product_name_en,generic_name,brands,brand_owner,countries_tags,nutriments,product_quantity_unit,serving_quantity_unit,serving_quantity,serving_size';
+  'code,product_name,product_name_en,product_name_es,generic_name,brands,brand_owner,countries_tags,nutriments,product_quantity_unit,serving_quantity_unit,serving_quantity,serving_size';
 const OFF_HEADERS = { 'User-Agent': OFF_USER_AGENT, Accept: 'application/json' };
 const LUCENE_SPECIAL_CHARS_RE = /[+\-!(){}[\]^"~*?:\\/|&]/g;
 const VALID_OFF_BARCODE_RE = /^\d{8,14}$/;
@@ -162,7 +162,7 @@ function mapOffProductsToFoodItems(rawProducts: unknown[], regionTag?: string): 
 export async function searchOffIndexProducts(
   query: string,
   signal?: AbortSignal,
-  _region?: string,
+  region?: string,
   limit = MAX_OFF_INDEX_PRODUCT_FETCHES
 ): Promise<Array<OffProduct & { code: string }>> {
   const trimmed = query.trim();
@@ -172,7 +172,9 @@ export async function searchOffIndexProducts(
     : MAX_OFF_INDEX_PRODUCT_FETCHES;
 
   const url = new URL('https://search.openfoodfacts.org/search');
-  url.searchParams.set('q', trimmed.replace(LUCENE_SPECIAL_CHARS_RE, '\\$&'));
+  const escapedQuery = trimmed.replace(LUCENE_SPECIAL_CHARS_RE, '\\$&');
+  const inArgentina = region?.trim().toUpperCase() === 'AR';
+  url.searchParams.set('q', inArgentina ? `${escapedQuery} countries:"en:argentina"` : escapedQuery);
   url.searchParams.set('page_size', '12');
   url.searchParams.set('fields', 'code,obsolete');
 
@@ -223,6 +225,11 @@ async function fetchOffHostSearch(host: string, query: string, regionTag: string
 
 async function searchOffLive(query: string, region?: string, signal?: AbortSignal): Promise<FoodItem[]> {
   const cleanRegion = (region ?? '').trim().toLowerCase();
+  if (cleanRegion === 'ar') {
+    const local = await searchOffIndexProducts(query, signal, 'AR');
+    if (local.length > 0) return mapOffProductsToFoodItems(local, 'AR');
+    return mapOffProductsToFoodItems(await searchOffIndexProducts(query, signal));
+  }
   const regionTag = /^[a-z]{2}$/.test(cleanRegion) && cleanRegion !== 'us' ? cleanRegion.toUpperCase() : undefined;
   try {
     if (!regionTag) return await fetchOffHostSearch('world.openfoodfacts.org', query, undefined, signal);

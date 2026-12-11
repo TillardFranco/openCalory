@@ -49,12 +49,12 @@ export default function SettingsPage() {
               className="touch-target lg:hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full liquid-pill-glass text-xs font-semibold text-foreground"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Back</span>
+              <span>Volver</span>
             </Link>
           </div>
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Settings &amp; Preferences
+              Ajustes y preferencias
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
               {isLocalOnly

@@ -12,7 +12,8 @@ describe('Task 13: Manifest, Service Worker & PwaRegister', () => {
       const m = manifest();
       expect(m.name).toBe('openCalory');
       expect(m.short_name).toBe('openCalory');
-      expect(m.description).toBe('Offline-first, adherence-neutral calorie & macro tracking PWA');
+      expect(m.description).toBe('Registro de calorías y macros disponible sin conexión');
+      expect(m.lang).toBe('es-AR');
       expect(m.start_url).toBe('/');
       expect(m.display).toBe('standalone');
       expect(m.background_color).toBe('#121316');

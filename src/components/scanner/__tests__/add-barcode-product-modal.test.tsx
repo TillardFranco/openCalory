@@ -657,7 +657,7 @@ describe('Task 8: Barcode Scanner & Missing-Barcode Creator', () => {
         </AppShell>
       );
 
-      fireEvent.click(screen.getByRole('button', { name: /open quick actions/i }));
+      fireEvent.click(screen.getByRole('button', { name: /abrir acciones rápidas/i }));
       const barcodeAction = screen.getByRole('button', { name: /barcode scan/i });
       fireEvent.click(barcodeAction);
 

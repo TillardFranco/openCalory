@@ -32,11 +32,11 @@ interface SidebarNavItem {
 }
 
 const SIDEBAR_ITEMS: SidebarNavItem[] = [
-  { label: "Dashboard", href: "/", icon: LayoutGrid },
-  { label: "Food Log", href: "/log", icon: Apple },
-  { label: "Trends", href: "/trends", icon: TrendingUp },
-  { label: "Recipes", href: "/recipes", icon: UtensilsCrossed },
-  { label: "Settings", href: "/settings", icon: Settings },
+  { label: "Inicio", href: "/", icon: LayoutGrid },
+  { label: "Diario", href: "/log", icon: Apple },
+  { label: "Tendencias", href: "/trends", icon: TrendingUp },
+  { label: "Recetas", href: "/recipes", icon: UtensilsCrossed },
+  { label: "Ajustes", href: "/settings", icon: Settings },
 ];
 
 export function DesktopSidebar({
@@ -77,7 +77,7 @@ export function DesktopSidebar({
   return (
     <aside
       data-testid="desktop-sidebar"
-      aria-label="Primary Navigation"
+      aria-label="Navegación principal"
       style={{ viewTransitionName: "desktop-sidebar" }}
       className="hidden lg:flex lg:flex-col lg:w-[228px] lg:shrink-0 lg:sticky lg:top-3 lg:m-3 lg:h-[calc(100dvh-1.5rem)] rounded-3xl surface-floating-bar px-3.5 py-5 justify-between gap-5"
     >
@@ -112,7 +112,7 @@ export function DesktopSidebar({
             whileHover={{ scale: 1.02, y: -1 }}
             whileTap={{ scale: 0.96 }}
             transition={SPRING_SNAPPY}
-            aria-label="Open quick actions"
+            aria-label="Abrir acciones rápidas"
             className="group w-full h-10 px-4 rounded-full liquid-pill-primary text-xs font-semibold flex items-center justify-center gap-2"
           >
             <Plus className="w-4 h-4 stroke-[2.5] transition-transform duration-300 group-hover:rotate-90" aria-hidden="true" />
@@ -128,7 +128,7 @@ export function DesktopSidebar({
             whileHover={{ scale: 1.015 }}
             whileTap={{ scale: 0.98 }}
             transition={SPRING_SNAPPY}
-            aria-label="Search for a food"
+            aria-label="Buscar un alimento"
             className="w-full h-9 px-3 rounded-full liquid-input-well text-muted-foreground hover:text-foreground text-xs flex items-center gap-2 transition-colors"
           >
             <Search className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -155,11 +155,11 @@ export function DesktopSidebar({
               whileHover={{ scale: 1.02, y: -1 }}
               whileTap={{ scale: 0.96 }}
               transition={SPRING_SNAPPY}
-              aria-label="Open barcode camera"
+              aria-label="Escanear código de barras"
               className="h-8 px-2.5 rounded-full liquid-pill-glass text-muted-foreground hover:text-foreground text-[11px] font-medium flex items-center justify-center gap-1.5"
             >
               <ScanBarcode className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Barcode</span>
+              <span>Código</span>
             </motion.button>
             {!isLocalOnly && (
               <motion.button
@@ -171,18 +171,18 @@ export function DesktopSidebar({
                 whileHover={{ scale: 1.02, y: -1 }}
                 whileTap={{ scale: 0.96 }}
                 transition={SPRING_SNAPPY}
-                aria-label="Open photo scanner"
+                aria-label="Escanear comida con IA"
                 className="h-8 px-2.5 rounded-full liquid-pill-glass text-foreground text-[11px] font-semibold flex items-center justify-center gap-1.5"
               >
                 <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>AI Scan</span>
+                <span>Foto con IA</span>
               </motion.button>
             )}
           </div>
         </div>
 
         {/* Navigation Links with Shared-Element Gliding Active Pill */}
-        <nav aria-label="Sidebar Navigation" className="space-y-1">
+        <nav aria-label="Navegación lateral" className="space-y-1">
           {SIDEBAR_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = isItemActive(item.href);

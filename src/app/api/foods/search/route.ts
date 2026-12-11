@@ -69,13 +69,16 @@ async function handleGet(request: NextRequest): Promise<NextResponse> {
     signal: request.signal,
   });
 
-  const merged = deduplicateSearchResults([...catalogItems, ...liveResult.items]).slice(0, limit);
+  const merged = deduplicateSearchResults([...catalogItems, ...liveResult.items]);
+  if (region?.toUpperCase() === 'AR') {
+    merged.sort((a, b) => Number(b.region === 'AR') - Number(a.region === 'AR'));
+  }
   const providersUsed = ['catalog', ...liveResult.providersUsed];
   const combinedPartialError = [catalogError, liveResult.partialError].filter(Boolean).join(' ');
 
   return NextResponse.json(
     {
-      items: merged,
+      items: merged.slice(0, limit),
       source: 'catalog+live' as const,
       ...(combinedPartialError ? { partialError: combinedPartialError } : {}),
       providersUsed,

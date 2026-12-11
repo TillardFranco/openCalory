@@ -24,7 +24,7 @@ export const CORE_OFF_REGION_QUOTAS: Record<string, number> = {
   JP: 7000, KR: 5000, TW: 3000, HK: 2500,
   GB: 9000, FR: 9000, DE: 9000, ES: 6000, IT: 6000, NL: 4500,
   AU: 6000, NZ: 3000, CA: 6000, IN: 5000, MX: 4000, BR: 4000,
-  US: 10000, GLOBAL: 6000,
+  AR: 2500, US: 10000, GLOBAL: 6000,
 };
 
 const COUNTRY_TAG_TO_ISO: Record<string, string> = {
@@ -34,12 +34,14 @@ const COUNTRY_TAG_TO_ISO: Record<string, string> = {
   'en:germany': 'DE', 'en:spain': 'ES', 'en:italy': 'IT', 'en:netherlands': 'NL',
   'en:australia': 'AU', 'en:new-zealand': 'NZ', 'en:canada': 'CA', 'en:india': 'IN',
   'en:mexico': 'MX', 'en:brazil': 'BR', 'en:united-states': 'US', 'en:switzerland': 'CH',
+  'en:argentina': 'AR',
 };
 
 const OFF_BULK_CSV_GZ_URL = 'https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz';
 
 function detectOffRegion(countriesTags: unknown): string {
   if (Array.isArray(countriesTags)) {
+    if (countriesTags.some((tag) => typeof tag === 'string' && tag.toLowerCase() === 'en:argentina')) return 'AR';
     for (const tag of countriesTags) {
       if (typeof tag === 'string' && COUNTRY_TAG_TO_ISO[tag.toLowerCase()]) return COUNTRY_TAG_TO_ISO[tag.toLowerCase()];
     }
