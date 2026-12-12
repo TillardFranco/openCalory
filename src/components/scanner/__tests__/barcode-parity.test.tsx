@@ -52,7 +52,7 @@ describe('Task 8: Barcode Countable Servings Parity & Standalone CustomFoodModal
     fireEvent.click(screen.getByRole('button', { name: /Buscar/i }));
 
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: /pack \(25g\)/i })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /paquete \(25g\)/i })).toBeInTheDocument()
     );
     expect(screen.getByText(/120 kcal/i)).toBeInTheDocument(); // 1 pack = 25g = 120 kcal
 
@@ -62,7 +62,7 @@ describe('Task 8: Barcode Countable Servings Parity & Standalone CustomFoodModal
     expect(screen.getByText(/480 kcal/i)).toBeInTheDocument();
 
     // Switch back to pack (25g) and set 2 packs = 240 kcal
-    fireEvent.click(screen.getByRole('button', { name: /pack \(25g\)/i }));
+    fireEvent.click(screen.getByRole('button', { name: /paquete \(25g\)/i }));
     expect(screen.getByLabelText(/cantidad de la porción/i)).toHaveValue(1);
     fireEvent.change(screen.getByLabelText(/cantidad de la porción/i), { target: { value: '2' } });
     expect(screen.getByText(/240 kcal/i)).toBeInTheDocument();
@@ -115,7 +115,7 @@ describe('Task 8: Barcode Countable Servings Parity & Standalone CustomFoodModal
     await waitFor(() =>
       expect(screen.getByText('Local Protein Bar Deluxe')).toBeInTheDocument()
     );
-    expect(screen.getByRole('button', { name: /bar \(50g\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /barra \(50g\)/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^g$/i })).toBeInTheDocument();
     expect(screen.getByText(/220 kcal/i)).toBeInTheDocument();
   });
@@ -362,7 +362,7 @@ describe('Task 8: Barcode Countable Servings Parity & Standalone CustomFoodModal
     fireEvent.change(screen.getByLabelText(/^Calorías$/i), { target: { value: '480' } });
     fireEvent.click(screen.getByRole('button', { name: /Guardar alimento/i }));
     expect(await db.foodsCache.count()).toBe(0);
-    expect(screen.getByText(/weight.*countable/i)).toBeInTheDocument();
+    expect(screen.getByText(/peso en g de esta porción/i)).toBeInTheDocument();
 
     // Provide 25g per pack and save per-100g nutrition
     fireEvent.change(screen.getByLabelText(/peso de la porción/i), { target: { value: '25' } });
@@ -430,7 +430,7 @@ describe('Task 8: Barcode Countable Servings Parity & Standalone CustomFoodModal
 
     expect(screen.getByText(/valores nutricionales \(por 100\s*g\)/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^Calorías$/i)).toHaveValue(480);
-    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('pack');
+    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('paquete');
     expect(screen.getByLabelText(/peso de la porción/i)).toHaveValue(25);
 
     fireEvent.click(screen.getByRole('button', { name: /Guardar alimento/i }));
