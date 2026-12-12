@@ -189,7 +189,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
           <div className="grid grid-cols-4 gap-2 text-center">
             <div className="bg-surface-sub border border-border rounded-xl p-2">
               <span className="text-[10px] text-[var(--macro-protein)] font-semibold block">
-                Protein
+                Proteínas
               </span>
               <span className="text-xs font-semibold tabular-nums text-foreground">
                 {scaledNutrition.macros.protein}g
@@ -197,7 +197,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
             </div>
             <div className="bg-surface-sub border border-border rounded-xl p-2">
               <span className="text-[10px] text-[var(--macro-carbs)] font-semibold block">
-                Carbs
+                Carbohidratos
               </span>
               <span className="text-xs font-semibold tabular-nums text-foreground">
                 {scaledNutrition.macros.carbs}g
@@ -205,7 +205,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
             </div>
             <div className="bg-surface-sub border border-border rounded-xl p-2">
               <span className="text-[10px] text-[var(--macro-fat)] font-semibold block">
-                Fat
+                Grasas
               </span>
               <span className="text-xs font-semibold tabular-nums text-foreground">
                 {scaledNutrition.macros.fat}g
@@ -213,7 +213,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
             </div>
             <div className="bg-surface-sub border border-border rounded-xl p-2">
               <span className="text-[10px] text-[var(--macro-fiber)] font-semibold block">
-                Fiber
+                Fibra
               </span>
               <span className="text-xs font-semibold tabular-nums text-foreground">
                 {scaledNutrition.macros.fiber}g
