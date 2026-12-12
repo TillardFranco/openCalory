@@ -1,0 +1,522 @@
+{
+  "Garlic (Raw)": ["Ajo (crudo)", "ajos"],
+  "Garlic (Cooked)": ["Ajo (cocido)", "ajos"],
+  "Lentils (Boiled)": ["Lentejas (hervidas)", "lenteja"],
+  "Lentils (Raw)": ["Lentejas (crudas)", "lenteja"],
+  "Lentils (Dry)": ["Lentejas secas", "lenteja"],
+  "Chickpeas (garbanzo Beans, Bengal Gram) (Boiled)": ["Garbanzos (hervidos)", "garbanzo"],
+  "Chickpeas (garbanzo Beans, Bengal Gram), Mature Seeds (Raw)": ["Garbanzos secos (crudos)", "garbanzo"],
+  "Lettuce (Raw)": ["Lechuga (cruda)", "lechugas"],
+  "Lettuce, Iceberg (Raw)": ["Lechuga capuchina (cruda)", "lechuga iceberg"],
+  "Oats (Raw)": ["Avena (cruda)", "avena"],
+  "Oats (Includes foods for USDA's Food Distribution Program)": ["Avena", "avena"],
+  "Milk, Fat Free (skim)": ["Leche descremada", "leche"],
+  "Milk, Low Fat (1%)": ["Leche parcialmente descremada (1% de grasa)", "leche"],
+  "Milk, Reduced Fat (2%)": ["Leche parcialmente descremada (2% de grasa)", "leche"],
+  "Milk, Dry Whole": ["Leche entera en polvo", "leche"],
+  "Potato, Nfs (Baked)": ["Papa al horno", "papas", "patata"],
+  "Potatoes, Cooked Without Skin, Flesh, With Salt (Boiled)": ["Papa hervida sin cáscara, con sal", "papas"],
+  "Bananas (Raw)": [
+    "Banana (cruda)",
+    "bananas",
+    "plátano",
+    "plátanos"
+  ],
+  "Bananas, Overripe (Raw)": [
+    "Banana muy madura (cruda)",
+    "bananas maduras"
+  ],
+  "Carrots (Raw)": [
+    "Zanahoria (cruda)",
+    "zanahorias"
+  ],
+  "Carrots, Mature (Raw)": [
+    "Zanahoria madura (cruda)",
+    "zanahorias"
+  ],
+  "Carrots, No Added Fat (Cooked)": [
+    "Zanahoria cocida sin grasa agregada",
+    "zanahorias"
+  ],
+  "Whole Egg (Raw)": [
+    "Huevo entero (crudo)",
+    "huevos",
+    "huevo de gallina"
+  ],
+  "Whole Egg (Hard-Boiled)": [
+    "Huevo duro",
+    "huevos duros",
+    "huevo hervido"
+  ],
+  "Whole Egg (Scrambled)": [
+    "Huevo revuelto",
+    "huevos revueltos"
+  ],
+  "Whole Egg, Omelet (Cooked)": [
+    "Huevo en omelette",
+    "omelet",
+    "huevos"
+  ],
+  "Egg White (Raw)": [
+    "Clara de huevo (cruda)",
+    "claras"
+  ],
+  "Egg White (Cooked)": [
+    "Clara de huevo (cocida)",
+    "claras"
+  ],
+  "Egg White, No Added Fat (Cooked)": [
+    "Clara de huevo cocida sin grasa agregada",
+    "claras"
+  ],
+  "Egg Yolk (Raw)": [
+    "Yema de huevo (cruda)",
+    "yemas"
+  ],
+  "Egg Yolk, Chicken (Cooked)": [
+    "Yema de huevo (cocida)",
+    "yemas"
+  ],
+  "Apple (Raw)": [
+    "Manzana (cruda)",
+    "manzanas"
+  ],
+  "Apples, Fuji, With Skin (Raw)": [
+    "Manzana Fuji con cáscara (cruda)",
+    "manzanas"
+  ],
+  "Apples, Gala, With Skin (Raw)": [
+    "Manzana Gala con cáscara (cruda)",
+    "manzanas"
+  ],
+  "Apples, Without Skin (Raw)": [
+    "Manzana sin cáscara (cruda)",
+    "manzanas"
+  ],
+  "Apricots (Raw)": [
+    "Damasco (crudo)",
+    "damascos",
+    "albaricoque"
+  ],
+  "Arugula (Raw)": [
+    "Rúcula (cruda)",
+    "rucula"
+  ],
+  "Asparagus (Raw)": [
+    "Espárragos (crudos)",
+    "espárrago"
+  ],
+  "Asparagus, No Added Fat (Cooked)": [
+    "Espárragos cocidos sin grasa agregada",
+    "espárrago"
+  ],
+  "Avocado, Hass, Peeled (Raw)": [
+    "Palta Hass sin cáscara (cruda)",
+    "paltas",
+    "aguacate"
+  ],
+  "Avocados, California (Raw)": [
+    "Palta de California (cruda)",
+    "paltas",
+    "aguacate"
+  ],
+  "Avocados, Florida (Raw)": [
+    "Palta de Florida (cruda)",
+    "paltas",
+    "aguacate"
+  ],
+  "Barley, Pearled (Cooked)": [
+    "Cebada perlada (cocida)",
+    "cebada"
+  ],
+  "Barley, Pearled (Raw)": [
+    "Cebada perlada (cruda)",
+    "cebada"
+  ],
+  "Beets (Raw)": [
+    "Remolacha (cruda)",
+    "remolachas"
+  ],
+  "Beets, No Added Fat (Cooked)": [
+    "Remolacha cocida sin grasa agregada",
+    "remolachas"
+  ],
+  "Black Beans, Mature Seeds (Raw)": [
+    "Porotos negros secos (crudos)",
+    "poroto negro",
+    "frijoles negros"
+  ],
+  "Blackberries (Raw)": [
+    "Moras (crudas)",
+    "mora"
+  ],
+  "Blueberries (Raw)": [
+    "Arándanos (crudos)",
+    "arándano"
+  ],
+  "Broccoli (Raw)": [
+    "Brócoli (crudo)",
+    "brocoli"
+  ],
+  "Broccoli, Drained (Boiled)": [
+    "Brócoli hervido y escurrido",
+    "brocoli"
+  ],
+  "Broccoli, No Added Fat (Cooked)": [
+    "Brócoli cocido sin grasa agregada",
+    "brocoli"
+  ],
+  "Brown Rice (Cooked)": [
+    "Arroz integral (cocido)",
+    "arroz integral"
+  ],
+  "Brussels Sprouts (Raw)": [
+    "Repollitos de Bruselas (crudos)",
+    "coles de bruselas"
+  ],
+  "Bulgur (Cooked)": [
+    "Trigo burgol (cocido)",
+    "bulgur"
+  ],
+  "Cabbage (Raw)": [
+    "Repollo (crudo)",
+    "repollos"
+  ],
+  "Cabbage, Drained (Boiled)": [
+    "Repollo hervido y escurrido",
+    "repollos"
+  ],
+  "Cassava (Cooked)": [
+    "Mandioca (cocida)",
+    "yuca"
+  ],
+  "Cassava (Raw)": [
+    "Mandioca (cruda)",
+    "yuca"
+  ],
+  "Cassava (manioc) (Raw)": [
+    "Mandioca (cruda)",
+    "yuca"
+  ],
+  "Cauliflower (Raw)": [
+    "Coliflor (cruda)",
+    "coliflores"
+  ],
+  "Cauliflower, Drained (Boiled)": [
+    "Coliflor hervida y escurrida",
+    "coliflores"
+  ],
+  "Cauliflower, No Added Fat (Cooked)": [
+    "Coliflor cocida sin grasa agregada",
+    "coliflores"
+  ],
+  "Celery (Cooked)": [
+    "Apio (cocido)",
+    "apio"
+  ],
+  "Celery (Raw)": [
+    "Apio (crudo)",
+    "apio"
+  ],
+  "Chard (Cooked)": [
+    "Acelga (cocida)",
+    "acelgas"
+  ],
+  "Chard (Raw)": [
+    "Acelga (cruda)",
+    "acelgas"
+  ],
+  "Swiss Chard (Raw)": [
+    "Acelga (cruda)",
+    "acelgas"
+  ],
+  "Cherries (Raw)": [
+    "Cerezas (crudas)",
+    "cereza"
+  ],
+  "Chicken (Raw)": [
+    "Pollo (crudo)",
+    "pollo"
+  ],
+  "Chicken Breast, Meat and Skin (Raw)": [
+    "Pechuga de pollo con piel (cruda)",
+    "pechuga",
+    "pollo"
+  ],
+  "Chicken Fillet (Grilled)": [
+    "Filete de pollo a la plancha",
+    "pollo"
+  ],
+  "Chicken Leg (Raw)": [
+    "Pata de pollo (cruda)",
+    "patas de pollo"
+  ],
+  "Chicken Thigh, Meat and Skin (Raw)": [
+    "Muslo de pollo con piel (crudo)",
+    "muslos"
+  ],
+  "Chicken Wing (Raw)": [
+    "Ala de pollo (cruda)",
+    "alitas",
+    "alas"
+  ],
+  "Cilantro (Raw)": [
+    "Cilantro (crudo)",
+    "cilantro"
+  ],
+  "Clementines (Raw)": [
+    "Clementina (cruda)",
+    "clementinas",
+    "mandarina"
+  ],
+  "Corn (Raw)": [
+    "Choclo (crudo)",
+    "maíz",
+    "choclos"
+  ],
+  "Corn, No Added Fat (Cooked)": [
+    "Choclo cocido sin grasa agregada",
+    "maíz",
+    "choclos"
+  ],
+  "Couscous (Cooked)": [
+    "Cuscús (cocido)",
+    "cuscus"
+  ],
+  "Cucumber (Raw)": [
+    "Pepino (crudo)",
+    "pepinos"
+  ],
+  "Cucumber (Cooked)": [
+    "Pepino (cocido)",
+    "pepinos"
+  ],
+  "Cucumber, Peeled (Raw)": [
+    "Pepino sin cáscara (crudo)",
+    "pepinos"
+  ],
+  "Cucumber, With Peel (Raw)": [
+    "Pepino con cáscara (crudo)",
+    "pepinos"
+  ],
+  "Eggplant (Raw)": [
+    "Berenjena (cruda)",
+    "berenjenas"
+  ],
+  "Eggplant, No Added Fat (Cooked)": [
+    "Berenjena cocida sin grasa agregada",
+    "berenjenas"
+  ],
+  "Fava Beans (Cooked)": [
+    "Habas (cocidas)",
+    "haba"
+  ],
+  "Figs (Raw)": [
+    "Higos (crudos)",
+    "higo"
+  ],
+  "Fish (Raw)": [
+    "Pescado (crudo)",
+    "pescados"
+  ],
+  "Pears (Raw)": [
+    "Pera (cruda)",
+    "peras"
+  ],
+  "Pear, With Skin (Raw)": [
+    "Pera con cáscara (cruda)",
+    "peras"
+  ],
+  "Peas, Split (Boiled)": [
+    "Arvejas partidas (hervidas)",
+    "arveja"
+  ],
+  "Peas, Split (Raw)": [
+    "Arvejas partidas (crudas)",
+    "arveja"
+  ],
+  "Peppers, Bell, Orange (Raw)": [
+    "Morrón naranja (crudo)",
+    "morrones",
+    "pimiento"
+  ],
+  "Pineapple (Raw)": [
+    "Ananá (crudo)",
+    "ananá",
+    "piña"
+  ],
+  "Plums (Raw)": [
+    "Ciruela (cruda)",
+    "ciruelas"
+  ],
+  "Potato, Nfs (Boiled)": [
+    "Papa hervida",
+    "papas",
+    "patata"
+  ],
+  "Pumpkin (Raw)": [
+    "Zapallo (crudo)",
+    "calabaza",
+    "zapallos"
+  ],
+  "Pumpkin (Cooked)": [
+    "Zapallo (cocido)",
+    "calabaza",
+    "zapallos"
+  ],
+  "Pumpkin, Drained (Boiled)": [
+    "Zapallo hervido y escurrido",
+    "calabaza"
+  ],
+  "Quinoa (Cooked)": [
+    "Quinoa (cocida)",
+    "quinua"
+  ],
+  "Radishes (Raw)": [
+    "Rabanitos (crudos)",
+    "rabanito",
+    "rábano"
+  ],
+  "Raspberries (Raw)": [
+    "Frambuesas (crudas)",
+    "frambuesa"
+  ],
+  "Red Cabbage (Cooked)": [
+    "Repollo colorado (cocido)",
+    "repollo morado"
+  ],
+  "Red Peppers, Bell (Raw)": [
+    "Morrón rojo (crudo)",
+    "morrones",
+    "pimiento rojo"
+  ],
+  "Rice, Nfs (Cooked)": [
+    "Arroz (cocido)",
+    "arroz"
+  ],
+  "Soybeans (Cooked)": [
+    "Soja (cocida)",
+    "porotos de soja"
+  ],
+  "Spinach (Raw)": [
+    "Espinaca (cruda)",
+    "espinacas"
+  ],
+  "Spinach, No Added Fat (Cooked)": [
+    "Espinaca cocida sin grasa agregada",
+    "espinacas"
+  ],
+  "Squash, Winter, Butternut (Raw)": [
+    "Zapallo anco (crudo)",
+    "calabaza",
+    "zapallo"
+  ],
+  "Strawberries (Raw)": [
+    "Frutilla (cruda)",
+    "frutillas",
+    "fresa",
+    "fresas"
+  ],
+  "Sweet Corn, White (Raw)": [
+    "Choclo blanco (crudo)",
+    "maíz",
+    "choclos"
+  ],
+  "Sweet Corn, Yellow (Raw)": [
+    "Choclo amarillo (crudo)",
+    "maíz",
+    "choclos"
+  ],
+  "Sweet Peppers, Green (Raw)": [
+    "Morrón verde (crudo)",
+    "morrones",
+    "pimiento verde"
+  ],
+  "Sweet Peppers, Red (Raw)": [
+    "Morrón rojo (crudo)",
+    "morrones",
+    "pimiento rojo"
+  ],
+  "Sweet Peppers, Yellow (Raw)": [
+    "Morrón amarillo (crudo)",
+    "morrones",
+    "pimiento amarillo"
+  ],
+  "Sweet Potato (Raw)": [
+    "Batata (cruda)",
+    "batatas",
+    "boniato"
+  ],
+  "Sweet Potato (Boiled)": [
+    "Batata (hervida)",
+    "batatas",
+    "boniato"
+  ],
+  "Tangerine (Raw)": [
+    "Mandarina (cruda)",
+    "mandarinas"
+  ],
+  "Tangerines, (mandarin Oranges) (Raw)": [
+    "Mandarina (cruda)",
+    "mandarinas"
+  ],
+  "Tomatoes (Raw)": [
+    "Tomate (crudo)",
+    "tomates"
+  ],
+  "Tomatoes (Cooked)": [
+    "Tomate (cocido)",
+    "tomates"
+  ],
+  "Tomatoes, Grape (Raw)": [
+    "Tomate uva (crudo)",
+    "tomates"
+  ],
+  "Watercress (Raw)": [
+    "Berro (crudo)",
+    "berros"
+  ],
+  "Watercress (Cooked)": [
+    "Berro (cocido)",
+    "berros"
+  ],
+  "Watermelon (Raw)": [
+    "Sandía (cruda)",
+    "sandias"
+  ],
+  "White Beans (Raw)": [
+    "Porotos blancos (crudos)",
+    "poroto blanco",
+    "alubias"
+  ],
+  "White Beans (Boiled)": [
+    "Porotos blancos (hervidos)",
+    "poroto blanco",
+    "alubias"
+  ],
+  "White Mushrooms (Raw)": [
+    "Champiñones blancos (crudos)",
+    "champiñón",
+    "hongos"
+  ],
+  "White Onions (Raw)": [
+    "Cebolla blanca (cruda)",
+    "cebollas"
+  ],
+  "Yellow Onions (Raw)": [
+    "Cebolla amarilla (cruda)",
+    "cebollas"
+  ],
+  "Sweet Onions (Raw)": [
+    "Cebolla dulce (cruda)",
+    "cebollas"
+  ],
+  "White Rice (Cooked)": [
+    "Arroz blanco (cocido)",
+    "arroz"
+  ],
+  "White Rice, No Added Fat (Cooked)": [
+    "Arroz blanco cocido sin grasa agregada",
+    "arroz"
+  ]
+}

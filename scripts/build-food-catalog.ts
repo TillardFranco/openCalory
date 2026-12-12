@@ -14,6 +14,7 @@ import { nationalTablesAdapter } from './catalog-adapters/national-tables';
 import { menuStatOpenNoshAdapter } from './catalog-adapters/menustat-opennosh';
 import { offFoodRepoAdapter } from './catalog-adapters/off-foodrepo';
 import { curatedAdapter } from './catalog-adapters/curated';
+import { localizeFoodName } from '@/lib/foods/spanish-food-names';
 
 const BATCH_SIZE = 400;
 
@@ -64,7 +65,7 @@ export async function compileCatalogToSqlite(
 
     for (let i = 0; i < foods.length; i += BATCH_SIZE) {
       const statements: InStatement[] = foods.slice(i, i + BATCH_SIZE).map((item) => {
-        const r = foodItemToCatalogRow(item);
+        const r = foodItemToCatalogRow(localizeFoodName(item));
         return {
           sql: INSERT_FOOD_SQL,
           args: [

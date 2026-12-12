@@ -16,6 +16,7 @@
     "food-db:build": "npx tsx scripts/build-food-catalog.ts --tier=core",
     "food-db:build:expanded": "npx tsx scripts/build-food-catalog.ts --tier=expanded",
     "food-db:pull": "npx tsx scripts/pull-food-catalog.ts",
+    "food-db:localize": "npx tsx scripts/localize-food-catalog.ts",
     "food-db:audit": "cargo run --release --manifest-path tools/catalog-dedup/Cargo.toml -- audit --input public/data/food-catalog.db.gz",
     "food-db:dedup": "cargo run --release --manifest-path tools/catalog-dedup/Cargo.toml -- compact --input public/data/food-catalog.db.gz --output-gz public/data/food-catalog.db.gz --manifest public/data/catalog-manifest.json",
     "rust:fts-ranker": "node scripts/build-fts-ranker-wasm.mjs"

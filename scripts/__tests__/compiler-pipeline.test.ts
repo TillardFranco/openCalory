@@ -539,7 +539,12 @@ describe('Compiler Pipeline — compileCatalogToSqlite End-to-End', () => {
       });
       expect(eggRes.rows).toHaveLength(1);
       const eggItem = catalogRowToFoodItem(eggRes.rows[0] as unknown as CatalogFoodRow);
-      expect(eggItem.name).toBe('Whole Egg (Raw)');
+      expect(eggItem.name).toBe('Huevo entero (crudo)');
+      const spanishEggRes = await client.execute({
+        sql: 'SELECT f.id FROM foods f JOIN foods_fts fts ON fts.rowid = f.rowid WHERE foods_fts MATCH ?',
+        args: ['huevos*'],
+      });
+      expect(spanishEggRes.rows.map((row) => row.id)).toEqual([eggItem.id]);
       expect(eggItem.servingOptions?.some((o) => o.unit === 'large' && o.grams === 50)).toBe(true);
 
       const riceRes = await client.execute({

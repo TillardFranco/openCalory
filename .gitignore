@@ -48,6 +48,7 @@ opencalory.db-wal
 opencalory.db-shm
 macroai.db*
 /data/*
+!/data/food-names-es.json
 !/data/curated/
 /data/catalog/
 
