@@ -1,5 +1,6 @@
 "use client";
 
+import { canonicalPortionUnit, formatPortionUnitLabel } from '@/lib/nutrition/portion-labels';
 import React, { useState, useRef, useEffect } from 'react';
 import { X, Sparkles, Loader2, Save, AlertCircle, ChevronDown, ChevronUp } from 'lucide-react';
 import { db, generateId } from '@/lib/db/opencalory-db';
@@ -271,7 +272,7 @@ export function CustomFoodModal({
     parsedPreviewWeight > 0 &&
     Number.isFinite(parsedPreviewCal) &&
     parsedPreviewCal >= 0
-      ? `1 ${servingUnit.trim()} (${round2(parsedPreviewWeight / parsedPreviewSize)}${effectiveMetricUnit}) = ${round2((parsedPreviewCal * (parsedPreviewWeight / parsedPreviewSize)) / 100)} kcal`
+      ? `1 ${formatPortionUnitLabel(1, servingUnit.trim())} (${round2(parsedPreviewWeight / parsedPreviewSize)}${effectiveMetricUnit}) = ${round2((parsedPreviewCal * (parsedPreviewWeight / parsedPreviewSize)) / 100)} kcal`
       : null;
 
   const handleBasisChange = (nextBasis: 'perServing' | 'per100g') => {
@@ -404,7 +405,7 @@ export function CustomFoodModal({
 
     if (basis === 'per100g' && unitLower !== 'g' && unitLower !== 'ml' && validWeight === undefined) {
       setServingError(
-        `Enter the ${effectiveMetricUnit} weight for this countable serving (e.g. 25${effectiveMetricUnit} per ${cleanUnit}), or set Serving Unit to ${effectiveMetricUnit}.`
+        `Ingresá el peso en ${effectiveMetricUnit} de esta porción (por ejemplo, 25${effectiveMetricUnit} por ${formatPortionUnitLabel(1, cleanUnit)}), o elegí ${effectiveMetricUnit} como unidad de porción.`
       );
       return;
     }
@@ -736,9 +737,9 @@ export function CustomFoodModal({
                   aria-label="Unidad de porción"
                   type="text"
                   list="custom-food-unit-options"
-                  value={servingUnit}
+                  value={formatPortionUnitLabel(Number(servingSize) || 1, servingUnit)}
                   onChange={(e) => {
-                    const val = e.target.value;
+                    const val = canonicalPortionUnit(e.target.value);
                     const prevLow = servingUnit.trim().toLowerCase();
                     const nextLow = val.trim().toLowerCase();
                     setServingUnit(val);
@@ -756,7 +757,7 @@ export function CustomFoodModal({
                 />
                 <datalist id="custom-food-unit-options">
                   {UNIT_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt} />
+                    <option key={opt} value={formatPortionUnitLabel(1, opt)} />
                   ))}
                 </datalist>
               </div>
@@ -787,7 +788,7 @@ export function CustomFoodModal({
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="text-xs font-semibold text-foreground">
               {basis === 'perServing'
-                ? `Valores nutricionales (por ${servingSize || '1'} ${servingUnit.trim() || 'serving'})`
+                ? `Valores nutricionales (por ${servingSize || '1'} ${formatPortionUnitLabel(Number(servingSize) || 1, servingUnit.trim() || 'serving')})`
                 : `Valores nutricionales (por 100${effectiveMetricUnit})`}
             </span>
             {countablePreview && <span className="text-[11px] text-muted-foreground tabular-nums">{countablePreview}</span>}

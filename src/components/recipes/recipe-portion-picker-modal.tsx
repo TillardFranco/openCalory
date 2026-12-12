@@ -241,7 +241,7 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
                 className="w-full bg-surface-sub rounded-xl pl-8 pr-16 py-2 text-base sm:text-xs text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring tabular-nums"
               />
               <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-muted-foreground font-medium">
-                {mode === 'servings' ? (safeAmount === 1 ? 'serving' : 'servings') : 'g'}
+                {mode === 'servings' ? (safeAmount === 1 ? 'porción' : 'porciones') : 'g'}
               </span>
             </div>
           </div>
@@ -249,7 +249,7 @@ export function RecipePortionPickerModal({ recipe, date, onClose, onLogged }: Re
           <div className="bg-surface-sub rounded-2xl p-3.5 flex items-center justify-between">
             <div>
               <span className="text-[11px] text-muted-foreground font-medium tabular-nums">
-                Aporte de la porción ({mode === 'servings' ? `${safeAmount} ${safeAmount === 1 ? 'serving' : 'servings'}` : `${safeAmount}g`})
+                Aporte de la porción ({mode === 'servings' ? `${safeAmount} ${safeAmount === 1 ? 'porción' : 'porciones'}` : `${safeAmount}g`})
               </span>
               <div className="text-base font-bold text-[var(--macro-calories)] tabular-nums mt-0.5">
                 {Math.round(liveScaled.calories)} <span className="text-xs font-normal text-muted-foreground">kcal</span>

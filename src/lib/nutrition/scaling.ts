@@ -5,6 +5,7 @@ import type {
   Micronutrients,
   NutritionBasis,
 } from '@/types/nutrition';
+import { canonicalPortionUnit } from './portion-labels';
 
 const INVARIANT_UNITS = new Set(['g', 'ml', 'oz', 'fl oz', 'tbsp', 'tsp']);
 
@@ -80,7 +81,7 @@ const posFinite = (n: unknown): number =>
 /** Formats a portion unit with singular/plural agreement (e.g., 1 pc vs 2 pcs). */
 export function formatPortionUnit(amount: number, unit: string): string {
   const trimmed = (unit || '').trim() || 'g';
-  const lower = trimmed.toLowerCase();
+  const lower = canonicalPortionUnit(trimmed).toLowerCase();
   if (INVARIANT_UNITS.has(lower)) return lower;
   const pair = COUNTABLE_UNIT_FORMS[lower];
   return pair ? (amount > 0 && amount <= 1 ? pair[0] : pair[1]) : trimmed;

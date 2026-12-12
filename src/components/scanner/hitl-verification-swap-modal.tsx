@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPortionUnitLabel } from '@/lib/nutrition/portion-labels';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Search, X, Check, Plus, Loader2 } from 'lucide-react';
 import { db, generateId } from '@/lib/db/opencalory-db';
@@ -284,7 +285,7 @@ export function HitlVerificationSwapModal({
                       <span className="text-[var(--macro-carbs)]">{food.nutrientsPerBasis.carbs}g C</span> &bull;{' '}
                       <span className="text-[var(--macro-fat)]">{food.nutrientsPerBasis.fat}g F</span>
                       <span className="text-[10px] ml-1 opacity-70">
-                        ({food.basis === 'perServing' ? `${food.servingSize}${food.servingUnit}` : "por 100 g"})
+                        ({food.basis === 'perServing' ? `${food.servingSize} ${formatPortionUnitLabel(food.servingSize, food.servingUnit)}` : "por 100 g"})
                       </span>
                     </p>
                   </div>

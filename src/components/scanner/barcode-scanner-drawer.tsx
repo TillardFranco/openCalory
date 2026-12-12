@@ -1,5 +1,6 @@
 "use client";
 
+import { canonicalPortionUnit, formatPortionUnitLabel, formatServingOptionLabel } from '@/lib/nutrition/portion-labels';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ScanBarcode, X, CameraOff, Search, Check, Loader2, AlertTriangle, ArrowLeft, Plus, Edit } from 'lucide-react';
 import { db, generateId } from '@/lib/db/opencalory-db';
@@ -265,8 +266,8 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                   <span className="text-xs font-semibold text-foreground">Cantidad</span>
                   <span className="text-[10px] text-muted-foreground font-mono tabular-nums">
                     {activeServingOption && activeServingOption.unit !== 'g' && activeServingOption.unit !== 'ml' && activeServingOption.grams > 0
-                      ? `Base: 1 ${activeServingOption.unit} (${activeServingOption.grams}g)`
-                      : `Base: ${lookupResult.item.servingSize} ${lookupResult.item.servingUnit}`}
+                      ? `Base: 1 ${formatPortionUnitLabel(1, activeServingOption.unit)} (${activeServingOption.grams}g)`
+                      : `Base: ${lookupResult.item.servingSize} ${formatPortionUnitLabel(lookupResult.item.servingSize, lookupResult.item.servingUnit)}`}
                   </span>
                 </div>
 
@@ -284,7 +285,7 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                             isActive ? 'bg-foreground text-background border-foreground shadow-xs' : 'bg-card text-muted-foreground border-border hover:text-foreground'
                           }`}
                         >
-                          {opt.label}
+                          {formatServingOptionLabel(opt)}
                         </button>
                       );
                     })}
@@ -303,12 +304,12 @@ function BarcodeScannerContent({ date, mealSlot, onClose }: Omit<BarcodeScannerD
                       className="w-full px-3 py-2 text-base font-semibold tabular-nums rounded-xl bg-surface-card border border-border focus:border-border-focus focus:outline-none text-foreground"
                     />
                   </div>
-                  <div className="w-24">
+                  <div className="w-36">
                     <input
                       aria-label="Unidad de porción"
                       type="text"
-                      value={unit}
-                      onChange={(e) => setUnit(e.target.value)}
+                      value={formatPortionUnitLabel(parsedAmount, unit)}
+                      onChange={(e) => setUnit(canonicalPortionUnit(e.target.value))}
                       className="w-full px-3 py-2 text-base sm:text-xs font-medium rounded-xl bg-surface-card border border-border focus:border-border-focus focus:outline-none text-foreground text-center"
                     />
                   </div>

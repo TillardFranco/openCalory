@@ -1,3 +1,4 @@
+import { formatPortionUnitLabel } from '@/lib/nutrition/portion-labels';
 import {
   formatPortionUnit,
   getServingOptionsForFood,
@@ -64,14 +65,14 @@ export function formatFoodBasisLabel(item: FoodItem): string {
   const firstOpt = item.servingOptions?.find((o) => o.unit !== 'g' && o.unit !== 'ml');
   if (item.basis === 'perServing') {
     const count = item.servingSize > 0 ? item.servingSize : 1;
-    const unitLabel = formatPortionUnit(count, item.servingUnit || 'serving');
+    const unitLabel = formatPortionUnitLabel(count, item.servingUnit || 'serving');
     const gramNote = item.servingWeightGrams ? ` · ${item.servingWeightGrams}g` : '';
     return `(por ${count} ${unitLabel}${gramNote})`;
   }
   if (item.basis === 'per100ml') {
-    return firstOpt ? `(por 100ml · 1 ${firstOpt.unit} = ${firstOpt.grams}ml)` : "(por 100 ml)";
+    return firstOpt ? `(por 100ml · 1 ${formatPortionUnitLabel(1, firstOpt.unit)} = ${firstOpt.grams}ml)` : "(por 100 ml)";
   }
-  return firstOpt ? `(por 100g · 1 ${firstOpt.unit} = ${firstOpt.grams}g)` : "(por 100 g)";
+  return firstOpt ? `(por 100g · 1 ${formatPortionUnitLabel(1, firstOpt.unit)} = ${firstOpt.grams}g)` : "(por 100 g)";
 }
 
 export function formatRecipeBasisLabel(recipe: CustomRecipe): string {
@@ -85,11 +86,11 @@ export function formatRecipeBasisLabel(recipe: CustomRecipe): string {
 
   if (recipe.basis === 'perServing') {
     return perServingGrams > 0
-      ? `(por 1 serving · ${perServingGrams}g)`
+      ? `(por 1 porción · ${perServingGrams}g)`
       : "(por porción)";
   }
   return perServingGrams > 0
-    ? `(por 100g · 1 serving = ${perServingGrams}g)`
+    ? `(por 100g · 1 porción = ${perServingGrams}g)`
     : "(por 100 g)";
 }
 

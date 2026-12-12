@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { formatPortionUnitLabel } from '@/lib/nutrition/portion-labels';
 import { X } from 'lucide-react';
 import type { FoodLogEntry } from '@/types/nutrition';
 
@@ -41,7 +42,7 @@ export const FoodStagedTray = React.memo(function FoodStagedTray({
               ({item.amount}
               {item.unit === 'g' || item.unit === 'ml'
                 ? item.unit
-                : ` ${item.unit}`}
+                : ` ${formatPortionUnitLabel(item.amount, item.unit)}`}
               )
             </span>
             <button
@@ -58,7 +59,7 @@ export const FoodStagedTray = React.memo(function FoodStagedTray({
       <div className="flex items-center justify-between gap-2 bg-surface-sub border border-border rounded-2xl px-3 py-2">
         <div className="text-xs font-semibold text-foreground tabular-nums">
           {stagedEntries.length}{' '}
-          {stagedEntries.length === 1 ? 'item' : 'items'} &middot;{' '}
+          {stagedEntries.length === 1 ? 'alimento' : 'alimentos'} &middot;{' '}
           <span className="text-[var(--macro-calories)]">
             {totalStagedCalories} kcal
           </span>

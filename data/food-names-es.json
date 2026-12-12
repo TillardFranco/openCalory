@@ -1,21 +1,73 @@
 {
-  "Garlic (Raw)": ["Ajo (crudo)", "ajos"],
-  "Garlic (Cooked)": ["Ajo (cocido)", "ajos"],
-  "Lentils (Boiled)": ["Lentejas (hervidas)", "lenteja"],
-  "Lentils (Raw)": ["Lentejas (crudas)", "lenteja"],
-  "Lentils (Dry)": ["Lentejas secas", "lenteja"],
-  "Chickpeas (garbanzo Beans, Bengal Gram) (Boiled)": ["Garbanzos (hervidos)", "garbanzo"],
-  "Chickpeas (garbanzo Beans, Bengal Gram), Mature Seeds (Raw)": ["Garbanzos secos (crudos)", "garbanzo"],
-  "Lettuce (Raw)": ["Lechuga (cruda)", "lechugas"],
-  "Lettuce, Iceberg (Raw)": ["Lechuga capuchina (cruda)", "lechuga iceberg"],
-  "Oats (Raw)": ["Avena (cruda)", "avena"],
-  "Oats (Includes foods for USDA's Food Distribution Program)": ["Avena", "avena"],
-  "Milk, Fat Free (skim)": ["Leche descremada", "leche"],
-  "Milk, Low Fat (1%)": ["Leche parcialmente descremada (1% de grasa)", "leche"],
-  "Milk, Reduced Fat (2%)": ["Leche parcialmente descremada (2% de grasa)", "leche"],
-  "Milk, Dry Whole": ["Leche entera en polvo", "leche"],
-  "Potato, Nfs (Baked)": ["Papa al horno", "papas", "patata"],
-  "Potatoes, Cooked Without Skin, Flesh, With Salt (Boiled)": ["Papa hervida sin cáscara, con sal", "papas"],
+  "Garlic (Raw)": [
+    "Ajo (crudo)",
+    "ajos"
+  ],
+  "Garlic (Cooked)": [
+    "Ajo (cocido)",
+    "ajos"
+  ],
+  "Lentils (Boiled)": [
+    "Lentejas (hervidas)",
+    "lenteja"
+  ],
+  "Lentils (Raw)": [
+    "Lentejas (crudas)",
+    "lenteja"
+  ],
+  "Lentils (Dry)": [
+    "Lentejas secas",
+    "lenteja"
+  ],
+  "Chickpeas (garbanzo Beans, Bengal Gram) (Boiled)": [
+    "Garbanzos (hervidos)",
+    "garbanzo"
+  ],
+  "Chickpeas (garbanzo Beans, Bengal Gram), Mature Seeds (Raw)": [
+    "Garbanzos secos (crudos)",
+    "garbanzo"
+  ],
+  "Lettuce (Raw)": [
+    "Lechuga (cruda)",
+    "lechugas"
+  ],
+  "Lettuce, Iceberg (Raw)": [
+    "Lechuga capuchina (cruda)",
+    "lechuga iceberg"
+  ],
+  "Oats (Raw)": [
+    "Avena (cruda)",
+    "avena"
+  ],
+  "Oats (Includes foods for USDA's Food Distribution Program)": [
+    "Avena",
+    "avena"
+  ],
+  "Milk, Fat Free (skim)": [
+    "Leche descremada",
+    "leche"
+  ],
+  "Milk, Low Fat (1%)": [
+    "Leche parcialmente descremada (1% de grasa)",
+    "leche"
+  ],
+  "Milk, Reduced Fat (2%)": [
+    "Leche parcialmente descremada (2% de grasa)",
+    "leche"
+  ],
+  "Milk, Dry Whole": [
+    "Leche entera en polvo",
+    "leche"
+  ],
+  "Potato, Nfs (Baked)": [
+    "Papa al horno",
+    "papas",
+    "patata"
+  ],
+  "Potatoes, Cooked Without Skin, Flesh, With Salt (Boiled)": [
+    "Papa hervida sin cáscara, con sal",
+    "papas"
+  ],
   "Bananas (Raw)": [
     "Banana (cruda)",
     "bananas",
@@ -518,5 +570,1241 @@
   "White Rice, No Added Fat (Cooked)": [
     "Arroz blanco cocido sin grasa agregada",
     "arroz"
+  ],
+  "Alfalfa Sprouts (Raw)": [
+    "Brotes de alfalfa (crudos)",
+    "alfalfa"
+  ],
+  "Amaranth Grain (Cooked)": [
+    "Amaranto en grano (cocido)",
+    "amaranto"
+  ],
+  "Apples, Golden Delicious, With Skin (Raw)": [
+    "Manzana Golden Delicious con cáscara (cruda)",
+    "manzanas"
+  ],
+  "Apples, Granny Smith, With Skin (Raw)": [
+    "Manzana Granny Smith con cáscara (cruda)",
+    "manzanas verdes"
+  ],
+  "Apples, Honeycrisp, With Skin (Raw)": [
+    "Manzana Honeycrisp con cáscara (cruda)",
+    "manzanas"
+  ],
+  "Apples, Red Delicious, With Skin (Raw)": [
+    "Manzana Red Delicious con cáscara (cruda)",
+    "manzanas rojas"
+  ],
+  "Artichokes, (globe or French) (Raw)": [
+    "Alcaucil (crudo)",
+    "alcauciles",
+    "alcachofas"
+  ],
+  "Avocados, All Commercial Varieties (Raw)": [
+    "Palta (cruda)",
+    "paltas",
+    "aguacate"
+  ],
+  "Baby Arugula (Raw)": [
+    "Rúcula baby (cruda)",
+    "rucula"
+  ],
+  "Baby Squash, Zucchini (Raw)": [
+    "Zucchini baby (crudo)",
+    "zapallito italiano"
+  ],
+  "Bananas, Ripe and Slightly Ripe (Raw)": [
+    "Banana madura o poco madura (cruda)",
+    "bananas"
+  ],
+  "Bamboo Shoots (Cooked)": [
+    "Brotes de bambú (cocidos)",
+    "bambu"
+  ],
+  "Bamboo Shoots (Raw)": [
+    "Brotes de bambú (crudos)",
+    "bambu"
+  ],
+  "Bean Sprouts (Cooked)": [
+    "Brotes de porotos (cocidos)",
+    "brotes"
+  ],
+  "Bean Sprouts (Raw)": [
+    "Brotes de porotos (crudos)",
+    "brotes"
+  ],
+  "Beans, Adzuki (Boiled)": [
+    "Porotos aduki (hervidos)",
+    "adzuki"
+  ],
+  "Beans, Adzuki (Raw)": [
+    "Porotos aduki (crudos)",
+    "adzuki"
+  ],
+  "Beans, Adzuki, Mature Seeds (Raw)": [
+    "Porotos aduki secos (crudos)",
+    "adzuki"
+  ],
+  "Beans, Black Turtle, Mature Seeds (Boiled)": [
+    "Porotos negros secos (hervidos)",
+    "poroto negro"
+  ],
+  "Beans, Cranberry (roman) (Boiled)": [
+    "Porotos borlotti (hervidos)",
+    "poroto borlotti"
+  ],
+  "Beans, Cranberry (roman) (Raw)": [
+    "Porotos borlotti (crudos)",
+    "poroto borlotti"
+  ],
+  "Beans, Fava, In Pod (Raw)": [
+    "Habas en vaina (crudas)",
+    "haba"
+  ],
+  "Beans, Kidney, All Types (Boiled)": [
+    "Porotos rojos (hervidos)",
+    "poroto rojo"
+  ],
+  "Beans, Kidney, All Types (Raw)": [
+    "Porotos rojos (crudos)",
+    "poroto rojo"
+  ],
+  "Beans, Kidney, Dark Red (Boiled)": [
+    "Porotos rojos oscuros (hervidos)",
+    "poroto rojo"
+  ],
+  "Beans, Kidney, Dark Red (Raw)": [
+    "Porotos rojos oscuros (crudos)",
+    "poroto rojo"
+  ],
+  "Beans, Kidney, Light Red (Boiled)": [
+    "Porotos rojos claros (hervidos)",
+    "poroto rojo"
+  ],
+  "Beans, Kidney, Light Red (Raw)": [
+    "Porotos rojos claros (crudos)",
+    "poroto rojo"
+  ],
+  "Beans, Legumes, Mung (green Gram) (Boiled)": [
+    "Porotos mung (hervidos)",
+    "mung"
+  ],
+  "Beans, Legumes, Mung (green Gram) (Raw)": [
+    "Porotos mung (crudos)",
+    "mung"
+  ],
+  "Beans, Navy (Raw)": [
+    "Porotos blancos pequeños (crudos)",
+    "poroto blanco"
+  ],
+  "Beans, Navy, Mature Seeds (Raw)": [
+    "Porotos blancos pequeños secos (crudos)",
+    "poroto blanco"
+  ],
+  "Beans, Pink (Boiled)": [
+    "Porotos rosados (hervidos)",
+    "poroto rosado"
+  ],
+  "Beans, Pink (Raw)": [
+    "Porotos rosados (crudos)",
+    "poroto rosado"
+  ],
+  "Beans, Pinto (Boiled)": [
+    "Porotos pintos (hervidos)",
+    "poroto pinto"
+  ],
+  "Beans, Pinto (Raw)": [
+    "Porotos pintos (crudos)",
+    "poroto pinto"
+  ],
+  "Beans, Snap (italian, Green or Yellow) (Raw)": [
+    "Chauchas verdes o amarillas (crudas)",
+    "chaucha"
+  ],
+  "Beans, Snap (italian, Green or Yellow), Drained (Boiled)": [
+    "Chauchas verdes o amarillas hervidas y escurridas",
+    "chaucha"
+  ],
+  "Beef Heart (Raw)": [
+    "Corazón vacuno (crudo)",
+    "corazon"
+  ],
+  "Beef Liver (Raw)": [
+    "Hígado vacuno (crudo)",
+    "higado"
+  ],
+  "Beef Liver, Variety Meats and By-Products (Raw)": [
+    "Hígado vacuno (crudo)",
+    "higado"
+  ],
+  "Beef, Brain (Raw)": [
+    "Sesos vacunos (crudos)",
+    "sesos"
+  ],
+  "Beef, Chuck for Stew (Raw)": [
+    "Paleta vacuna para guiso (cruda)",
+    "carne vacuna"
+  ],
+  "Beef, Kidneys (Raw)": [
+    "Riñones vacunos (crudos)",
+    "riñon"
+  ],
+  "Beef, Tongue (Raw)": [
+    "Lengua vacuna (cruda)",
+    "lengua"
+  ],
+  "Beef, Tripe (Raw)": [
+    "Mondongo vacuno (crudo)",
+    "mondongo"
+  ],
+  "Beet Greens (Cooked)": [
+    "Hojas de remolacha (cocidas)",
+    "remolacha"
+  ],
+  "Beet Greens (Raw)": [
+    "Hojas de remolacha (crudas)",
+    "remolacha"
+  ],
+  "Beet Greens, Drained (Boiled)": [
+    "Hojas de remolacha hervidas y escurridas",
+    "remolacha"
+  ],
+  "Black Plum, With Skin (Raw)": [
+    "Ciruela negra con cáscara (cruda)",
+    "ciruelas"
+  ],
+  "Black Rice, Unenriched (Raw)": [
+    "Arroz negro sin enriquecer (crudo)",
+    "arroz"
+  ],
+  "Bok Choy, Pak-Choi (Raw)": [
+    "Pak choi (crudo)",
+    "bok choy"
+  ],
+  "Bread, Barley": [
+    "Pan de cebada",
+    "pan"
+  ],
+  "Bread, Barley, Toasted": [
+    "Pan de cebada tostado",
+    "tostadas"
+  ],
+  "Bread, Cheese": [
+    "Pan de queso",
+    "pan"
+  ],
+  "Bread, Cheese, Toasted": [
+    "Pan de queso tostado",
+    "tostadas"
+  ],
+  "Bread, Cinnamon": [
+    "Pan de canela",
+    "pan"
+  ],
+  "Bread, Cinnamon, Toasted": [
+    "Pan de canela tostado",
+    "tostadas"
+  ],
+  "Bread, Crumbs, Grated, Seasoned (Dry)": [
+    "Pan rallado condimentado (seco)",
+    "pan rallado"
+  ],
+  "Bread, Egg": [
+    "Pan de huevo",
+    "pan"
+  ],
+  "Bread, Egg, Toasted": [
+    "Pan de huevo tostado",
+    "tostadas"
+  ],
+  "Bread, French or Vienna": [
+    "Pan francés o de Viena",
+    "pan"
+  ],
+  "Bread, French or Vienna, Whole Wheat": [
+    "Pan francés o de Viena integral",
+    "pan integral"
+  ],
+  "Bread, Garlic": [
+    "Pan de ajo",
+    "pan"
+  ],
+  "Bread, Garlic, Toasted": [
+    "Pan de ajo tostado",
+    "tostadas"
+  ],
+  "Bread, Gluten Free": [
+    "Pan sin gluten",
+    "pan sin tacc"
+  ],
+  "Bread, Italian": [
+    "Pan italiano",
+    "pan"
+  ],
+  "Bread, Italian, Toasted": [
+    "Pan italiano tostado",
+    "tostadas"
+  ],
+  "Bread, Made with Milk": [
+    "Pan de leche",
+    "pan"
+  ],
+  "Bread, Multigrain": [
+    "Pan multigrano",
+    "pan multicereal"
+  ],
+  "Bread, Multi-Grain (includes Whole-Grain)": [
+    "Pan multigrano, incluido integral",
+    "pan multicereal"
+  ],
+  "Bread, Oat Bran": [
+    "Pan de salvado de avena",
+    "pan"
+  ],
+  "Bread, Oatmeal": [
+    "Pan de avena",
+    "pan"
+  ],
+  "Bread, Oatmeal, Toasted": [
+    "Pan de avena tostado",
+    "tostadas"
+  ],
+  "Bread, Onion": [
+    "Pan de cebolla",
+    "pan"
+  ],
+  "Bread, Onion, Toasted": [
+    "Pan de cebolla tostado",
+    "tostadas"
+  ],
+  "Bread, Potato": [
+    "Pan de papa",
+    "pan"
+  ],
+  "Bread, Potato, Toasted": [
+    "Pan de papa tostado",
+    "tostadas"
+  ],
+  "Bread, Rice": [
+    "Pan de arroz",
+    "pan"
+  ],
+  "Bread, Rice, Toasted": [
+    "Pan de arroz tostado",
+    "tostadas"
+  ],
+  "Bread, Rye": [
+    "Pan de centeno",
+    "pan"
+  ],
+  "Bread, Rye, Toasted": [
+    "Pan de centeno tostado",
+    "tostadas"
+  ],
+  "Bread, Spelt": [
+    "Pan de espelta",
+    "pan"
+  ],
+  "Bread, Spelt, Toasted": [
+    "Pan de espelta tostado",
+    "tostadas"
+  ],
+  "Bread, Sprouted Wheat": [
+    "Pan de trigo germinado",
+    "pan"
+  ],
+  "Bread, Wheat": [
+    "Pan de trigo",
+    "pan"
+  ],
+  "Bread, Wheat, Toasted": [
+    "Pan de trigo tostado",
+    "tostadas"
+  ],
+  "Calamari (Cooked)": [
+    "Calamar (cocido)",
+    "calamares"
+  ],
+  "Cantaloupe (Raw)": [
+    "Melón cantalupo (crudo)",
+    "melon"
+  ],
+  "Cardoon (Raw)": [
+    "Cardo (crudo)",
+    "cardos"
+  ],
+  "Celeriac (Raw)": [
+    "Apionabo (crudo)",
+    "apio nabo"
+  ],
+  "Cherimoya (Raw)": [
+    "Chirimoya (cruda)",
+    "chirimoyas"
+  ],
+  "Chicory Greens (Raw)": [
+    "Hojas de achicoria (crudas)",
+    "achicoria"
+  ],
+  "Chives (Raw)": [
+    "Ciboulette (crudo)",
+    "cebollin"
+  ],
+  "Clams (Raw)": [
+    "Almejas (crudas)",
+    "almeja"
+  ],
+  "Coriander (cilantro) Leaves (Raw)": [
+    "Hojas de cilantro (crudas)",
+    "cilantro"
+  ],
+  "Cranberries (Raw)": [
+    "Arándanos rojos (crudos)",
+    "arandano rojo"
+  ],
+  "Edamame (Cooked)": [
+    "Edamame (cocido)",
+    "porotos de soja verdes"
+  ],
+  "Endive (Raw)": [
+    "Endivia (cruda)",
+    "endivias"
+  ],
+  "Escarole (Cooked)": [
+    "Escarola (cocida)",
+    "escarolas"
+  ],
+  "Escarole or Endive (cichorium Endivia) (Raw)": [
+    "Escarola o endivia (cruda)",
+    "escarolas"
+  ],
+  "Ginger Root (Raw)": [
+    "Raíz de jengibre (cruda)",
+    "jengibre"
+  ],
+  "Grapefruit (Raw)": [
+    "Pomelo (crudo)",
+    "pomelos"
+  ],
+  "Grapes (Raw)": [
+    "Uva (cruda)",
+    "uvas"
+  ],
+  "Green Asparagus (Raw)": [
+    "Espárragos verdes (crudos)",
+    "esparragos"
+  ],
+  "Green Beans (Raw)": [
+    "Chauchas verdes (crudas)",
+    "chaucha"
+  ],
+  "Green Cabbage (Raw)": [
+    "Repollo verde (crudo)",
+    "repollos"
+  ],
+  "Green Kiwifruit (Raw)": [
+    "Kiwi verde (crudo)",
+    "kiwis"
+  ],
+  "Green Onions (Cooked)": [
+    "Cebolla de verdeo (cocida)",
+    "verdeo"
+  ],
+  "Green Onions (Raw)": [
+    "Cebolla de verdeo (cruda)",
+    "verdeo"
+  ],
+  "Green Peas (Raw)": [
+    "Arvejas verdes (crudas)",
+    "arveja"
+  ],
+  "Green Peppers (Cooked)": [
+    "Morrón verde (cocido)",
+    "morrones"
+  ],
+  "Green Tomatoes (Raw)": [
+    "Tomates verdes (crudos)",
+    "tomate"
+  ],
+  "Guava (Raw)": [
+    "Guayaba (cruda)",
+    "guayabas"
+  ],
+  "Hearts of Palm (Raw)": [
+    "Palmitos (crudos)",
+    "palmito"
+  ],
+  "Kale (Raw)": [
+    "Kale (crudo)",
+    "col rizada"
+  ],
+  "Kiwi Fruit (Raw)": [
+    "Kiwi (crudo)",
+    "kiwis"
+  ],
+  "Kohlrabi (Cooked)": [
+    "Colinabo (cocido)",
+    "colinabos"
+  ],
+  "Kohlrabi (Raw)": [
+    "Colinabo (crudo)",
+    "colinabos"
+  ],
+  "Kumquats (Raw)": [
+    "Quinotos (crudos)",
+    "quinoto"
+  ],
+  "Lemon (Raw)": [
+    "Limón (crudo)",
+    "limones"
+  ],
+  "Lemon Juice (Raw)": [
+    "Jugo de limón (crudo)",
+    "limon"
+  ],
+  "Lemon Peel (Raw)": [
+    "Cáscara de limón (cruda)",
+    "limon"
+  ],
+  "Lettuce (Cooked)": [
+    "Lechuga (cocida)",
+    "lechugas"
+  ],
+  "Lettuce, Cos or Romaine (Raw)": [
+    "Lechuga romana (cruda)",
+    "lechugas"
+  ],
+  "Lettuce, Green Leaf (Raw)": [
+    "Lechuga de hoja verde (cruda)",
+    "lechugas"
+  ],
+  "Lettuce, Iceberg (includes Crisphead Types) (Raw)": [
+    "Lechuga capuchina (cruda)",
+    "lechuga iceberg"
+  ],
+  "Lettuce, Red Leaf (Raw)": [
+    "Lechuga de hoja roja (cruda)",
+    "lechugas"
+  ],
+  "Lime Juice (Raw)": [
+    "Jugo de lima (crudo)",
+    "lima"
+  ],
+  "Limes (Raw)": [
+    "Lima (cruda)",
+    "limas"
+  ],
+  "Loquats (Raw)": [
+    "Nísperos (crudos)",
+    "nispero"
+  ],
+  "Mangos (Raw)": [
+    "Mango (crudo)",
+    "mangos"
+  ],
+  "Millet (Cooked)": [
+    "Mijo (cocido)",
+    "mijo"
+  ],
+  "Millet (Raw)": [
+    "Mijo (crudo)",
+    "mijo"
+  ],
+  "Mixed Salad Greens (Raw)": [
+    "Mezcla de hojas verdes para ensalada (crudas)",
+    "ensalada"
+  ],
+  "Mung Beans (Cooked)": [
+    "Porotos mung (cocidos)",
+    "mung"
+  ],
+  "Nectarines (Raw)": [
+    "Pelón (crudo)",
+    "pelones",
+    "nectarina",
+    "nectarinas"
+  ],
+  "Oat Bran (Cooked)": [
+    "Salvado de avena (cocido)",
+    "avena"
+  ],
+  "Oat Bran (Raw)": [
+    "Salvado de avena (crudo)",
+    "avena"
+  ],
+  "Oat Oil": [
+    "Aceite de avena",
+    "aceite"
+  ],
+  "Oat Vegetable Oil": [
+    "Aceite vegetal de avena",
+    "aceite"
+  ],
+  "Oat milk": [
+    "Bebida de avena",
+    "leche de avena"
+  ],
+  "Onions (Raw)": [
+    "Cebolla (cruda)",
+    "cebollas"
+  ],
+  "Orange Peel (Raw)": [
+    "Cáscara de naranja (cruda)",
+    "naranja"
+  ],
+  "Oysters (Raw)": [
+    "Ostras (crudas)",
+    "ostra"
+  ],
+  "Palm Hearts (Cooked)": [
+    "Palmitos (cocidos)",
+    "palmito"
+  ],
+  "Papayas (Raw)": [
+    "Papaya (cruda)",
+    "papayas",
+    "mamón"
+  ],
+  "Passion Fruit (Raw)": [
+    "Maracuyá (crudo)",
+    "fruta de la pasion"
+  ],
+  "Pasta (Cooked)": [
+    "Pasta (cocida)",
+    "fideos"
+  ],
+  "Peach (Raw)": [
+    "Durazno (crudo)",
+    "duraznos"
+  ],
+  "Peanuts (Boiled)": [
+    "Maní (hervido)",
+    "mani"
+  ],
+  "Peanuts (Raw)": [
+    "Maní (crudo)",
+    "mani"
+  ],
+  "Persimmon (Raw)": [
+    "Caqui (crudo)",
+    "caquis"
+  ],
+  "Pomegranates (Raw)": [
+    "Granada (cruda)",
+    "granadas"
+  ],
+  "Pummelo (Raw)": [
+    "Pomelo grande (crudo)",
+    "pomelos"
+  ],
+  "Quinces (Raw)": [
+    "Membrillo (crudo)",
+    "membrillos"
+  ],
+  "Radicchio (Raw)": [
+    "Radicchio (crudo)",
+    "achicoria roja"
+  ],
+  "Red Peppers (Cooked)": [
+    "Morrón rojo (cocido)",
+    "morrones"
+  ],
+  "Rhubarb (Raw)": [
+    "Ruibarbo (crudo)",
+    "ruibarbo"
+  ],
+  "Rice Noodles (Cooked)": [
+    "Fideos de arroz (cocidos)",
+    "fideos"
+  ],
+  "Scallops (Grilled)": [
+    "Vieiras a la parrilla",
+    "vieira"
+  ],
+  "Seaweed (Raw)": [
+    "Algas (crudas)",
+    "alga"
+  ],
+  "Shallots (Raw)": [
+    "Echalotes (crudos)",
+    "echalote"
+  ],
+  "Shrimp (Grilled)": [
+    "Camarones a la parrilla",
+    "camaron"
+  ],
+  "Snowpeas (Raw)": [
+    "Chauchas de arvejas (crudas)",
+    "arvejas"
+  ],
+  "Spaghetti Squash (Cooked)": [
+    "Zapallo espagueti (cocido)",
+    "calabaza"
+  ],
+  "Spelt (Cooked)": [
+    "Espelta (cocida)",
+    "espelta"
+  ],
+  "Sweet Cherries (Raw)": [
+    "Cerezas dulces (crudas)",
+    "cereza"
+  ],
+  "Tamarinds (Raw)": [
+    "Tamarindo (crudo)",
+    "tamarindos"
+  ],
+  "Tangerine Juice (Raw)": [
+    "Jugo de mandarina (crudo)",
+    "mandarina"
+  ],
+  "Turnip (Cooked)": [
+    "Nabo (cocido)",
+    "nabos"
+  ],
+  "Turnips (Raw)": [
+    "Nabo (crudo)",
+    "nabos"
+  ],
+  "Whole Wheat Cereal (Cooked)": [
+    "Cereal de trigo integral (cocido)",
+    "trigo"
+  ],
+  "Wild Rice (Cooked)": [
+    "Arroz silvestre (cocido)",
+    "arroz salvaje"
+  ],
+  "Wild Rice (Raw)": [
+    "Arroz silvestre (crudo)",
+    "arroz salvaje"
+  ],
+  "Yellow Peaches (Raw)": [
+    "Duraznos amarillos (crudos)",
+    "duraznos"
+  ],
+  "Yellow Rice (Cooked)": [
+    "Arroz amarillo (cocido)",
+    "arroz"
+  ],
+  "Yellow Tomatoes (Raw)": [
+    "Tomates amarillos (crudos)",
+    "tomate"
+  ],
+  "Cheese, American": [
+    "Queso americano",
+    "queso"
+  ],
+  "Cheese, Blue": [
+    "Queso azul",
+    "queso"
+  ],
+  "Cheese, Brie": [
+    "Queso brie",
+    "queso"
+  ],
+  "Cheese, Camembert": [
+    "Queso camembert",
+    "queso"
+  ],
+  "Cheese, Colby": [
+    "Queso colby",
+    "queso"
+  ],
+  "Cheese, Edam": [
+    "Queso edam",
+    "queso"
+  ],
+  "Cheese, Feta": [
+    "Queso feta",
+    "queso"
+  ],
+  "Cheese, Feta, Whole Milk, Crumbled": [
+    "Queso feta de leche entera, desmenuzado",
+    "queso"
+  ],
+  "Cheese, Fontina": [
+    "Queso fontina",
+    "queso"
+  ],
+  "Cheese, Goat": [
+    "Queso de cabra",
+    "queso"
+  ],
+  "Cheese, Goat, Hard Type": [
+    "Queso de cabra duro",
+    "queso"
+  ],
+  "Cheese, Goat, Semisoft Type": [
+    "Queso de cabra semiblando",
+    "queso"
+  ],
+  "Cheese, Goat, Soft Type": [
+    "Queso de cabra blando",
+    "queso"
+  ],
+  "Cheese, Gouda": [
+    "Queso gouda",
+    "queso"
+  ],
+  "Cheese, Gouda or Edam": [
+    "Queso gouda o edam",
+    "queso"
+  ],
+  "Cheese, Gruyere": [
+    "Queso gruyer",
+    "queso gruyere"
+  ],
+  "Cheese, Low Fat, Cheddar or Colby": [
+    "Queso cheddar o colby bajo en grasa",
+    "queso"
+  ],
+  "Cheese, Neufchatel": [
+    "Queso neufchatel",
+    "queso"
+  ],
+  "Cheese, Provolone": [
+    "Queso provolone",
+    "queso"
+  ],
+  "Cheese, Provolone, Reduced Fat": [
+    "Queso provolone reducido en grasa",
+    "queso"
+  ],
+  "Cheese, Queso Fresco": [
+    "Queso fresco",
+    "queso"
+  ],
+  "Cheese, Romano": [
+    "Queso romano",
+    "queso"
+  ],
+  "Cheese, Roquefort": [
+    "Queso roquefort",
+    "queso"
+  ],
+  "Cheese, Swiss (emmental)": [
+    "Queso emmental",
+    "queso suizo"
+  ],
+  "Milk, Lactose Free, Low Fat (1%)": [
+    "Leche sin lactosa, parcialmente descremada (1% de grasa)",
+    "leche"
+  ],
+  "Milk, Lactose Free, Reduced Fat (2%)": [
+    "Leche sin lactosa, parcialmente descremada (2% de grasa)",
+    "leche"
+  ],
+  "Milk, Partly Skimmed, 2% M.f.": [
+    "Leche parcialmente descremada (2% de grasa)",
+    "leche"
+  ],
+  "Milk, Producer, 3.7% Milkfat": [
+    "Leche de productor (3,7% de grasa)",
+    "leche entera"
+  ],
+  "Milk, Sheep": [
+    "Leche de oveja",
+    "leche"
+  ],
+  "Oil, Avocado": [
+    "Aceite de palta",
+    "aceite de aguacate"
+  ],
+  "Oil, Corn and Canola": [
+    "Aceite de maíz y canola",
+    "aceite"
+  ],
+  "Oil, Cottonseed": [
+    "Aceite de semilla de algodón",
+    "aceite"
+  ],
+  "Oil, Flaxseed, Cold Pressed": [
+    "Aceite de lino prensado en frío",
+    "aceite"
+  ],
+  "Oil, Grapeseed": [
+    "Aceite de pepita de uva",
+    "aceite de uva"
+  ],
+  "Oil, Hazelnut": [
+    "Aceite de avellana",
+    "aceite"
+  ],
+  "Oil, Mustard": [
+    "Aceite de mostaza",
+    "aceite"
+  ],
+  "Oil, Palm": [
+    "Aceite de palma",
+    "aceite"
+  ],
+  "Oil, Rice Bran": [
+    "Aceite de salvado de arroz",
+    "aceite"
+  ],
+  "Oil, Walnut": [
+    "Aceite de nuez",
+    "aceite"
+  ],
+  "Oil, Wheat Germ": [
+    "Aceite de germen de trigo",
+    "aceite"
+  ],
+  "Pasta, Corn (Cooked)": [
+    "Pasta de maíz (cocida)",
+    "fideos"
+  ],
+  "Pasta, Corn (Dry)": [
+    "Pasta de maíz (seca)",
+    "fideos"
+  ],
+  "Pasta, Enriched (Dry)": [
+    "Pasta enriquecida (seca)",
+    "fideos"
+  ],
+  "Pasta, Enriched, With Added Salt (Cooked)": [
+    "Pasta enriquecida con sal agregada (cocida)",
+    "fideos"
+  ],
+  "Pasta, Gluten Free": [
+    "Pasta sin gluten",
+    "fideos sin tacc"
+  ],
+  "Pasta, Gluten-Free, Corn (Cooked)": [
+    "Pasta de maíz sin gluten (cocida)",
+    "fideos sin tacc"
+  ],
+  "Pasta, Gluten-Free, Corn (Dry)": [
+    "Pasta de maíz sin gluten (seca)",
+    "fideos sin tacc"
+  ],
+  "Pasta, Gluten-Free, Corn and Rice Flour (Cooked)": [
+    "Pasta de maíz y arroz sin gluten (cocida)",
+    "fideos sin tacc"
+  ],
+  "Pasta, Homemade, Made with Egg (Cooked)": [
+    "Pasta casera al huevo (cocida)",
+    "fideos"
+  ],
+  "Pasta, Macaroni (elbow), Enriched (Cooked)": [
+    "Fideos codito enriquecidos (cocidos)",
+    "pasta"
+  ],
+  "Pasta, Macaroni (elbow), Enriched (Dry)": [
+    "Fideos codito enriquecidos (secos)",
+    "pasta"
+  ],
+  "Pasta, Macaroni (elbow), Whole Wheat (Cooked)": [
+    "Fideos codito integrales (cocidos)",
+    "pasta"
+  ],
+  "Pasta, Spaghetti, Enriched (Cooked)": [
+    "Espaguetis enriquecidos (cocidos)",
+    "fideos",
+    "spaghetti"
+  ],
+  "Pasta, Unenriched, Without Added Salt (Cooked)": [
+    "Pasta sin enriquecer ni sal agregada (cocida)",
+    "fideos"
+  ],
+  "Pasta, Vegetable (Cooked)": [
+    "Pasta de vegetales (cocida)",
+    "fideos"
+  ],
+  "Pasta, Whole Grain (Cooked)": [
+    "Pasta integral (cocida)",
+    "fideos integrales"
+  ],
+  "Sugar Substitute, Stevia, Liquid": [
+    "Edulcorante de estevia líquido",
+    "stevia"
+  ],
+  "Sugar Substitute, Stevia, Powder": [
+    "Edulcorante de estevia en polvo",
+    "stevia"
+  ],
+  "Sugar Substitute, Sucralose, Powder": [
+    "Edulcorante de sucralosa en polvo",
+    "sucralosa"
+  ],
+  "Sugar, Cinnamon": [
+    "Azúcar con canela",
+    "azucar"
+  ],
+  "Sugar, Turbinado": [
+    "Azúcar turbinado",
+    "azucar"
+  ],
+  "Sugars, Granulated": [
+    "Azúcar granulada",
+    "azucar"
+  ],
+  "Sugars, Powdered": [
+    "Azúcar impalpable",
+    "azucar"
+  ],
+  "Yogurt, Almond Milk": [
+    "Yogur de bebida de almendras",
+    "yogurt"
+  ],
+  "Yogurt, Coconut Milk": [
+    "Yogur de bebida de coco",
+    "yogurt"
+  ],
+  "Yogurt, Liquid": [
+    "Yogur bebible",
+    "yogurt"
+  ],
+  "Yogurt, Low Fat Milk, Fruit": [
+    "Yogur de fruta parcialmente descremado",
+    "yogurt"
+  ],
+  "Yogurt, Nonfat Milk, Fruit": [
+    "Yogur de fruta descremado",
+    "yogurt"
+  ],
+  "Yogurt, Vanilla, Low Fat.": [
+    "Yogur de vainilla parcialmente descremado",
+    "yogurt"
+  ],
+  "Yogurt, Vanilla, Non-Fat": [
+    "Yogur de vainilla descremado",
+    "yogurt"
+  ],
+  "Yogurt, Whole Milk, Fruit": [
+    "Yogur de fruta de leche entera",
+    "yogurt"
+  ],
+  "Banana (Baked)": [
+    "Banana al horno",
+    "bananas"
+  ],
+  "Banana chips": [
+    "Chips de banana",
+    "bananas"
+  ],
+  "Banana nectar": [
+    "Néctar de banana",
+    "bananas"
+  ],
+  "Bananas, Or Banana Powder (Dehydrated)": [
+    "Banana deshidratada o en polvo",
+    "bananas"
+  ],
+  "Oranges, All Commercial Varieties (Raw)": [
+    "Naranja (cruda)",
+    "naranjas"
+  ],
+  "Oranges, California, Valencias (Raw)": [
+    "Naranja Valencia de California (cruda)",
+    "naranjas"
+  ],
+  "Oranges, Florida (Raw)": [
+    "Naranja de Florida (cruda)",
+    "naranjas"
+  ],
+  "Oranges, Navels (Raw)": [
+    "Naranja de ombligo (cruda)",
+    "naranjas"
+  ],
+  "Oranges, With Peel (Raw)": [
+    "Naranja con cáscara (cruda)",
+    "naranjas"
+  ],
+  "Orange Juice, 100%, Freshly Squeezed": [
+    "Jugo de naranja exprimido, 100%",
+    "naranjas"
+  ],
+  "Orange Juice, Raw (includes Foods for Usda's Food Distribution Program)": [
+    "Jugo de naranja (crudo)",
+    "naranjas"
+  ],
+  "Potatoes, Skin (Raw)": [
+    "Cáscara de papa (cruda)",
+    "papas"
+  ],
+  "Eggplant (aubergine, Brinjal), Drained (Boiled)": [
+    "Berenjena hervida y escurrida",
+    "berenjenas"
+  ],
+  "Eggplant, Drained, Without Salt (Cooked, Boiled)": [
+    "Berenjena hervida y escurrida sin sal",
+    "berenjenas"
+  ],
+  "Whole Egg (Baked)": [
+    "Huevo entero al horno",
+    "huevos"
+  ],
+  "Whole Egg (Cooked, Fried)": [
+    "Huevo entero frito",
+    "huevos"
+  ],
+  "Whole Egg (Cooked, Hard-Boiled)": [
+    "Huevo duro",
+    "huevos duros",
+    "huevo hervido"
+  ],
+  "Whole Egg (Cooked, Poached)": [
+    "Huevo poché",
+    "huevos",
+    "huevo escalfado"
+  ],
+  "Whole Egg (Cooked, Scrambled)": [
+    "Huevo revuelto",
+    "huevos revueltos"
+  ],
+  "Whole Egg (Dried)": [
+    "Huevo entero deshidratado",
+    "huevos"
+  ],
+  "Whole Egg, Boiled or Poached": [
+    "Huevo hervido o poché",
+    "huevos"
+  ],
+  "Whole Egg, Chicken, Boiled in Shell, Hard-Cooked (Cooked)": [
+    "Huevo de gallina duro con cáscara",
+    "huevos duros"
+  ],
+  "Whole Egg, Chicken, Fresh or Frozen (Raw)": [
+    "Huevo de gallina fresco o congelado (crudo)",
+    "huevos"
+  ],
+  "Whole Egg, Chicken, Scrambled or Omelet (Cooked)": [
+    "Huevo de gallina revuelto o en omelette",
+    "huevos"
+  ],
+  "Whole Egg, Duck (Raw)": [
+    "Huevo de pato (crudo)",
+    "huevos"
+  ],
+  "Whole Egg, Fat Added (Baked)": [
+    "Huevo entero al horno con grasa agregada",
+    "huevos"
+  ],
+  "Whole Egg, Fried No Added Fat": [
+    "Huevo frito sin grasa agregada",
+    "huevos"
+  ],
+  "Whole Egg, Fried with Animal Fat or Meat Drippings": [
+    "Huevo frito con grasa animal o jugos de carne",
+    "huevos"
+  ],
+  "Whole Egg, Fried with Butter": [
+    "Huevo frito con manteca",
+    "huevos"
+  ],
+  "Whole Egg, Fried with Cooking Spray": [
+    "Huevo frito con aceite en aerosol",
+    "huevos"
+  ],
+  "Whole Egg, Fried with Margarine": [
+    "Huevo frito con margarina",
+    "huevos"
+  ],
+  "Whole Egg, Fried with Oil": [
+    "Huevo frito con aceite",
+    "huevos"
+  ],
+  "Whole Egg, From Fast Food / Restaurant (Fried)": [
+    "Huevo frito de restaurante o comida rápida",
+    "huevos"
+  ],
+  "Whole Egg, Goose (Raw)": [
+    "Huevo de ganso (crudo)",
+    "huevos"
+  ],
+  "Whole Egg, No Added Fat (Baked)": [
+    "Huevo entero al horno sin grasa agregada",
+    "huevos"
+  ],
+  "Whole Egg, Ns as to Cooking Method (Cooked)": [
+    "Huevo entero cocido, método sin especificar",
+    "huevos"
+  ],
+  "Whole Egg, Ns as to Fat Type (Fried)": [
+    "Huevo frito, grasa sin especificar",
+    "huevos"
+  ],
+  "Whole Egg, Pickled": [
+    "Huevo encurtido",
+    "huevos"
+  ],
+  "Whole Egg, Quail (Raw)": [
+    "Huevo de codorniz (crudo)",
+    "huevos"
+  ],
+  "Whole Egg, Turkey (Raw)": [
+    "Huevo de pavo (crudo)",
+    "huevos"
+  ],
+  "Chicken Breast, Skinless, Boneless, With Added Solution (Raw)": [
+    "Pechuga de pollo sin piel ni hueso, con solución agregada (cruda)",
+    "pollo"
+  ],
+  "Ground Beef": [
+    "Carne picada vacuna",
+    "carne molida"
+  ],
+  "Ground Beef (Raw)": [
+    "Carne picada vacuna (cruda)",
+    "carne molida"
+  ],
+  "Ground Beef (Broiled)": [
+    "Carne picada vacuna a la parrilla",
+    "carne molida"
+  ],
+  "Ground Beef, Extra Lean (Raw)": [
+    "Carne picada vacuna extramagra (cruda)",
+    "carne molida"
+  ],
+  "Ground Beef, Lean (Raw)": [
+    "Carne picada vacuna magra (cruda)",
+    "carne molida"
+  ],
+  "Ground Beef, Lean (Broiled)": [
+    "Carne picada vacuna magra a la parrilla",
+    "carne molida"
+  ],
+  "Ground Beef, Grass-Fed (Raw)": [
+    "Carne picada vacuna de pastura (cruda)",
+    "carne molida"
+  ],
+  "Ground Beef, Unspecified Fat Content (Cooked)": [
+    "Carne picada vacuna cocida, grasa sin especificar",
+    "carne molida"
+  ],
+  "Olive Oil": [
+    "Aceite de oliva",
+    "aceite"
+  ],
+  "Sunflower Oil": [
+    "Aceite de girasol",
+    "aceite"
+  ],
+  "Ground Beef, 70% Lean Meat / 30% Fat (Raw)": [
+    "Carne picada vacuna (70% carne magra, 30% grasa), cruda",
+    "carne molida"
+  ],
+  "Ground Beef, 75% Lean Meat / 25% Fat (Raw)": [
+    "Carne picada vacuna (75% carne magra, 25% grasa), cruda",
+    "carne molida"
+  ],
+  "Ground Beef, 80% Lean Meat / 20% Fat (Raw)": [
+    "Carne picada vacuna (80% carne magra, 20% grasa), cruda",
+    "carne molida"
+  ],
+  "Ground Beef, 90% Lean Meat / 10% Fat (Raw)": [
+    "Carne picada vacuna (90% carne magra, 10% grasa), cruda",
+    "carne molida"
+  ],
+  "Ground Beef, 93% Lean Meat / 7% Fat (Raw)": [
+    "Carne picada vacuna (93% carne magra, 7% grasa), cruda",
+    "carne molida"
+  ],
+  "Ground Beef, 95% Lean Meat / 5% Fat (Raw)": [
+    "Carne picada vacuna (95% carne magra, 5% grasa), cruda",
+    "carne molida"
+  ],
+  "Ground Beef, 97% Lean Meat / 3% Fat (Raw)": [
+    "Carne picada vacuna (97% carne magra, 3% grasa), cruda",
+    "carne molida"
   ]
 }

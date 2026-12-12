@@ -1,4 +1,5 @@
 "use client";
+import { canonicalPortionUnit, formatPortionUnitLabel, formatServingOptionLabel } from '@/lib/nutrition/portion-labels';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -489,7 +490,7 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
                         isActive ? 'bg-foreground text-background border-foreground shadow-xs' : 'bg-card text-muted-foreground border-border hover:text-foreground'
                       }`}
                     >
-                      {opt.label}
+                      {formatServingOptionLabel(opt)}
                     </button>
                   );
                 })}
@@ -509,14 +510,14 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
                   className="w-full px-3 py-2 text-base font-semibold tabular-nums rounded-xl bg-card border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground"
                 />
               </div>
-              <div className="w-24">
+              <div className="w-36">
                 <input
                   id="edit-entry-unit"
                   aria-label="Unidad de porción"
                   type="text"
-                  value={unit}
+                  value={formatPortionUnitLabel(parsedAmount, unit)}
                   onChange={(e) => {
-                    setUnit(e.target.value);
+                    setUnit(canonicalPortionUnit(e.target.value));
                     setHasUnitManuallyEdited(true);
                   }}
                   className="w-full px-3 py-2 text-base sm:text-xs font-medium rounded-xl bg-card border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground text-center"
@@ -552,7 +553,7 @@ function EditLogEntryContent({ entry, onClose }: { entry: FoodLogEntry; onClose:
                             parsedAmount === preset ? 'bg-foreground text-background shadow-xs' : 'bg-card text-muted-foreground hover:text-foreground'
                           }`}
                         >
-                          {preset} {presetUnit}
+                          {preset} {formatPortionUnitLabel(preset, presetUnit)}
                         </button>
                       );
                     })}

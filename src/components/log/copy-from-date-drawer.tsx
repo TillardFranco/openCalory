@@ -1,5 +1,6 @@
 'use client';
 
+import { formatPortionUnitLabel } from '@/lib/nutrition/portion-labels';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -211,7 +212,7 @@ function CopyFromDateContent({ targetDate, onClose }: { targetDate: string; onCl
                         <div className="min-w-0 flex-1">
                           <div className="text-xs font-semibold text-foreground truncate">{entry.name}</div>
                           <div className="text-[11px] text-muted-foreground tabular-nums truncate">
-                            {formatAmount(entry.amount)} {entry.unit}
+                            {formatAmount(entry.amount)} {formatPortionUnitLabel(entry.amount, entry.unit)}
                           </div>
                         </div>
                       </div>

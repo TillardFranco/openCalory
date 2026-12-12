@@ -1,5 +1,6 @@
 'use client';
 
+import { formatPortionUnitLabel } from '@/lib/nutrition/portion-labels';
 import React, { useCallback, useId, useMemo, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronDown, CopyPlus, Pencil, Plus, StickyNote, Trash2, Utensils } from 'lucide-react';
@@ -159,7 +160,7 @@ export function DiaryLogEntryRow({
           </div>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground tabular-nums mt-0.5 min-w-0">
             <span className="truncate">
-              {amountText} {entry.unit}
+              {amountText} {formatPortionUnitLabel(entry.amount, entry.unit)}
               {entryTime ? ` · ${entryTime}` : ''}
             </span>
             {showMealPill && <MealCategoryPill slot={entry.mealSlot} />}

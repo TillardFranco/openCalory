@@ -184,7 +184,7 @@ describe('EditLogEntryDrawer & Notes Display', () => {
     render(<EditLogEntryDrawer entry={entry} onClose={vi.fn()} />);
 
     const group = await screen.findByRole('group', { name: /Unidades de porción/i });
-    expect(within(group).getByRole('button', { name: 'pc (136g)' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(group).getByRole('button', { name: 'unidad (136g)' })).toHaveAttribute('aria-pressed', 'true');
     const gramsPill = within(group).getByRole('button', { name: 'g' });
 
     fireEvent.click(gramsPill);
@@ -245,7 +245,7 @@ describe('EditLogEntryDrawer & Notes Display', () => {
 
     await screen.findByRole('group', { name: /Unidades de porción/i });
     fireEvent.change(screen.getByLabelText(/cantidad de la porción/i), { target: { value: '2' } });
-    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('pcs');
+    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('unidades');
     expect(screen.getByText('210 kcal')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Guardar cambios/i }));
@@ -291,7 +291,7 @@ describe('EditLogEntryDrawer & Notes Display', () => {
     render(<EditLogEntryDrawer entry={entry} onClose={vi.fn()} />);
 
     const group = await screen.findByRole('group', { name: /Unidades de porción/i });
-    expect(within(group).getByRole('button', { name: /serving \(300g\)/i })).toBeInTheDocument();
+    expect(within(group).getByRole('button', { name: /porción \(300g\)/i })).toBeInTheDocument();
     fireEvent.click(within(group).getByRole('button', { name: 'g' }));
     expect(screen.getByLabelText(/cantidad de la porción/i)).toHaveValue(300);
 
@@ -643,10 +643,10 @@ describe('EditLogEntryDrawer & Notes Display', () => {
     render(<EditLogEntryDrawer entry={entry} onClose={vi.fn()} />);
 
     const group = await screen.findByRole('group', { name: /Unidades de porción/i });
-    const servingPill = within(group).getByRole('button', { name: /serving \(200g\)/i });
+    const servingPill = within(group).getByRole('button', { name: /porción \(200g\)/i });
     fireEvent.click(servingPill);
     expect(screen.getByLabelText(/cantidad de la porción/i)).toHaveValue(1);
-    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('serving');
+    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('porción');
 
     fireEvent.change(screen.getByLabelText(/cantidad de la porción/i), { target: { value: '1.5' } });
     expect(screen.getByText('450 kcal')).toBeInTheDocument();

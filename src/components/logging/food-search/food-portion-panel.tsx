@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { canonicalPortionUnit, formatPortionUnitLabel, formatServingOptionLabel } from '@/lib/nutrition/portion-labels';
 import { Check, Layers, Loader2 } from 'lucide-react';
 import { formatPortionUnit, type scaleFoodByOption } from '@/lib/nutrition/scaling';
 import type { FoodItem, FoodServingOption } from '@/types/nutrition';
@@ -64,13 +65,13 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
           </span>
           <span className="text-[10px] text-muted-foreground tabular-nums">
             {activeServingOption && !isMetricMode
-              ? `Base: 1 ${activeServingOption.unit}${
+              ? `Base: 1 ${formatPortionUnitLabel(1, activeServingOption.unit)}${
                   activeServingOption.grams > 0
                     ? ` (${activeServingOption.grams}g)`
                     : ''
                 }`
               : `Base: ${selectedFood.servingSize || 100} ${
-                  selectedFood.servingUnit || 'g'
+                  formatPortionUnitLabel(selectedFood.servingSize || 100, selectedFood.servingUnit || 'g')
                 }`}
           </span>
         </div>
@@ -96,7 +97,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
                       : 'bg-card text-muted-foreground border-border hover:text-foreground'
                   }`}
                 >
-                  {opt.label}
+                  {formatServingOptionLabel(opt)}
                 </button>
               );
             })}
@@ -115,12 +116,12 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
               className="w-full px-3 py-2 text-base font-semibold tabular-nums rounded-xl bg-card border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground"
             />
           </div>
-          <div className="w-24">
+          <div className="w-36">
             <input
               aria-label="Unidad de porción"
               type="text"
-              value={unit}
-              onChange={(e) => onUnitChange(e.target.value)}
+              value={formatPortionUnitLabel(parsedAmount, unit)}
+              onChange={(e) => onUnitChange(canonicalPortionUnit(e.target.value))}
               className="w-full px-3 py-2 text-base sm:text-xs font-medium rounded-xl bg-card border border-border focus:outline-none focus:ring-2 focus:ring-ring text-foreground text-center"
             />
           </div>
@@ -161,7 +162,7 @@ export const FoodPortionPanel = React.memo(function FoodPortionPanel({
                           : 'bg-card text-muted-foreground hover:text-foreground'
                       }`}
                     >
-                      {preset} {presetUnit}
+                      {preset} {formatPortionUnitLabel(preset, presetUnit)}
                     </button>
                   );
                 })}

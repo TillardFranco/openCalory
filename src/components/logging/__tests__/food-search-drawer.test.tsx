@@ -471,7 +471,7 @@ describe('FoodSearchDrawer component', () => {
     // Selecting "Whole Egg (Raw)" defaults to natural household unit (1 large) with g & oz selectable
     fireEvent.click(screen.getByText('Whole Egg (Raw)'));
     expect(screen.getByLabelText(/cantidad de la porción/i)).toHaveValue(1);
-    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('large');
+    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('unidad grande');
     expect(screen.getByRole('button', { name: 'g' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /oz/i })).toBeInTheDocument();
   });
@@ -602,7 +602,7 @@ describe('FoodSearchDrawer component', () => {
     // Clicking the resolved item opens portion editor with preserved 3 large and servingOptions
     fireEvent.click(screen.getByText('Whole Egg (Raw)'));
     expect(screen.getByLabelText(/cantidad de la porción/i)).toHaveValue(3);
-    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('large');
+    expect(screen.getByLabelText(/Unidad de porción/i)).toHaveValue('unidades grandes');
     expect(screen.getByRole('button', { name: 'g' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /oz/i })).toBeInTheDocument();
 
@@ -695,16 +695,16 @@ describe('FoodSearchDrawer component', () => {
     const amountInput = screen.getByLabelText(/cantidad de la porción/i);
     const unitInput = screen.getByLabelText(/Unidad de porción/i);
     expect(amountInput).toHaveValue(1);
-    expect(unitInput).toHaveValue('pc');
+    expect(unitInput).toHaveValue('unidad');
     expect(screen.getByText('310 kcal')).toBeInTheDocument();
 
     // Toggle and piece presets are rendered because countable options apply
     expect(screen.getByRole('group', { name: /Unidades de porción/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '0.5 pc' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '1 pc' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '1.5 pcs' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '2 pcs' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '3 pcs' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '0.5 unidad' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '1 unidad' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '1.5 unidades' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '2 unidades' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '3 unidades' })).toBeInTheDocument();
 
     // Switch to grams and verify half weight (68g = 155 kcal)
     fireEvent.click(screen.getByRole('button', { name: 'g' }));
@@ -713,10 +713,10 @@ describe('FoodSearchDrawer component', () => {
     expect(screen.getByText('155 kcal')).toBeInTheDocument();
 
     // Switch back to pieces and select 2 pcs
-    fireEvent.click(screen.getByRole('button', { name: 'pc (136g)' }));
-    fireEvent.click(screen.getByRole('button', { name: '2 pcs' }));
+    fireEvent.click(screen.getByRole('button', { name: 'unidad (136g)' }));
+    fireEvent.click(screen.getByRole('button', { name: '2 unidades' }));
     expect(amountInput).toHaveValue(2);
-    expect(unitInput).toHaveValue('pcs');
+    expect(unitInput).toHaveValue('unidades');
     expect(screen.getByText('620 kcal')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /registrar alimento/i }));
@@ -744,7 +744,7 @@ describe('FoodSearchDrawer component', () => {
 
     expect(screen.queryByRole('group', { name: /Unidades de porción/i })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: '100g' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: '1 pc' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '1 unidad' })).not.toBeInTheDocument();
   });
 
   test('typo-tolerant search suggests close foods like "eg mcmufin" and "chiken"', async () => {
@@ -1030,7 +1030,7 @@ describe('FoodSearchDrawer component', () => {
     await waitFor(() => {
       expect(screen.getByTestId('multi-add-tray')).toBeInTheDocument();
     });
-    expect(screen.getByTestId('multi-add-tray')).toHaveTextContent(/1 item/i);
+    expect(screen.getByTestId('multi-add-tray')).toHaveTextContent(/1 alimento/i);
     expect(screen.getByTestId('multi-add-tray')).toHaveTextContent(/180 kcal/i);
 
     // Stage item 2: Brown rice 200g (224 kcal)
@@ -1039,7 +1039,7 @@ describe('FoodSearchDrawer component', () => {
     fireEvent.click(screen.getByRole('button', { name: /Preparar y agregar otro/i }));
 
     await waitFor(() => {
-      expect(screen.getByTestId('multi-add-tray')).toHaveTextContent(/2 items/i);
+      expect(screen.getByTestId('multi-add-tray')).toHaveTextContent(/2 alimentos/i);
     });
     expect(screen.getByTestId('multi-add-tray')).toHaveTextContent(/404 kcal/i);
 

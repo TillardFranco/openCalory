@@ -1,5 +1,6 @@
 'use client';
 
+import { formatPortionUnitLabel } from '@/lib/nutrition/portion-labels';
 import React, { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -658,7 +659,7 @@ export function RecipeBuilderModal({
                         onChange={(e) => handleUpdateIngredientAmount(idx, e.target.value)}
                         className="w-16 bg-card rounded-lg px-2 py-1 text-center tabular-nums text-base sm:text-xs text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring"
                       />
-                      <span className="text-muted-foreground text-[11px]">{ing.unit}</span>
+                      <span className="text-muted-foreground text-[11px]">{formatPortionUnitLabel(ing.amount, ing.unit)}</span>
                       <button
                         type="button"
                         onClick={() => setIngredients((prev) => prev.filter((_, i) => i !== idx))}
